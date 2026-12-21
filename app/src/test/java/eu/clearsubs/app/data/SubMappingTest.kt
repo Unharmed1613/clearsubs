@@ -69,6 +69,37 @@ class SubMappingTest {
         assertFalse(full.copy(archivedAt = null).toSubForTotals().archived)
     }
 
+    @Test fun `maps to SubForReminders`() {
+        // full: cancel reminder off (10), charge on (1), trial off (5), cancelled and archived.
+        val r = full.toSubForReminders()
+        assertEquals(3L, r.id)
+        assertEquals(full.toSubTerms(), r.terms)
+        assertNull(r.cancelDaysBefore)
+        assertEquals(1, r.chargeDaysBefore)
+        assertNull(r.trialDaysBefore)
+        assertEquals(full.trialEnd, r.trialEnd)
+        assertEquals(TrialOutcome.ENDS, r.trialOutcome)
+        assertEquals(full.cancelledOn, r.cancelledOn)
+        assertEquals(full.endsOn, r.endsOn)
+        assertEquals(full.confirmedOn, r.confirmedOn)
+        assertTrue(r.archived)
+        val defaults = full.copy(
+            cancelReminder = ReminderDefaults.cancel, trialReminder = ReminderDefaults.trial, archivedAt = null,
+        ).toSubForReminders()
+        assertEquals(7, defaults.cancelDaysBefore)
+        assertEquals(2, defaults.trialDaysBefore)
+        assertFalse(defaults.archived)
+    }
+
+    @Test fun `has a reminder when any applicable reminder is on`() {
+        val none = full.copy(cancelReminder = ReminderSetting(false, 7), chargeReminder = ReminderSetting(false, 2), trialEnd = null)
+        assertFalse(none.hasReminder())
+        assertTrue(none.copy(cancelReminder = ReminderDefaults.cancel).hasReminder())
+        assertTrue(none.copy(chargeReminder = ReminderSetting(true, 2)).hasReminder())
+        assertFalse("trial reminder without a trial", none.copy(trialReminder = ReminderDefaults.trial).hasReminder())
+        assertTrue(none.copy(trialReminder = ReminderDefaults.trial, trialEnd = d).hasReminder())
+    }
+
     @Test fun `span and decimal converters round trip`() {
         val c = Converters()
         assertEquals(Span(2, SpanUnit.WEEKS), c.stringToSpan(c.spanToString(Span(2, SpanUnit.WEEKS))))

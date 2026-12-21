@@ -7,7 +7,9 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import java.time.LocalDate
 import java.time.LocalTime
 import java.util.Currency
 import java.util.Locale
@@ -44,6 +46,12 @@ class Settings(private val store: DataStore<Preferences>) {
     /** True once the notification permission was asked. */
     val notificationPermissionAsked: Flow<Boolean> = store.data.map { it[PERMISSION_ASKED] ?: false }
 
+    /** Keys (DueReminder.keyText) of Reminders already shown, so each comes only once. */
+    val sentReminderKeys: Flow<Set<String>> = store.data.map { it[SENT_REMINDERS] ?: emptySet() }
+
+    /** Day the daily Reminder check last ran; null before the first one. */
+    val lastReminderCheck: Flow<LocalDate?> = store.data.map { prefs -> prefs[LAST_CHECK]?.let { LocalDate.parse(it) } }
+
     suspend fun setCurrencyCode(code: String) { store.edit { it[CURRENCY] = code } }
 
     suspend fun setReminderTime(time: LocalTime) {
@@ -57,6 +65,10 @@ class Settings(private val store: DataStore<Preferences>) {
 
     suspend fun setNotificationPermissionAsked(asked: Boolean) { store.edit { it[PERMISSION_ASKED] = asked } }
 
+    suspend fun setSentReminderKeys(keys: Set<String>) { store.edit { it[SENT_REMINDERS] = keys } }
+
+    suspend fun setLastReminderCheck(day: LocalDate) { store.edit { it[LAST_CHECK] = day.toString() } }
+
     /** Blocking read for callers that cannot suspend, such as the BackupAgent. */
     fun backupEnabledBlocking(): Boolean = runBlocking { backupEnabled.first() }
 
@@ -66,5 +78,7 @@ class Settings(private val store: DataStore<Preferences>) {
         val REMINDER_MINUTE = intPreferencesKey("reminder_minute")
         val BACKUP = booleanPreferencesKey("backup_enabled")
         val PERMISSION_ASKED = booleanPreferencesKey("notification_permission_asked")
+        val SENT_REMINDERS = stringSetPreferencesKey("sent_reminder_keys")
+        val LAST_CHECK = stringPreferencesKey("last_reminder_check")
     }
 }

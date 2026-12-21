@@ -5,6 +5,7 @@ import eu.clearsubs.app.core.Share
 import eu.clearsubs.app.core.Span
 import eu.clearsubs.app.core.SpanUnit
 import eu.clearsubs.app.core.priceOn
+import eu.clearsubs.app.core.SubForReminders
 import eu.clearsubs.app.core.SubForTotals
 import eu.clearsubs.app.core.SubTerms
 import eu.clearsubs.app.core.TrialOutcome
@@ -72,7 +73,27 @@ data class Sub(
         endsOn = endsOn,
         archived = archivedAt != null,
     )
+
+    fun toSubForReminders() = SubForReminders(
+        id = id,
+        terms = toSubTerms(),
+        cancelDaysBefore = cancelReminder.daysOrNull(),
+        chargeDaysBefore = chargeReminder.daysOrNull(),
+        trialDaysBefore = trialReminder.daysOrNull(),
+        trialEnd = trialEnd,
+        trialOutcome = trialOutcome,
+        cancelledOn = cancelledOn,
+        endsOn = endsOn,
+        confirmedOn = confirmedOn,
+        archived = archivedAt != null,
+    )
+
+    /** True if a Reminder is switched on that can apply; the trial reminder needs a trial. */
+    fun hasReminder(): Boolean =
+        cancelReminder.enabled || chargeReminder.enabled || (trialEnd != null && trialReminder.enabled)
 }
+
+private fun ReminderSetting.daysOrNull(): Int? = if (enabled) daysBefore else null
 
 /** The latest price that has started by [today], or the earliest one. */
 fun Sub.currentPrice(today: LocalDate): BigDecimal = priceOn(prices, today)

@@ -24,4 +24,13 @@
     <string name="template_newspaper">Zeitung</string>
     <string name="template_magazine">Zeitschrift</string>
     <string name="template_club">Verein</string>
+    <string name="reminder_channel_name">Erinnerungen</string>
+    <plurals name="reminder_cancel_days">
+        <item quantity="one">%1$s: noch %2$d Tag, um zu kündigen (bis %3$s)</item>
+        <item quantity="other">%1$s: noch %2$d Tage, um zu kündigen (bis %3$s)</item>
+    </plurals>
+    <string name="reminder_cancel_today">%1$s: heute ist der letzte Tag, um zu kündigen</string>
+    <string name="reminder_charge">%1$s: %2$s am %3$s</string>
+    <string name="reminder_trial_end">%1$s: Probezeit endet am %2$s</string>
+    <string name="reminder_confirmation">%1$s: Kündigungsbestätigung noch nicht da?</string>
 </resources>

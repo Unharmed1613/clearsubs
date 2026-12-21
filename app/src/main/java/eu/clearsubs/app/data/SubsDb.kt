@@ -150,6 +150,12 @@ abstract class SubsDb : RoomDatabase() {
     abstract fun dao(): SubsDao
 
     companion object {
+        @Volatile private var instance: SubsDb? = null
+
+        /** The one database of the process; UI and reminders share it so Room flows see every write. */
+        fun shared(context: Context): SubsDb =
+            instance ?: synchronized(this) { instance ?: create(context).also { instance = it } }
+
         fun create(context: Context): SubsDb =
             Room.databaseBuilder(context.applicationContext, SubsDb::class.java, "subs.db")
                 .addCallback(object : Callback() {

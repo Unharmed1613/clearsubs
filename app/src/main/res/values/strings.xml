@@ -24,4 +24,13 @@
     <string name="template_newspaper">Newspaper</string>
     <string name="template_magazine">Magazine</string>
     <string name="template_club">Club</string>
+    <string name="reminder_channel_name">Reminders</string>
+    <plurals name="reminder_cancel_days">
+        <item quantity="one">%1$s: %2$d day left to cancel (until %3$s)</item>
+        <item quantity="other">%1$s: %2$d days left to cancel (until %3$s)</item>
+    </plurals>
+    <string name="reminder_cancel_today">%1$s: today is the last day to cancel</string>
+    <string name="reminder_charge">%1$s: %2$s on %3$s</string>
+    <string name="reminder_trial_end">%1$s: trial ends on %2$s</string>
+    <string name="reminder_confirmation">%1$s: cancellation confirmation not here yet?</string>
 </resources>

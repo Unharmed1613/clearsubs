@@ -18,4 +18,9 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+
+    companion object {
+        /** Long extra: the Sub to open, set when a Reminder is tapped. */
+        const val EXTRA_SUB_ID = "eu.clearsubs.app.extra.SUB_ID"
+    }
 }
