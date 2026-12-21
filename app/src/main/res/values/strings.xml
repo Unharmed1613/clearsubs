@@ -61,6 +61,7 @@
     <string name="totals_description">On average %1$s per month, %2$s per year, %3$s charged this month</string>
     <string name="section_cancel_soon">Cancel soon</string>
     <string name="section_subs">Subs</string>
+    <string name="section_subs_abo">Subs</string>
     <string name="cancel_soon_until">by %1$s</string>
     <string name="cancel_soon_trial">trial until %1$s</string>
     <string name="row_runs_until">cancelled, runs until %1$s</string>
@@ -70,12 +71,15 @@
     <string name="row_shared_amount">your share of %1$s</string>
     <string name="next_charge_on">next charge on %1$s</string>
     <string name="add_sub">Add Sub</string>
+    <string name="add_sub_abo">Add Sub</string>
     <string name="empty_text">clearsubs keeps all your subscriptions and contracts in one place: what they cost, when they are charged and the last day to cancel.</string>
     <string name="empty_button">Add first Sub</string>
+    <string name="empty_button_abo">Add first Sub</string>
     <string name="notifications_blocked">Notifications are off, so reminders cannot show. Tap to allow them.</string>
 
     <!-- Templates -->
     <string name="templates_title">New Sub</string>
+    <string name="templates_title_abo">New Sub</string>
     <string name="search_templates">Search …</string>
     <string name="clear_search">Clear search</string>
     <string name="own_sub">Own Sub</string>
@@ -85,7 +89,9 @@
 
     <!-- Form -->
     <string name="edit_title_new">New Sub</string>
+    <string name="edit_title_new_abo">New Sub</string>
     <string name="edit_title_edit">Edit Sub</string>
+    <string name="edit_title_edit_abo">Edit Sub</string>
     <string name="field_name">Name</string>
     <string name="field_price">Price</string>
     <string name="price_change_hint">The new price applies from the next charge; the old price is kept.</string>
@@ -189,6 +195,7 @@
     <string name="detail_confirmed_on">Confirmation received on %1$s</string>
     <string name="detail_archived">In the archive since %1$s</string>
     <string name="detail_missing">This Sub no longer exists.</string>
+    <string name="detail_missing_abo">This Sub no longer exists.</string>
     <string name="contract_since">since %1$s</string>
     <string name="contract_notice">notice %1$s</string>
     <string name="contract_renews">renews for %1$s</string>
@@ -207,6 +214,7 @@
     <string name="delete">Delete</string>
     <string name="delete_title">Delete %1$s?</string>
     <string name="delete_text">The Sub and all its prices are removed for good. This cannot be undone.</string>
+    <string name="delete_text_abo">The Sub and all its prices are removed for good. This cannot be undone.</string>
     <string name="copy">copy</string>
     <string name="copied">Copied</string>
     <string name="action_failed">That did not work. Please try again.</string>
@@ -214,6 +222,7 @@
 
     <!-- Archive -->
     <string name="archive_empty">No ended Subs yet. Cancelled Subs move here the day after they end.</string>
+    <string name="archive_empty_abo">No ended Subs yet. Cancelled Subs move here the day after they end.</string>
     <string name="archive_period">%1$s – %2$s</string>
     <string name="archive_until">until %1$s</string>
 
@@ -224,12 +233,15 @@
     <string name="settings_reminder_time">Time of reminders</string>
     <string name="settings_backup">Android backup (Google)</string>
     <string name="settings_backup_text">When on, Android backs up your data to your Google account, where it is stored encrypted. Off by default. Switching it off does not delete a backup that is already stored there.</string>
+    <string name="settings_abo_wording">“Abo” instead of “Sub”</string>
+    <string name="settings_abo_wording_hint">Shows “Abo” instead of “Sub” everywhere in the app.</string>
     <string name="settings_categories">Manage categories</string>
     <string name="settings_files">Export and import</string>
     <string name="export_json">Export JSON</string>
     <string name="export_json_hint">Everything, to back up or move to another phone</string>
     <string name="export_csv">Export CSV</string>
     <string name="export_csv_hint">One row per Sub, to look at in a spreadsheet</string>
+    <string name="export_csv_hint_abo">One row per Sub, to look at in a spreadsheet</string>
     <string name="import_json">Import JSON</string>
     <string name="import_json_hint">Replaces all data with a JSON export</string>
     <string-array name="csv_header">
@@ -255,8 +267,16 @@
         <item quantity="one">The file holds %d Sub. Replace all existing data and the settings (currency, reminder time)?</item>
         <item quantity="other">The file holds %d Subs. Replace all existing data and the settings (currency, reminder time)?</item>
     </plurals>
+    <plurals name="import_question_abo">
+        <item quantity="one">The file holds %d Sub. Replace all existing data and the settings (currency, reminder time)?</item>
+        <item quantity="other">The file holds %d Subs. Replace all existing data and the settings (currency, reminder time)?</item>
+    </plurals>
     <string name="import_replace">Replace</string>
     <plurals name="import_done">
+        <item quantity="one">Imported %d Sub.</item>
+        <item quantity="other">Imported %d Subs.</item>
+    </plurals>
+    <plurals name="import_done_abo">
         <item quantity="one">Imported %d Sub.</item>
         <item quantity="other">Imported %d Subs.</item>
     </plurals>
@@ -267,6 +287,7 @@
 
     <!-- Categories -->
     <string name="categories_hint">Hidden categories are not offered for new Subs. Deleting your own category moves its Subs to “Other”.</string>
+    <string name="categories_hint_abo">Hidden categories are not offered for new Subs. Deleting your own category moves its Subs to “Other”.</string>
     <string name="category_add">Add category</string>
     <string name="category_rename">Rename category</string>
     <string name="category_rename_of">Rename %1$s</string>
@@ -276,9 +297,18 @@
         <item quantity="one">Its %d Sub moves to “Other”.</item>
         <item quantity="other">Its %d Subs move to “Other”.</item>
     </plurals>
+    <plurals name="category_delete_text_abo">
+        <item quantity="one">Its %d Sub moves to “Other”.</item>
+        <item quantity="other">Its %d Subs move to “Other”.</item>
+    </plurals>
     <string name="category_delete_empty">No Sub is in this category.</string>
+    <string name="category_delete_empty_abo">No Sub is in this category.</string>
     <string name="category_hidden">hidden</string>
     <plurals name="sub_count">
+        <item quantity="one">%d Sub</item>
+        <item quantity="other">%d Subs</item>
+    </plurals>
+    <plurals name="sub_count_abo">
         <item quantity="one">%d Sub</item>
         <item quantity="other">%d Subs</item>
     </plurals>

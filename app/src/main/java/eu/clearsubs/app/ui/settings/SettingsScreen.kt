@@ -63,6 +63,8 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import eu.clearsubs.app.ui.subString
+import eu.clearsubs.app.ui.subPlural
 import eu.clearsubs.app.R
 import eu.clearsubs.app.data.backupFileName
 import eu.clearsubs.app.data.csvFileName
@@ -165,13 +167,24 @@ fun SettingsScreen(
                 )
                 Text(stringResource(R.string.settings_backup_text), style = MaterialTheme.typography.bodySmall, color = c.body, modifier = Modifier.padding(horizontal = 16.dp))
             }
+            // Only offered in German: English always says "Sub".
+            if (currentLocale().language == "de") {
+                Group {
+                    SwitchRow(
+                        title = stringResource(R.string.settings_abo_wording),
+                        checked = state.useAbo,
+                        onChange = viewModel::setUseAbo,
+                    )
+                    Text(stringResource(R.string.settings_abo_wording_hint), style = MaterialTheme.typography.bodySmall, color = c.body, modifier = Modifier.padding(horizontal = 16.dp))
+                }
+            }
             Group {
                 NavRow(title = stringResource(R.string.settings_categories), value = null, onClick = onCategories)
             }
             SectionTitle(stringResource(R.string.settings_files))
             Group {
                 NavRow(title = stringResource(R.string.export_json), value = stringResource(R.string.export_json_hint), onClick = startExport, enabled = !busy)
-                NavRow(title = stringResource(R.string.export_csv), value = stringResource(R.string.export_csv_hint), onClick = { exportCsv.launch(csvFileName()) }, enabled = !busy)
+                NavRow(title = stringResource(R.string.export_csv), value = subString(R.string.export_csv_hint), onClick = { exportCsv.launch(csvFileName()) }, enabled = !busy)
                 NavRow(title = stringResource(R.string.import_json), value = stringResource(R.string.import_json_hint), onClick = startImport, enabled = !busy)
             }
             Group {
@@ -206,7 +219,7 @@ fun SettingsScreen(
         AlertDialog(
             onDismissRequest = viewModel::cancelImport,
             title = { Text(stringResource(R.string.import_title)) },
-            text = { Text(pluralStringResource(R.plurals.import_question, p.subCount, p.subCount)) },
+            text = { Text(subPlural(R.plurals.import_question, p.subCount, p.subCount)) },
             confirmButton = {
                 TextButton(onClick = viewModel::confirmImport) { Text(stringResource(R.string.import_replace), color = c.error) }
             },
@@ -227,7 +240,7 @@ fun SettingsScreen(
 private fun fileMessageText(message: FileMessage): String = when (message) {
     FileMessage.Exported -> stringResource(R.string.export_done)
     FileMessage.ExportFailed -> stringResource(R.string.export_failed)
-    is FileMessage.Imported -> pluralStringResource(R.plurals.import_done, message.subCount, message.subCount)
+    is FileMessage.Imported -> subPlural(R.plurals.import_done, message.subCount, message.subCount)
     FileMessage.Unreadable -> stringResource(R.string.import_unreadable)
     is FileMessage.TooNew -> stringResource(R.string.import_too_new)
     FileMessage.NotABackup -> stringResource(R.string.import_malformed)

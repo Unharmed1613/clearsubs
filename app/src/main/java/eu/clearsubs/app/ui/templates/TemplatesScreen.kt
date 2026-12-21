@@ -39,6 +39,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import eu.clearsubs.app.ui.subString
 import eu.clearsubs.app.R
 import eu.clearsubs.app.ui.BackButton
 import eu.clearsubs.app.ui.ClearTopBar
@@ -59,7 +60,7 @@ fun TemplatesScreen(
     val c = clearColors
     Scaffold(
         containerColor = c.page,
-        topBar = { ClearTopBar(stringResource(R.string.templates_title), navigationIcon = { BackButton(onBack) }) },
+        topBar = { ClearTopBar(subString(R.string.templates_title), navigationIcon = { BackButton(onBack) }) },
     ) { padding ->
         LazyColumn(
             Modifier.fillMaxSize().imePadding(),

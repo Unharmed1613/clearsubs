@@ -38,6 +38,7 @@ data class SettingsState(
     val currencyCode: String = "EUR",
     val reminderTime: LocalTime = LocalTime.of(9, 0),
     val backupEnabled: Boolean = false,
+    val useAbo: Boolean = false,
 )
 
 /** A file the user picked for import, checked but not imported yet. */
@@ -74,7 +75,8 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         settings.currencyCode,
         settings.reminderTime,
         settings.backupEnabled,
-    ) { currency, time, backupOn -> SettingsState(true, currency, time, backupOn) }
+        settings.useAbo,
+    ) { currency, time, backupOn, abo -> SettingsState(true, currency, time, backupOn, abo) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsState())
 
     private val _currencies = MutableStateFlow<List<CurrencyOption>>(emptyList())
@@ -125,6 +127,10 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
             settings.setBackupEnabled(enabled)
             BackupManager(app).dataChanged()
         }
+    }
+
+    fun setUseAbo(on: Boolean) {
+        viewModelScope.launch { settings.setUseAbo(on) }
     }
 
     fun exportJson(uri: Uri) = file { backup.exportJson(uri) }

@@ -65,6 +65,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import eu.clearsubs.app.ui.subString
 import eu.clearsubs.app.R
 import eu.clearsubs.app.core.Deadline
 import eu.clearsubs.app.core.Share
@@ -141,7 +142,7 @@ fun DetailScreen(subId: Long, onBack: () -> Unit, onEdit: () -> Unit) {
         when {
             !state.loaded -> Box(Modifier.fillMaxSize().padding(padding))
             sub == null -> Text(
-                stringResource(R.string.detail_missing),
+                subString(R.string.detail_missing),
                 style = MaterialTheme.typography.bodyLarge,
                 color = c.body,
                 modifier = Modifier.padding(padding).padding(20.dp),
@@ -163,7 +164,7 @@ fun DetailScreen(subId: Long, onBack: () -> Unit, onEdit: () -> Unit) {
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
             title = { Text(stringResource(R.string.delete_title, sub.name)) },
-            text = { Text(stringResource(R.string.delete_text)) },
+            text = { Text(subString(R.string.delete_text)) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmDelete = false

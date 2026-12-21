@@ -61,6 +61,7 @@
     <string name="totals_description">Im Durchschnitt %1$s im Monat, %2$s im Jahr, diesen Monat %3$s abgebucht</string>
     <string name="section_cancel_soon">Bald kündigen</string>
     <string name="section_subs">Subs</string>
+    <string name="section_subs_abo">Abos</string>
     <string name="cancel_soon_until">bis %1$s</string>
     <string name="cancel_soon_trial">Probe bis %1$s</string>
     <string name="row_runs_until">gekündigt, läuft bis %1$s</string>
@@ -70,22 +71,27 @@
     <string name="row_shared_amount">eigener Anteil von %1$s</string>
     <string name="next_charge_on">nächste Abbuchung am %1$s</string>
     <string name="add_sub">Sub anlegen</string>
+    <string name="add_sub_abo">Abo anlegen</string>
     <string name="empty_text">clearsubs zeigt alle deine Abos und Verträge an einem Ort: was sie kosten, wann abgebucht wird und bis wann du kündigen musst.</string>
-    <string name="empty_button">Erstes Sub anlegen</string>
+    <string name="empty_button">Sub anlegen</string>
+    <string name="empty_button_abo">Abo anlegen</string>
     <string name="notifications_blocked">Benachrichtigungen sind aus, Erinnerungen können nicht erscheinen. Zum Erlauben tippen.</string>
 
     <!-- Vorlagen -->
-    <string name="templates_title">Neues Sub</string>
+    <string name="templates_title">Sub anlegen</string>
+    <string name="templates_title_abo">Abo anlegen</string>
     <string name="search_templates">Suchen …</string>
     <string name="clear_search">Suche löschen</string>
-    <string name="own_sub">Eigenes Sub</string>
+    <string name="own_sub">Ohne Vorlage</string>
     <string name="templates_general">Allgemein</string>
-    <string name="templates_no_match">Keine Vorlage gefunden. Leg es als eigenes Sub an.</string>
+    <string name="templates_no_match">Keine Vorlage gefunden. Weiter ohne Vorlage.</string>
     <string name="templates_brand_hint">Namen dienen nur der Erkennung. clearsubs ist mit keinem dieser Anbieter verbunden.</string>
 
     <!-- Formular -->
-    <string name="edit_title_new">Neues Sub</string>
+    <string name="edit_title_new">Sub anlegen</string>
+    <string name="edit_title_new_abo">Abo anlegen</string>
     <string name="edit_title_edit">Sub bearbeiten</string>
+    <string name="edit_title_edit_abo">Abo bearbeiten</string>
     <string name="field_name">Name</string>
     <string name="field_price">Preis</string>
     <string name="price_change_hint">Der neue Preis gilt ab der nächsten Abbuchung, der alte bleibt erhalten.</string>
@@ -119,7 +125,7 @@
     <string name="pick_date">Datum wählen: %1$s</string>
     <string name="clear_date">Datum löschen: %1$s</string>
     <string name="section_contract">Vertrag</string>
-    <string name="contract_hint">Laufzeit leer lassen bei einem Sub, das zum Ende jedes Zeitraums kündbar ist.</string>
+    <string name="contract_hint">Laufzeit leer lassen, wenn zum Ende jedes Zeitraums gekündigt werden kann.</string>
     <string name="field_start">Beginn</string>
     <string name="field_term">Laufzeit</string>
     <string name="field_notice">Kündigungsfrist</string>
@@ -129,9 +135,9 @@
     <string name="field_trial_end">Ende der Probezeit</string>
     <string name="trial_summary">bis %1$s</string>
     <string name="trial_then">Danach</string>
-    <string name="trial_paid">wird es kostenpflichtig</string>
-    <string name="trial_ends">endet es</string>
-    <string name="trial_ends_hint">Ein Probeabo, das endet, kostet nichts und hat keine Abbuchung.</string>
+    <string name="trial_paid">kostenpflichtig weiter</string>
+    <string name="trial_ends">endet ohne Kosten</string>
+    <string name="trial_ends_hint">Eine Probezeit, die einfach endet, kostet nichts und hat keine Abbuchung.</string>
     <string name="section_details">Details</string>
     <string name="field_payment">Zahlungsart</string>
     <string name="field_payment_hint">Zum Beispiel „PayPal“ oder „Visa …1234“, nie die ganze Kartennummer</string>
@@ -179,7 +185,7 @@
     <string name="detail_share_amount">Dein Anteil %1$s</string>
     <string name="detail_cancel_by">Kündigen bis</string>
     <string name="detail_ends_then">Endet dann am</string>
-    <string name="detail_notice_unknown">Frist unbekannt. Am besten gleich kündigen, die Bestätigung oder dein Kundenkonto zeigt dann, wann das Sub endet.</string>
+    <string name="detail_notice_unknown">Frist unbekannt. Am besten gleich kündigen, die Bestätigung oder dein Kundenkonto zeigt dann das Enddatum.</string>
     <string name="detail_start_unknown">Ohne Beginn lässt sich der letzte Kündigungstag nicht berechnen.</string>
     <string name="detail_enter_start">Beginn eintragen</string>
     <string name="detail_trial_then_paid">danach kostenpflichtig</string>
@@ -188,7 +194,8 @@
     <string name="detail_runs_until">Läuft bis %1$s</string>
     <string name="detail_confirmed_on">Bestätigung erhalten am %1$s</string>
     <string name="detail_archived">Im Archiv seit %1$s</string>
-    <string name="detail_missing">Dieses Sub gibt es nicht mehr.</string>
+    <string name="detail_missing">Sub nicht vorhanden.</string>
+    <string name="detail_missing_abo">Abo nicht vorhanden.</string>
     <string name="contract_since">seit %1$s</string>
     <string name="contract_notice">Frist %1$s</string>
     <string name="contract_renews">verlängert sich um %1$s</string>
@@ -206,7 +213,8 @@
     <string name="restore">Wiederherstellen</string>
     <string name="delete">Löschen</string>
     <string name="delete_title">%1$s löschen?</string>
-    <string name="delete_text">Das Sub und alle seine Preise werden endgültig entfernt. Das lässt sich nicht rückgängig machen.</string>
+    <string name="delete_text">Sub und alle Preise werden endgültig entfernt. Das lässt sich nicht rückgängig machen.</string>
+    <string name="delete_text_abo">Abo und alle Preise werden endgültig entfernt. Das lässt sich nicht rückgängig machen.</string>
     <string name="copy">kopieren</string>
     <string name="copied">Kopiert</string>
     <string name="action_failed">Das hat nicht geklappt. Bitte versuch es noch einmal.</string>
@@ -214,6 +222,7 @@
 
     <!-- Archive -->
     <string name="archive_empty">Noch keine beendeten Subs. Gekündigte Subs wandern am Tag nach ihrem Ende hierher.</string>
+    <string name="archive_empty_abo">Noch keine beendeten Abos. Gekündigte Abos wandern am Tag nach ihrem Ende hierher.</string>
     <string name="archive_period">%1$s – %2$s</string>
     <string name="archive_until">bis %1$s</string>
 
@@ -224,12 +233,15 @@
     <string name="settings_reminder_time">Uhrzeit der Erinnerungen</string>
     <string name="settings_backup">Android-Sicherung (bei Google)</string>
     <string name="settings_backup_text">Eingeschaltet sichert Android deine Daten in deinem Google-Konto, dort liegen sie verschlüsselt. Standardmäßig aus. Ausschalten löscht eine dort schon gespeicherte Sicherung nicht.</string>
+    <string name="settings_abo_wording">Abo statt Sub</string>
+    <string name="settings_abo_wording_hint">Zeigt in der App überall „Abo“ statt „Sub“.</string>
     <string name="settings_categories">Kategorien verwalten</string>
     <string name="settings_files">Export und Import</string>
     <string name="export_json">Export JSON</string>
     <string name="export_json_hint">Alles, zum Sichern oder für ein anderes Handy</string>
     <string name="export_csv">Export CSV</string>
     <string name="export_csv_hint">Eine Zeile je Sub, zum Anschauen in einer Tabelle</string>
+    <string name="export_csv_hint_abo">Eine Zeile je Abo, zum Anschauen in einer Tabelle</string>
     <string name="import_json">Import JSON</string>
     <string name="import_json_hint">Ersetzt alle Daten durch einen JSON-Export</string>
     <string-array name="csv_header">
@@ -255,10 +267,18 @@
         <item quantity="one">Die Datei enthält %d Sub. Alle vorhandenen Daten und die Einstellungen (Währung, Uhrzeit der Erinnerungen) ersetzen?</item>
         <item quantity="other">Die Datei enthält %d Subs. Alle vorhandenen Daten und die Einstellungen (Währung, Uhrzeit der Erinnerungen) ersetzen?</item>
     </plurals>
+    <plurals name="import_question_abo">
+        <item quantity="one">Die Datei enthält %d Abo. Alle vorhandenen Daten und die Einstellungen (Währung, Uhrzeit der Erinnerungen) ersetzen?</item>
+        <item quantity="other">Die Datei enthält %d Abos. Alle vorhandenen Daten und die Einstellungen (Währung, Uhrzeit der Erinnerungen) ersetzen?</item>
+    </plurals>
     <string name="import_replace">Ersetzen</string>
     <plurals name="import_done">
         <item quantity="one">%d Sub importiert.</item>
         <item quantity="other">%d Subs importiert.</item>
+    </plurals>
+    <plurals name="import_done_abo">
+        <item quantity="one">%d Abo importiert.</item>
+        <item quantity="other">%d Abos importiert.</item>
     </plurals>
     <string name="file_problem_title">Nichts geändert</string>
     <string name="import_unreadable">Die Datei ließ sich nicht lesen. Es wurde nichts geändert.</string>
@@ -267,20 +287,30 @@
 
     <!-- Categories -->
     <string name="categories_hint">Ausgeblendete Kategorien werden für neue Subs nicht angeboten. Wird eine eigene Kategorie gelöscht, wandern ihre Subs nach „Sonstiges“.</string>
+    <string name="categories_hint_abo">Ausgeblendete Kategorien werden für neue Abos nicht angeboten. Wird eine eigene Kategorie gelöscht, wandern ihre Abos nach „Sonstiges“.</string>
     <string name="category_add">Kategorie anlegen</string>
     <string name="category_rename">Kategorie umbenennen</string>
     <string name="category_rename_of">%1$s umbenennen</string>
     <string name="category_delete_of">%1$s löschen</string>
     <string name="category_delete_title">%1$s löschen?</string>
     <plurals name="category_delete_text">
-        <item quantity="one">Ihr %d Sub wandert nach „Sonstiges“.</item>
-        <item quantity="other">Ihre %d Subs wandern nach „Sonstiges“.</item>
+        <item quantity="one">%d Sub wandert nach „Sonstiges“.</item>
+        <item quantity="other">%d Subs wandern nach „Sonstiges“.</item>
     </plurals>
-    <string name="category_delete_empty">In dieser Kategorie ist kein Sub.</string>
+    <plurals name="category_delete_text_abo">
+        <item quantity="one">%d Abo wandert nach „Sonstiges“.</item>
+        <item quantity="other">%d Abos wandern nach „Sonstiges“.</item>
+    </plurals>
+    <string name="category_delete_empty">Keine Subs in dieser Kategorie.</string>
+    <string name="category_delete_empty_abo">Keine Abos in dieser Kategorie.</string>
     <string name="category_hidden">ausgeblendet</string>
     <plurals name="sub_count">
         <item quantity="one">%d Sub</item>
         <item quantity="other">%d Subs</item>
+    </plurals>
+    <plurals name="sub_count_abo">
+        <item quantity="one">%d Abo</item>
+        <item quantity="other">%d Abos</item>
     </plurals>
 
     <!-- About -->

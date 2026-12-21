@@ -5,9 +5,14 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import eu.clearsubs.app.data.Settings
 import eu.clearsubs.app.reminders.Reminders
+import eu.clearsubs.app.ui.LocalUseAbo
+import eu.clearsubs.app.ui.Wording
 import eu.clearsubs.app.ui.ClearSubsNavHost
 import eu.clearsubs.app.ui.theme.ClearSubsTheme
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -22,10 +27,15 @@ class MainActivity : ComponentActivity() {
         // After a configuration change the screens are restored; the extra was handled already.
         if (savedInstanceState == null) handleIntent(intent)
         Reminders.onAppStart(this)
+        val useAboSetting = Settings(this).useAbo
         setContent {
             val subId by openSubId.collectAsStateWithLifecycle()
+            val aboSetting by useAboSetting.collectAsStateWithLifecycle(initialValue = false)
+            val useAbo = Wording.useAbo(aboSetting, LocalConfiguration.current.locales[0])
             ClearSubsTheme {
-                ClearSubsNavHost(openSubId = subId, onOpenSubHandled = { openSubId.value = null })
+                CompositionLocalProvider(LocalUseAbo provides useAbo) {
+                    ClearSubsNavHost(openSubId = subId, onOpenSubHandled = { openSubId.value = null })
+                }
             }
         }
     }

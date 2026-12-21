@@ -42,6 +42,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import eu.clearsubs.app.ui.subString
 import eu.clearsubs.app.R
 import eu.clearsubs.app.ui.BackButton
 import eu.clearsubs.app.ui.ClearTopBar
@@ -76,7 +77,7 @@ fun ArchiveScreen(onBack: () -> Unit, onOpenSub: (Long) -> Unit, viewModel: Arch
         when {
             !state.loaded -> Box(Modifier.fillMaxSize().padding(padding))
             state.rows.isEmpty() -> Text(
-                stringResource(R.string.archive_empty),
+                subString(R.string.archive_empty),
                 style = MaterialTheme.typography.bodyLarge,
                 color = c.body,
                 textAlign = TextAlign.Center,
@@ -132,7 +133,7 @@ fun ArchiveScreen(onBack: () -> Unit, onOpenSub: (Long) -> Unit, viewModel: Arch
         AlertDialog(
             onDismissRequest = { deleteId = null },
             title = { Text(stringResource(R.string.delete_title, toDelete.sub.name)) },
-            text = { Text(stringResource(R.string.delete_text)) },
+            text = { Text(subString(R.string.delete_text)) },
             confirmButton = {
                 TextButton(onClick = {
                     deleteId = null

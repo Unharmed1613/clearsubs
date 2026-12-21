@@ -5,8 +5,8 @@ A plain Android app that keeps every subscription and contract in one place, so 
 ## Subs
 
 **Sub**:
-Anything the user pays for again and again: a subscription, a contract or a trial. There is only one kind; a contract is a **Sub** with a **Term**, a trial is a **Sub** with a **Trial period**. The word "Sub" is also what the user sees, in every language.
-_Avoid_: subscription, contract, Abo, Vertrag, entry, item
+Anything the user pays for again and again: a subscription, a contract or a trial. There is only one kind; a contract is a **Sub** with a **Term**, a trial is a **Sub** with a **Trial period**. The word "Sub" is also what the user sees, in every language; German users may switch the visible word to "Abo" in the settings (ADR 0001 addendum). German texts never make "Sub" neuter (der Sub, never das Sub).
+_Avoid_: subscription, contract, Abo (except as the optional German display word), Vertrag, entry, item
 
 **Template**:
 A known service name (for example "Netflix") with a **Category**, used to start a new **Sub**. It carries no price, no logo and no brand colours.

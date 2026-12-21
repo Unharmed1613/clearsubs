@@ -48,6 +48,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import eu.clearsubs.app.ui.subString
 import eu.clearsubs.app.R
 import eu.clearsubs.app.core.SpanUnit
 import eu.clearsubs.app.core.TrialOutcome
@@ -82,7 +83,7 @@ fun EditScreen(route: Route.Edit, onBack: () -> Unit, onSaved: () -> Unit) {
         containerColor = c.page,
         topBar = {
             ClearTopBar(
-                title = stringResource(if (route.isNew) R.string.edit_title_new else R.string.edit_title_edit),
+                title = subString(if (route.isNew) R.string.edit_title_new else R.string.edit_title_edit),
                 navigationIcon = { BackButton(onBack) },
                 actions = {
                     TextButton(onClick = viewModel::save, enabled = state.form != null && !state.saving) {

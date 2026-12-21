@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import eu.clearsubs.app.ui.subString
 import eu.clearsubs.app.R
 import eu.clearsubs.app.core.Share
 import eu.clearsubs.app.core.Totals
@@ -99,7 +100,7 @@ fun HomeScreen(
         floatingActionButton = {
             if (state.loaded && !state.empty) {
                 FloatingActionButton(onClick = onAdd, containerColor = c.action, contentColor = c.onAction) {
-                    Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.add_sub))
+                    Icon(Icons.Filled.Add, contentDescription = subString(R.string.add_sub))
                 }
             }
         },
@@ -155,7 +156,7 @@ private fun EmptyState(onAdd: () -> Unit, modifier: Modifier) {
         ) {
             Icon(Icons.Filled.Add, contentDescription = null)
             Spacer(Modifier.width(8.dp))
-            Text(stringResource(R.string.empty_button), style = MaterialTheme.typography.titleMedium)
+            Text(subString(R.string.empty_button), style = MaterialTheme.typography.titleMedium)
         }
     }
 }
@@ -179,7 +180,7 @@ private fun HomeList(state: HomeState, onOpenSub: (Long) -> Unit, padding: Paddi
                 CancelSoonRow(entry, dates, state.today, groupShape(i, state.cancelSoon.size), onOpenSub)
             }
         }
-        item(key = "subs-header") { SectionHeader(stringResource(R.string.section_subs)) }
+        item(key = "subs-header") { SectionHeader(subString(R.string.section_subs)) }
         itemsIndexed(state.rows, key = { _, it -> "sub-${it.sub.id}" }) { i, row ->
             SubRow(row, state.categories[row.sub.categoryId], money, dates, state.today, groupShape(i, state.rows.size), onOpenSub)
         }

@@ -48,6 +48,8 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import eu.clearsubs.app.ui.subString
+import eu.clearsubs.app.ui.subPlural
 import eu.clearsubs.app.R
 import eu.clearsubs.app.ui.BackButton
 import eu.clearsubs.app.ui.ClearTopBar
@@ -94,7 +96,7 @@ fun CategoriesScreen(onBack: () -> Unit, viewModel: CategoriesViewModel = viewMo
         ) {
             item {
                 Text(
-                    stringResource(R.string.categories_hint),
+                    subString(R.string.categories_hint),
                     style = MaterialTheme.typography.bodyMedium,
                     color = c.body,
                     modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp),
@@ -103,7 +105,7 @@ fun CategoriesScreen(onBack: () -> Unit, viewModel: CategoriesViewModel = viewMo
             itemsIndexed(state.rows, key = { _, it -> it.category.id }) { i, row ->
                 val name = categoryName(row.category)
                 val shape = groupShape(i, state.rows.size)
-                val count = pluralStringResource(R.plurals.sub_count, row.subCount, row.subCount)
+                val count = subPlural(R.plurals.sub_count, row.subCount, row.subCount)
                 val base = Modifier
                     .padding(horizontal = 16.dp)
                     .fillMaxWidth()
@@ -181,9 +183,9 @@ fun CategoriesScreen(onBack: () -> Unit, viewModel: CategoriesViewModel = viewMo
             text = {
                 Text(
                     if (toDelete.subCount == 0) {
-                        stringResource(R.string.category_delete_empty)
+                        subString(R.string.category_delete_empty)
                     } else {
-                        pluralStringResource(R.plurals.category_delete_text, toDelete.subCount, toDelete.subCount)
+                        subPlural(R.plurals.category_delete_text, toDelete.subCount, toDelete.subCount)
                     },
                 )
             },
