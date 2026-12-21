@@ -33,4 +33,135 @@
     <string name="reminder_charge">%1$s: %2$s am %3$s</string>
     <string name="reminder_trial_end">%1$s: Probezeit endet am %2$s</string>
     <string name="reminder_confirmation">%1$s: Kündigungsbestätigung noch nicht da?</string>
+    <!-- Allgemein -->
+    <string name="back">Zurück</string>
+    <string name="edit">Bearbeiten</string>
+    <string name="save">Speichern</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="expanded">aufgeklappt</string>
+    <string name="collapsed">zugeklappt</string>
+    <string name="placeholder_text">Dieser Bildschirm folgt bald.</string>
+    <plurals name="days_left">
+        <item quantity="one">%d Tag</item>
+        <item quantity="other">%d Tage</item>
+    </plurals>
+    <string name="days_left_today">heute</string>
+
+    <!-- Startseite -->
+    <string name="menu_more">Weitere Optionen</string>
+    <string name="menu_archive">Archiv</string>
+    <string name="menu_categories">Kategorien</string>
+    <string name="menu_export">Export</string>
+    <string name="menu_import">Import</string>
+    <string name="menu_settings">Einstellungen</string>
+    <string name="menu_info">Info</string>
+    <string name="totals_month">im Monat (Ø)</string>
+    <string name="totals_year">im Jahr</string>
+    <string name="totals_this_month">diesen Monat</string>
+    <string name="totals_description">Im Durchschnitt %1$s im Monat, %2$s im Jahr, diesen Monat %3$s abgebucht</string>
+    <string name="section_cancel_soon">Bald kündigen</string>
+    <string name="section_subs">Subs</string>
+    <string name="cancel_soon_until">bis %1$s</string>
+    <string name="cancel_soon_trial">Probe bis %1$s</string>
+    <string name="row_runs_until">gekündigt, läuft bis %1$s</string>
+    <string name="row_trial_until">Probe bis %1$s</string>
+    <string name="row_trial_ends">Probe, endet am %1$s</string>
+    <string name="row_shared_split">geteilt (1/%1$d von %2$s)</string>
+    <string name="row_shared_amount">eigener Anteil von %1$s</string>
+    <string name="next_charge_on">nächste Abbuchung am %1$s</string>
+    <string name="add_sub">Sub anlegen</string>
+    <string name="empty_text">clearsubs zeigt alle deine Abos und Verträge an einem Ort: was sie kosten, wann abgebucht wird und bis wann du kündigen musst.</string>
+    <string name="empty_button">Erstes Sub anlegen</string>
+    <string name="notifications_blocked">Benachrichtigungen sind aus, Erinnerungen können nicht erscheinen. Zum Erlauben tippen.</string>
+
+    <!-- Vorlagen -->
+    <string name="templates_title">Neues Sub</string>
+    <string name="search_templates">Suchen …</string>
+    <string name="clear_search">Suche löschen</string>
+    <string name="own_sub">Eigenes Sub</string>
+    <string name="templates_general">Allgemein</string>
+    <string name="templates_no_match">Keine Vorlage gefunden. Leg es als eigenes Sub an.</string>
+    <string name="templates_brand_hint">Namen dienen nur der Erkennung. clearsubs ist mit keinem dieser Anbieter verbunden.</string>
+
+    <!-- Formular -->
+    <string name="edit_title_new">Neues Sub</string>
+    <string name="edit_title_edit">Sub bearbeiten</string>
+    <string name="field_name">Name</string>
+    <string name="field_price">Preis</string>
+    <string name="price_change_hint">Der neue Preis gilt ab der nächsten Abbuchung, der alte bleibt erhalten.</string>
+    <string name="field_interval">Zeitraum</string>
+    <string name="interval_weekly">Wöchentlich</string>
+    <string name="interval_monthly">Monatlich</string>
+    <string name="interval_quarterly">Vierteljährlich</string>
+    <string name="interval_half_yearly">Halbjährlich</string>
+    <string name="interval_yearly">Jährlich</string>
+    <string name="interval_custom">Eigener Abstand</string>
+    <string name="field_every">Alle</string>
+    <string name="field_unit">Einheit</string>
+    <plurals name="unit_days">
+        <item quantity="one">Tag</item>
+        <item quantity="other">Tage</item>
+    </plurals>
+    <plurals name="unit_weeks">
+        <item quantity="one">Woche</item>
+        <item quantity="other">Wochen</item>
+    </plurals>
+    <plurals name="unit_months">
+        <item quantity="one">Monat</item>
+        <item quantity="other">Monate</item>
+    </plurals>
+    <plurals name="unit_years">
+        <item quantity="one">Jahr</item>
+        <item quantity="other">Jahre</item>
+    </plurals>
+    <string name="field_next_charge">Nächste Abbuchung</string>
+    <string name="field_category">Kategorie</string>
+    <string name="pick_date">Datum wählen: %1$s</string>
+    <string name="clear_date">Datum löschen: %1$s</string>
+    <string name="section_contract">Vertrag</string>
+    <string name="contract_hint">Laufzeit leer lassen bei einem Sub, das zum Ende jedes Zeitraums kündbar ist.</string>
+    <string name="field_start">Beginn</string>
+    <string name="field_term">Laufzeit</string>
+    <string name="field_notice">Kündigungsfrist</string>
+    <string name="field_renewal">Verlängert sich um</string>
+    <string name="term_summary">%1$s %2$s</string>
+    <string name="section_trial">Probezeit</string>
+    <string name="field_trial_end">Ende der Probezeit</string>
+    <string name="trial_summary">bis %1$s</string>
+    <string name="trial_then">Danach</string>
+    <string name="trial_paid">wird es kostenpflichtig</string>
+    <string name="trial_ends">endet es</string>
+    <string name="trial_ends_hint">Ein Probeabo, das endet, kostet nichts und hat keine Abbuchung.</string>
+    <string name="section_details">Details</string>
+    <string name="field_payment">Zahlungsart</string>
+    <string name="field_payment_hint">Zum Beispiel „PayPal“ oder „Visa …1234“, nie die ganze Kartennummer</string>
+    <string name="field_share">Eigener Anteil</string>
+    <string name="share_full">Ganzer Preis</string>
+    <string name="share_amount">Betrag</string>
+    <string name="share_split">Geteilt</string>
+    <string name="field_share_amount">Dein Betrag je Abbuchung</string>
+    <string name="field_share_people">Geteilt durch (Personen)</string>
+    <string name="field_customer_number">Kundennummer</string>
+    <string name="field_contract_number">Vertragsnummer</string>
+    <string name="field_plan">Tarif</string>
+    <string name="field_link">Link</string>
+    <string name="field_note">Notiz</string>
+    <string name="section_reminders">Erinnerungen</string>
+    <string name="reminder_cancel_label">Kündigung</string>
+    <string name="reminder_charge_label">Abbuchung</string>
+    <string name="reminder_trial_label">Probe-Ende</string>
+    <string name="reminders_none">Keine</string>
+    <string name="field_days_before">Tage vorher</string>
+    <string name="error_required">Pflichtfeld</string>
+    <string name="error_amount">Betrag wie 9,99 eingeben</string>
+    <string name="error_whole_number">Ganze Zahl eingeben</string>
+    <string name="error_positive">1 oder mehr eingeben</string>
+    <string name="error_start_for_term">Nötig, um das Ende der Laufzeit zu berechnen</string>
+    <string name="error_form">Bitte die markierten Felder prüfen.</string>
+    <string name="save_failed">Speichern hat nicht geklappt. Bitte noch einmal versuchen.</string>
+    <string name="permission_title">Benachrichtigungen erlauben</string>
+    <string name="permission_text">clearsubs erinnert dich vor dem letzten Kündigungstag, einer Abbuchung oder dem Ende einer Probezeit und braucht dafür Benachrichtigungen.</string>
+    <string name="permission_continue">Weiter</string>
+    <string name="permission_not_now">Nicht jetzt</string>
 </resources>

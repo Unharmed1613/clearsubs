@@ -33,4 +33,135 @@
     <string name="reminder_charge">%1$s: %2$s on %3$s</string>
     <string name="reminder_trial_end">%1$s: trial ends on %2$s</string>
     <string name="reminder_confirmation">%1$s: cancellation confirmation not here yet?</string>
+    <!-- Common -->
+    <string name="back">Back</string>
+    <string name="edit">Edit</string>
+    <string name="save">Save</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="expanded">expanded</string>
+    <string name="collapsed">collapsed</string>
+    <string name="placeholder_text">This screen follows soon.</string>
+    <plurals name="days_left">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <string name="days_left_today">today</string>
+
+    <!-- Home -->
+    <string name="menu_more">More options</string>
+    <string name="menu_archive">Archive</string>
+    <string name="menu_categories">Categories</string>
+    <string name="menu_export">Export</string>
+    <string name="menu_import">Import</string>
+    <string name="menu_settings">Settings</string>
+    <string name="menu_info">About</string>
+    <string name="totals_month">per month (avg.)</string>
+    <string name="totals_year">per year</string>
+    <string name="totals_this_month">this month</string>
+    <string name="totals_description">On average %1$s per month, %2$s per year, %3$s charged this month</string>
+    <string name="section_cancel_soon">Cancel soon</string>
+    <string name="section_subs">Subs</string>
+    <string name="cancel_soon_until">by %1$s</string>
+    <string name="cancel_soon_trial">trial until %1$s</string>
+    <string name="row_runs_until">cancelled, runs until %1$s</string>
+    <string name="row_trial_until">trial until %1$s</string>
+    <string name="row_trial_ends">trial, ends on %1$s</string>
+    <string name="row_shared_split">shared (1/%1$d of %2$s)</string>
+    <string name="row_shared_amount">your share of %1$s</string>
+    <string name="next_charge_on">next charge on %1$s</string>
+    <string name="add_sub">Add Sub</string>
+    <string name="empty_text">clearsubs keeps all your subscriptions and contracts in one place: what they cost, when they are charged and the last day to cancel.</string>
+    <string name="empty_button">Add first Sub</string>
+    <string name="notifications_blocked">Notifications are off, so reminders cannot show. Tap to allow them.</string>
+
+    <!-- Templates -->
+    <string name="templates_title">New Sub</string>
+    <string name="search_templates">Search …</string>
+    <string name="clear_search">Clear search</string>
+    <string name="own_sub">Own Sub</string>
+    <string name="templates_general">General</string>
+    <string name="templates_no_match">No template found. Add it as your own Sub.</string>
+    <string name="templates_brand_hint">Names are only for recognition. clearsubs is not affiliated with any of these providers.</string>
+
+    <!-- Form -->
+    <string name="edit_title_new">New Sub</string>
+    <string name="edit_title_edit">Edit Sub</string>
+    <string name="field_name">Name</string>
+    <string name="field_price">Price</string>
+    <string name="price_change_hint">The new price applies from the next charge; the old price is kept.</string>
+    <string name="field_interval">Billing interval</string>
+    <string name="interval_weekly">Weekly</string>
+    <string name="interval_monthly">Monthly</string>
+    <string name="interval_quarterly">Quarterly</string>
+    <string name="interval_half_yearly">Every six months</string>
+    <string name="interval_yearly">Yearly</string>
+    <string name="interval_custom">Custom</string>
+    <string name="field_every">Every</string>
+    <string name="field_unit">Unit</string>
+    <plurals name="unit_days">
+        <item quantity="one">day</item>
+        <item quantity="other">days</item>
+    </plurals>
+    <plurals name="unit_weeks">
+        <item quantity="one">week</item>
+        <item quantity="other">weeks</item>
+    </plurals>
+    <plurals name="unit_months">
+        <item quantity="one">month</item>
+        <item quantity="other">months</item>
+    </plurals>
+    <plurals name="unit_years">
+        <item quantity="one">year</item>
+        <item quantity="other">years</item>
+    </plurals>
+    <string name="field_next_charge">Next charge</string>
+    <string name="field_category">Category</string>
+    <string name="pick_date">Choose date: %1$s</string>
+    <string name="clear_date">Clear date: %1$s</string>
+    <string name="section_contract">Contract</string>
+    <string name="contract_hint">Leave the term empty for a Sub you can cancel at the end of every billing interval.</string>
+    <string name="field_start">Start date</string>
+    <string name="field_term">Term</string>
+    <string name="field_notice">Notice period</string>
+    <string name="field_renewal">Renews for</string>
+    <string name="term_summary">%1$s %2$s</string>
+    <string name="section_trial">Trial period</string>
+    <string name="field_trial_end">Trial ends on</string>
+    <string name="trial_summary">until %1$s</string>
+    <string name="trial_then">Afterwards it</string>
+    <string name="trial_paid">turns paid</string>
+    <string name="trial_ends">ends</string>
+    <string name="trial_ends_hint">A trial that ends costs nothing and has no charge.</string>
+    <string name="section_details">Details</string>
+    <string name="field_payment">Payment method</string>
+    <string name="field_payment_hint">For example “PayPal” or “Visa …1234”, never a full card number</string>
+    <string name="field_share">Own share</string>
+    <string name="share_full">Full price</string>
+    <string name="share_amount">Amount</string>
+    <string name="share_split">Split</string>
+    <string name="field_share_amount">Your amount per charge</string>
+    <string name="field_share_people">Divided by (people)</string>
+    <string name="field_customer_number">Customer number</string>
+    <string name="field_contract_number">Contract number</string>
+    <string name="field_plan">Plan</string>
+    <string name="field_link">Link</string>
+    <string name="field_note">Note</string>
+    <string name="section_reminders">Reminders</string>
+    <string name="reminder_cancel_label">Last cancellation day</string>
+    <string name="reminder_charge_label">Charge</string>
+    <string name="reminder_trial_label">Trial end</string>
+    <string name="reminders_none">None</string>
+    <string name="field_days_before">Days before</string>
+    <string name="error_required">Required</string>
+    <string name="error_amount">Enter an amount such as 9.99</string>
+    <string name="error_whole_number">Enter a whole number</string>
+    <string name="error_positive">Enter 1 or more</string>
+    <string name="error_start_for_term">Needed to work out when the term ends</string>
+    <string name="error_form">Please check the marked fields.</string>
+    <string name="save_failed">Could not save. Please try again.</string>
+    <string name="permission_title">Allow notifications</string>
+    <string name="permission_text">clearsubs reminds you before the last cancellation day, a charge or the end of a trial, and needs notifications for that.</string>
+    <string name="permission_continue">Continue</string>
+    <string name="permission_not_now">Not now</string>
 </resources>

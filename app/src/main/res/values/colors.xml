@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="icon_background">#0F304A</color>
+    <!-- Window background before Compose draws: clear-design role "page". -->
+    <color name="page">#EAF2F8</color>
 </resources>
