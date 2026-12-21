@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Provisional icon: a simple card. The final icon comes later. -->
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#B6CFE3" android:fillType="evenOdd" android:pathData="M32,40H76A4,4 0,0 1 80,44V64A4,4 0,0 1 76,68H32A4,4 0,0 1 28,64V44A4,4 0,0 1 32,40ZM32,48H76V52H32Z" />
-</vector>
