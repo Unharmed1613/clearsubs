@@ -94,4 +94,11 @@ class DetailLogicTest {
         assertNull(linkUri("  "))
         assertNull(linkUri(null))
     }
+
+    @Test fun localAndAppInternalSchemesAreRefused() {
+        for (link in listOf("file:///sdcard/Download/x.html", "FILE:///data/x", "content://media/1", "intent://x#Intent;end", "javascript:alert(1)", "data:text/html,x")) {
+            assertNull(link, linkUri(link))
+        }
+        assertEquals("tel:+49301234", linkUri("tel:+49301234"))
+    }
 }

@@ -1,6 +1,7 @@
 package eu.clearsubs.app.ui.edit
 
 import android.app.Application
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
@@ -79,12 +80,17 @@ fun EditScreen(route: Route.Edit, onBack: () -> Unit, onSaved: () -> Unit) {
     }
     LaunchedEffect(state.missing) { if (state.missing) onBack() }
 
+    // Back with unsaved input asks first, from the top bar and from the system back gesture.
+    var confirmDiscard by rememberSaveable { mutableStateOf(false) }
+    val leave = { if (state.hasUnsavedChanges) confirmDiscard = true else onBack() }
+    BackHandler(enabled = state.hasUnsavedChanges) { confirmDiscard = true }
+
     Scaffold(
         containerColor = c.page,
         topBar = {
             ClearTopBar(
                 title = subString(if (route.isNew) R.string.edit_title_new else R.string.edit_title_edit),
-                navigationIcon = { BackButton(onBack) },
+                navigationIcon = { BackButton(leave) },
                 actions = {
                     TextButton(onClick = viewModel::save, enabled = state.form != null && !state.saving) {
                         Text(stringResource(R.string.save), color = c.mark)
@@ -147,6 +153,20 @@ fun EditScreen(route: Route.Edit, onBack: () -> Unit, onSaved: () -> Unit) {
         }
     }
 
+    if (confirmDiscard) {
+        AlertDialog(
+            onDismissRequest = { confirmDiscard = false },
+            title = { Text(stringResource(R.string.discard_title)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirmDiscard = false
+                    onBack()
+                }) { Text(stringResource(R.string.discard), color = c.error) }
+            },
+            dismissButton = { TextButton(onClick = { confirmDiscard = false }) { Text(stringResource(R.string.keep_editing)) } },
+        )
+    }
+
     if (explainPermission) {
         val permission = NotificationPermission.name
         AlertDialog(
@@ -177,7 +197,7 @@ fun EditScreen(route: Route.Edit, onBack: () -> Unit, onSaved: () -> Unit) {
 private fun EditFormContent(
     form: EditForm,
     errors: Map<Field, Problem>,
-    currencyCode: String,
+    currencyCode: String?,
     categories: List<Category>,
     isNew: Boolean,
     update: ((EditForm) -> EditForm) -> Unit,

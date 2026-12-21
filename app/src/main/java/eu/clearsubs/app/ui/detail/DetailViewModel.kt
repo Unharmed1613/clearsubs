@@ -24,7 +24,8 @@ data class DetailState(
     val loaded: Boolean = false,
     val sub: Sub? = null,
     val category: Category? = null,
-    val currencyCode: String = "EUR",
+    /** Null while the currency follows the language; resolve with [eu.clearsubs.app.ui.currencyFor]. */
+    val currencyCode: String? = null,
     val today: LocalDate = LocalDate.now(),
 )
 
@@ -45,7 +46,7 @@ class DetailViewModel(application: Application, private val subId: Long) : Andro
     val state: StateFlow<DetailState> = combine(
         repository.subs,
         repository.categories,
-        settings.currencyCode,
+        settings.chosenCurrencyCode,
         today,
         deleting,
     ) { subs, categories, currency, day, isDeleting ->

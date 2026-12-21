@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalConfiguration
 import eu.clearsubs.app.core.roundForDisplay
+import eu.clearsubs.app.data.defaultCurrencyCode
 import java.math.BigDecimal
 import java.math.RoundingMode
 import java.text.NumberFormat
@@ -67,10 +68,15 @@ class DateFormats(locale: Locale) {
 @Composable
 fun currentLocale(): Locale = LocalConfiguration.current.locales[0]
 
+/** The chosen [currencyCode], or the one of the current language while none was chosen. */
 @Composable
-fun rememberMoneyFormat(currencyCode: String): MoneyFormat {
+fun currencyFor(currencyCode: String?): String = currencyCode ?: defaultCurrencyCode(currentLocale())
+
+@Composable
+fun rememberMoneyFormat(currencyCode: String?): MoneyFormat {
     val locale = currentLocale()
-    return remember(currencyCode, locale) { MoneyFormat(currencyCode, locale) }
+    val code = currencyFor(currencyCode)
+    return remember(code, locale) { MoneyFormat(code, locale) }
 }
 
 @Composable

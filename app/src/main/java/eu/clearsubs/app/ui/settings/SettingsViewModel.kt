@@ -35,7 +35,8 @@ import kotlinx.coroutines.withContext
 
 data class SettingsState(
     val loaded: Boolean = false,
-    val currencyCode: String = "EUR",
+    /** Null while the currency follows the language; resolve with [eu.clearsubs.app.ui.currencyFor]. */
+    val currencyCode: String? = null,
     val reminderTime: LocalTime = LocalTime.of(9, 0),
     val backupEnabled: Boolean = false,
     val useAbo: Boolean = false,
@@ -72,7 +73,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     private val backup = Backup(application.contentResolver, repository, settings, RoomBackupSink(db, settings))
 
     val state: StateFlow<SettingsState> = combine(
-        settings.currencyCode,
+        settings.chosenCurrencyCode,
         settings.reminderTime,
         settings.backupEnabled,
         settings.useAbo,

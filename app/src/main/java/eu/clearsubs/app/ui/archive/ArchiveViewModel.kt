@@ -19,7 +19,8 @@ import kotlinx.coroutines.launch
 data class ArchiveState(
     val loaded: Boolean = false,
     val rows: List<ArchiveRow> = emptyList(),
-    val currencyCode: String = "EUR",
+    /** Null while the currency follows the language; resolve with [eu.clearsubs.app.ui.currencyFor]. */
+    val currencyCode: String? = null,
 )
 
 class ArchiveViewModel(application: Application) : AndroidViewModel(application) {
@@ -29,7 +30,7 @@ class ArchiveViewModel(application: Application) : AndroidViewModel(application)
     private val _failed = MutableStateFlow(false)
     val failed: StateFlow<Boolean> = _failed.asStateFlow()
 
-    val state: StateFlow<ArchiveState> = combine(repository.subs, settings.currencyCode) { subs, currency ->
+    val state: StateFlow<ArchiveState> = combine(repository.subs, settings.chosenCurrencyCode) { subs, currency ->
         ArchiveState(loaded = true, rows = archiveRows(subs), currencyCode = currency)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ArchiveState())
 

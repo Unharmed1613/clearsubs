@@ -70,6 +70,7 @@ import eu.clearsubs.app.data.backupFileName
 import eu.clearsubs.app.data.csvFileName
 import eu.clearsubs.app.ui.BackButton
 import eu.clearsubs.app.ui.ClearTopBar
+import eu.clearsubs.app.ui.currencyFor
 import eu.clearsubs.app.ui.currentLocale
 import eu.clearsubs.app.ui.theme.clearColors
 import java.time.LocalTime
@@ -142,13 +143,14 @@ fun SettingsScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(bottom = 24.dp),
         ) {
+            val currencyCode = currencyFor(state.currencyCode)
             Group {
                 val locale = currentLocale()
                 NavRow(
                     title = stringResource(R.string.settings_currency),
-                    value = "${state.currencyCode} · ${currencyName(state.currencyCode, locale)}",
+                    value = "$currencyCode · ${currencyName(currencyCode, locale)}",
                     onClick = {
-                        viewModel.loadCurrencies(state.currencyCode)
+                        viewModel.loadCurrencies(currencyCode)
                         currencyDialog = true
                     },
                 )
@@ -197,7 +199,7 @@ fun SettingsScreen(
         val options by viewModel.currencies.collectAsStateWithLifecycle()
         CurrencyDialog(
             options = options,
-            selected = state.currencyCode,
+            selected = currencyFor(state.currencyCode),
             onPick = { code ->
                 currencyDialog = false
                 viewModel.setCurrency(code)
@@ -229,7 +231,9 @@ fun SettingsScreen(
     if (messageText != null && isError) {
         AlertDialog(
             onDismissRequest = viewModel::messageShown,
-            title = { Text(stringResource(R.string.file_problem_title)) },
+            title = {
+                Text(stringResource(if (message == FileMessage.ExportFailed) R.string.export_failed_title else R.string.file_problem_title))
+            },
             text = { Text(messageText) },
             confirmButton = { TextButton(onClick = viewModel::messageShown) { Text(stringResource(R.string.ok)) } },
         )

@@ -76,7 +76,11 @@ fun cancellationProblem(cancelledOn: LocalDate, endsOn: LocalDate?): Cancellatio
 fun linkUri(link: String?): String? {
     val t = link?.trim().orEmpty()
     if (t.isEmpty()) return null
+    // Local files and app-internal schemes are never opened from a typed link.
+    if (refusedSchemes.any { t.startsWith(it, ignoreCase = true) }) return null
     val hasScheme = Regex("^[a-zA-Z][a-zA-Z0-9+.-]*://").containsMatchIn(t) ||
         t.startsWith("mailto:", ignoreCase = true) || t.startsWith("tel:", ignoreCase = true)
     return if (hasScheme) t else "https://$t"
 }
+
+private val refusedSchemes = listOf("file:", "content:", "intent:", "javascript:", "data:")

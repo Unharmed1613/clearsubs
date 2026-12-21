@@ -63,6 +63,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import eu.clearsubs.app.R
 import eu.clearsubs.app.core.SpanUnit
@@ -258,7 +259,9 @@ fun <T> ChoiceInput(
             value = text(value),
             onValueChange = {},
             readOnly = true,
-            singleLine = true,
+            // Long names (large font) wrap instead of being cut off mid-word.
+            singleLine = false,
+            maxLines = 3,
             label = { Text(label) },
             leadingIcon = icon?.let { { Icon(it(value), contentDescription = null, tint = clearColors.mark) } },
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = open) },
@@ -270,7 +273,7 @@ fun <T> ChoiceInput(
         ExposedDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             options.forEach { option ->
                 DropdownMenuItem(
-                    text = { Text(text(option)) },
+                    text = { Text(text(option), maxLines = 2, overflow = TextOverflow.Ellipsis) },
                     leadingIcon = icon?.let { { Icon(it(option), contentDescription = null, tint = clearColors.mark) } },
                     onClick = {
                         onChange(option)

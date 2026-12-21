@@ -70,7 +70,10 @@ fun ClearSubsTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composa
         surface = c.raised, onSurface = c.heading, surfaceVariant = c.soft, onSurfaceVariant = c.body,
         surfaceContainerLowest = c.raised, surfaceContainerLow = c.raised, surfaceContainer = c.raised,
         surfaceContainerHigh = c.raised, surfaceContainerHighest = c.soft, surfaceBright = c.raised, surfaceDim = c.soft,
-        inverseSurface = c.heading, inverseOnSurface = c.page, inversePrimary = c.tint,
+        // Snackbars: dark on the light page; in dark mode a raised blue, never a white block.
+        inverseSurface = if (darkTheme) c.tint else c.heading,
+        inverseOnSurface = if (darkTheme) c.heading else c.page,
+        inversePrimary = if (darkTheme) c.mark else c.tint,
         outline = c.body, outlineVariant = c.tint, error = c.error, onError = c.page, scrim = Dark.page,
     )
     CompositionLocalProvider(LocalClearColors provides c) {

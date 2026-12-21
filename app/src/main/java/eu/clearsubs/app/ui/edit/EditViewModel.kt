@@ -7,6 +7,7 @@ import eu.clearsubs.app.data.Category
 import eu.clearsubs.app.data.Settings
 import eu.clearsubs.app.data.StandardCategories
 import eu.clearsubs.app.data.Sub
+import eu.clearsubs.app.data.defaultCurrencyCode
 import eu.clearsubs.app.data.SubsDb
 import eu.clearsubs.app.data.SubsRepository
 import eu.clearsubs.app.reminders.NotificationPermission
@@ -27,16 +28,22 @@ import kotlinx.coroutines.launch
 data class EditState(
     /** Null while an existing Sub is still loading. */
     val form: EditForm? = null,
+    /** The form as loaded, to tell whether anything was changed. */
+    val initialForm: EditForm? = null,
     val errors: Map<Field, Problem> = emptyMap(),
     /** Errors are shown only after the first try to save. */
     val showErrors: Boolean = false,
-    val currencyCode: String = "EUR",
+    /** Null while the currency follows the language; resolve with [eu.clearsubs.app.ui.currencyFor]. */
+    val currencyCode: String? = null,
     val saving: Boolean = false,
     val outcome: SaveOutcome? = null,
     val saveFailed: Boolean = false,
     /** The Sub to edit no longer exists (deleted meanwhile). */
     val missing: Boolean = false,
-)
+) {
+    /** True if leaving now would lose typed input: the form differs from how it was loaded and was not saved. */
+    val hasUnsavedChanges: Boolean get() = outcome == null && form != null && form != initialForm
+}
 
 /** After saving: [askPermission] = explain and request the notification permission first. */
 data class SaveOutcome(val askPermission: Boolean)
@@ -54,9 +61,9 @@ class EditViewModel(application: Application, private val route: Route.Edit) : A
 
     init {
         viewModelScope.launch {
-            val currency = settings.currencyCode.first()
+            val currency = settings.chosenCurrencyCode.first()
             val locale = getApplication<Application>().resources.configuration.locales[0]
-            val money = MoneyFormat(currency, locale)
+            val money = MoneyFormat(currency ?: defaultCurrencyCode(locale), locale)
             val form = if (route.isNew) {
                 val all = repository.categories.first()
                 val categoryId = (all.firstOrNull { it.key == route.categoryKey } ?: all.firstOrNull { it.key == StandardCategories.OTHER })?.id
@@ -66,7 +73,7 @@ class EditViewModel(application: Application, private val route: Route.Edit) : A
                 original = sub
                 sub?.let { EditForm.of(it, LocalDate.now(), money::plain) }
             }
-            _state.update { it.copy(form = form, currencyCode = currency, missing = form == null) }
+            _state.update { it.copy(form = form, initialForm = form, currencyCode = currency, missing = form == null) }
         }
     }
 

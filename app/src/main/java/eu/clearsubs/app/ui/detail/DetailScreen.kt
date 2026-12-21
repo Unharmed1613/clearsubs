@@ -425,13 +425,13 @@ private fun CancellationBlock(sub: Sub, dates: DateFormats, onConfirm: () -> Uni
     }
 }
 
-/** Label above, value below, so long values wrap and nothing is cut off. [onCopy] = long press copies. */
+/** Label above, value below, so long values wrap and nothing is cut off. [onCopy] = tap or long press copies (TalkBack: double tap). */
 @Composable
 private fun DetailField(label: String, value: String, onCopy: (() -> Unit)? = null) {
     val c = clearColors
     val copyLabel = stringResource(R.string.copy)
     val modifier = if (onCopy != null) {
-        Modifier.combinedClickable(onClick = {}, onLongClick = onCopy, onLongClickLabel = copyLabel)
+        Modifier.combinedClickable(onClick = onCopy, onClickLabel = copyLabel, onLongClick = onCopy, onLongClickLabel = copyLabel)
     } else {
         Modifier.semantics(mergeDescendants = true) {}
     }
@@ -506,6 +506,7 @@ fun openLink(context: Context, uri: String): Boolean = try {
     true
 } catch (_: ActivityNotFoundException) {
     false
-} catch (_: SecurityException) {
+} catch (_: RuntimeException) {
+    // SecurityException, FileUriExposedException and other refusals: report "no app" instead of crashing.
     false
 }

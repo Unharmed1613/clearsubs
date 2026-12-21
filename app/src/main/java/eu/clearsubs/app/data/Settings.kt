@@ -42,6 +42,12 @@ class Settings(private val store: DataStore<Preferences>) {
     /** Currency code; changing it only changes the symbol, nothing is converted. */
     val currencyCode: Flow<String> = store.data.map { it[CURRENCY] ?: defaultCurrencyCode() }
 
+    /**
+     * The currency the user chose, or null while it follows the language. Screens resolve null with
+     * their current locale, so they follow a language change at once (the flow does not re-emit).
+     */
+    val chosenCurrencyCode: Flow<String?> = store.data.map { it[CURRENCY] }
+
     /** Time of day for reminders; 09:00 by default. */
     val reminderTime: Flow<LocalTime> = store.data.map {
         LocalTime.of(it[REMINDER_HOUR] ?: 9, it[REMINDER_MINUTE] ?: 0)

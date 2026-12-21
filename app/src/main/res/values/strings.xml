@@ -165,6 +165,10 @@
     <string name="error_too_large">%1$d or less</string>
     <string name="error_start_for_term">Needed to work out when the term ends</string>
     <string name="error_form">Please check the marked fields.</string>
+    <string name="discard_title">Discard changes?</string>
+    <string name="discard">Discard</string>
+    <string name="keep_editing">Keep editing</string>
+    <string name="export_failed_title">Export failed</string>
     <string name="save_failed">Could not save. Please try again.</string>
     <string name="permission_title">Allow notifications</string>
     <string name="permission_text">clearsubs reminds you before the last cancellation day, a charge or the end of a trial, and needs notifications for that.</string>
@@ -319,5 +323,5 @@
     <string name="info_rights">© 2026 Timo Genzen. All rights reserved. Rights holder: Timo Genzen.</string>
     <string name="info_text">The source code is public to read and review. Any other use of the code requires written permission. clearsubs contains AndroidX and Kotlin libraries, licensed under the Apache License 2.0.</string>
     <string name="info_repo">Source code on GitHub</string>
-    <string name="info_privacy">No ads, no account, no internet access. Your data stays on this device.</string>
+    <string name="info_privacy">No ads, no account, no internet access. Your data stays on this device unless you switch on Android backup.</string>
 </resources>

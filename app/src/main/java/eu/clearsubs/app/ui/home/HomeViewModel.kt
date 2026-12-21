@@ -22,7 +22,8 @@ import kotlinx.coroutines.launch
 data class HomeState(
     val loaded: Boolean = false,
     val today: LocalDate = LocalDate.now(),
-    val currencyCode: String = "EUR",
+    /** Null while the currency follows the language; resolve with [eu.clearsubs.app.ui.currencyFor]. */
+    val currencyCode: String? = null,
     val totals: Totals? = null,
     val cancelSoon: List<CancelSoon> = emptyList(),
     val rows: List<HomeRow> = emptyList(),
@@ -43,7 +44,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     val state: StateFlow<HomeState> = combine(
         repository.subs,
         repository.categories,
-        settings.currencyCode,
+        settings.chosenCurrencyCode,
         today,
         canPost,
     ) { subs, categories, currency, day, posting ->

@@ -165,6 +165,10 @@
     <string name="error_too_large">Höchstens %1$d</string>
     <string name="error_start_for_term">Nötig, um das Ende der Laufzeit zu berechnen</string>
     <string name="error_form">Bitte die markierten Felder prüfen.</string>
+    <string name="discard_title">Änderungen verwerfen?</string>
+    <string name="discard">Verwerfen</string>
+    <string name="keep_editing">Weiter bearbeiten</string>
+    <string name="export_failed_title">Export fehlgeschlagen</string>
     <string name="save_failed">Speichern hat nicht geklappt. Bitte noch einmal versuchen.</string>
     <string name="permission_title">Benachrichtigungen erlauben</string>
     <string name="permission_text">clearsubs erinnert dich vor dem letzten Kündigungstag, einer Abbuchung oder dem Ende einer Probezeit und braucht dafür Benachrichtigungen.</string>
@@ -319,5 +323,5 @@
     <string name="info_rights">© 2026 Timo Genzen. Alle Rechte vorbehalten. Rechteinhaber: Timo Genzen.</string>
     <string name="info_text">Der Quellcode ist öffentlich zum Lesen und Prüfen. Jede andere Nutzung des Codes braucht eine schriftliche Erlaubnis. clearsubs enthält AndroidX- und Kotlin-Bibliotheken unter der Apache License 2.0.</string>
     <string name="info_repo">Quellcode auf GitHub</string>
-    <string name="info_privacy">Keine Werbung, kein Konto, kein Internetzugriff. Deine Daten bleiben auf diesem Gerät.</string>
+    <string name="info_privacy">Keine Werbung, kein Konto, kein Internetzugriff. Deine Daten bleiben auf diesem Gerät, außer du schaltest die Android-Sicherung ein.</string>
 </resources>
