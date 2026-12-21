@@ -21,7 +21,10 @@ internal fun nextTriggerAt(now: LocalDateTime, time: LocalTime): LocalDateTime {
  * made up for, but a Reminder never comes before the set time.
  */
 internal fun isCatchUpDue(now: LocalDateTime, time: LocalTime, lastCheck: LocalDate?): Boolean =
-    (lastCheck == null || lastCheck < now.toLocalDate()) && !now.toLocalTime().isBefore(time)
+    (lastCheck == null || lastCheck < now.toLocalDate()) && isReminderTimeReached(now, time)
+
+/** True from today's reminder [time] on until midnight. */
+internal fun isReminderTimeReached(now: LocalDateTime, time: LocalTime): Boolean = !now.toLocalTime().isBefore(time)
 
 /**
  * The one daily alarm at the reminder time. Inexact on purpose: [AlarmManager.setAndAllowWhileIdle]

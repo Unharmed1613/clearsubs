@@ -68,6 +68,12 @@ fun dueReminders(subs: List<SubForReminders>, today: LocalDate, alreadySent: Set
     subs.flatMap { sub -> candidates(sub, today) }.filter { it !in alreadySent }
 
 /**
+ * The Reminders of [due] whose event is [today]. Posted right after a Sub was saved past the
+ * reminder time: tomorrow's check would be too late for them, all others wait for the next check.
+ */
+fun eventToday(due: List<DueReminder>, today: LocalDate): List<DueReminder> = due.filter { it.forDate == today }
+
+/**
  * The part of [sent] still worth keeping: keys of existing Subs whose event is today or later.
  * A CONFIRMATION key is kept while it still matches its Sub's open Cancellation, because its
  * event date lies in the past for as long as the reminder could be due.

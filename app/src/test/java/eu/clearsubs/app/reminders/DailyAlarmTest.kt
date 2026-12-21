@@ -38,4 +38,11 @@ class DailyAlarmTest {
         assertTrue("never checked yet", isCatchUpDue(at(21, 9), nine, null))
         assertFalse("today's check already ran", isCatchUpDue(at(21, 15), nine, today))
     }
+
+    @Test
+    fun `reminder time reached from the set time on`() {
+        assertFalse(isReminderTimeReached(at(21, 8, 59), nine))
+        assertTrue(isReminderTimeReached(at(21, 9), nine))
+        assertTrue(isReminderTimeReached(at(21, 15), nine))
+    }
 }

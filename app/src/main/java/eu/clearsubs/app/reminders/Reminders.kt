@@ -3,6 +3,7 @@ package eu.clearsubs.app.reminders
 import android.content.BroadcastReceiver
 import android.content.Context
 import eu.clearsubs.app.core.dueReminders
+import eu.clearsubs.app.core.eventToday
 import eu.clearsubs.app.core.parseReminderKey
 import eu.clearsubs.app.core.sentKeysToKeep
 import eu.clearsubs.app.data.Settings
@@ -19,8 +20,9 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
 /**
- * Entry points of the Reminders. The UI calls [onAppStart] when the app starts and
- * [onTimeChanged] after the reminder time was saved; the receivers call the rest.
+ * Entry points of the Reminders. The UI calls [onAppStart] when the app starts,
+ * [onTimeChanged] after the reminder time was saved and [onSubsChanged] after a Sub was saved,
+ * edited or its Cancellation changed; the receivers call the rest.
  */
 object Reminders {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
@@ -36,6 +38,15 @@ object Reminders {
     /** Call after [Settings.setReminderTime] has returned: moves the alarm to the new time. */
     fun onTimeChanged(context: Context) {
         scope.launch { rescheduleAndCatchUp(context.applicationContext) }
+    }
+
+    /**
+     * Call after a Sub was saved or changed. Past today's reminder time, a Reminder whose event is
+     * today is posted at once, since the next check (tomorrow) would be too late; all others wait
+     * for the next check at the set time. If today's check was missed, it runs in full now.
+     */
+    fun onSubsChanged(context: Context) {
+        scope.launch { checkAfterChange(context.applicationContext) }
     }
 
     internal fun runAsync(pending: BroadcastReceiver.PendingResult, block: suspend () -> Unit) {
@@ -64,12 +75,26 @@ object Reminders {
         if (isCatchUpDue(now, time, settings.lastReminderCheck.first())) check(context, settings, now.toLocalDate())
     }
 
+    private suspend fun checkAfterChange(context: Context) = mutex.withLock {
+        val settings = Settings(context)
+        val time = settings.reminderTime.first()
+        val now = LocalDateTime.now()
+        val today = now.toLocalDate()
+        when {
+            !isReminderTimeReached(now, time) -> Unit // today's check at the set time covers it
+            isCatchUpDue(now, time, settings.lastReminderCheck.first()) -> check(context, settings, today)
+            else -> check(context, settings, today, onlyEventToday = true)
+        }
+    }
+
     /**
      * Archives ended Subs, posts every due Reminder not sent yet and remembers those posted.
      * A Reminder that could not be posted (no permission) is not remembered, so it still comes
      * at a later check once notifications are allowed, as long as its event is not past.
+     * With [onlyEventToday] it posts only Reminders whose event is today and does not count as
+     * today's check.
      */
-    private suspend fun check(context: Context, settings: Settings, today: LocalDate) {
+    private suspend fun check(context: Context, settings: Settings, today: LocalDate, onlyEventToday: Boolean = false) {
         Notifier.createChannel(context)
         val repository = SubsRepository(SubsDb.shared(context))
         repository.autoArchive(today)
@@ -78,8 +103,9 @@ object Reminders {
         val plans = subs.map { it.toSubForReminders() }
         val sent = settings.sentReminderKeys.first().mapNotNullTo(mutableSetOf(), ::parseReminderKey)
         val notifier = Notifier(context, settings.currencyCode.first())
-        val posted = dueReminders(plans, today, sent).filter { notifier.post(it, byId.getValue(it.subId), today) }
+        val due = dueReminders(plans, today, sent).let { if (onlyEventToday) eventToday(it, today) else it }
+        val posted = due.filter { notifier.post(it, byId.getValue(it.subId), today) }
         settings.setSentReminderKeys(sentKeysToKeep(plans, today, sent + posted).mapTo(mutableSetOf()) { it.keyText() })
-        settings.setLastReminderCheck(today)
+        if (!onlyEventToday) settings.setLastReminderCheck(today)
     }
 }

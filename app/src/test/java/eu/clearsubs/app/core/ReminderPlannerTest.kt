@@ -183,6 +183,31 @@ class ReminderPlannerTest {
         )
     }
 
+    // Saved after the reminder time: only events of today are posted at once
+
+    @Test
+    fun `only reminders whose event is today are posted right after saving`() {
+        val due = listOf(
+            DueReminder(1, Kind.CANCEL, today),
+            DueReminder(1, Kind.CHARGE, d(23, 12, 2026)),
+            DueReminder(2, Kind.TRIAL_END, today),
+            DueReminder(3, Kind.CONFIRMATION, d(15, 12, 2026)),
+        )
+        assertEquals(
+            listOf(DueReminder(1, Kind.CANCEL, today), DueReminder(2, Kind.TRIAL_END, today)),
+            eventToday(due, today),
+        )
+    }
+
+    @Test
+    fun `last cancellation day today on a Sub saved after the reminder time is not lost`() {
+        // Next charge 29.12., no Notice period → Last cancellation day 28.12.; saved on 28.12. at 15:00.
+        val sub = monthly.copy(terms = monthly.terms.copy(noticePeriod = null, nextCharge = d(29, 12, 2026)))
+        val saveDay = d(28, 12, 2026)
+        assertEquals(listOf(DueReminder(1, Kind.CANCEL, saveDay)), eventToday(dueReminders(listOf(sub), saveDay, emptySet()), saveDay))
+        assertEquals("the next 9:00 check is too late", emptyList<DueReminder>(), due(sub, saveDay.plusDays(1)))
+    }
+
     // Cleanup of sent keys
 
     @Test
