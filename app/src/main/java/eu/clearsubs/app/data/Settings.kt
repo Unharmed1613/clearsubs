@@ -11,6 +11,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import eu.clearsubs.app.core.ExportSettings
 import java.time.LocalDate
 import java.time.LocalTime
 import java.util.Currency
@@ -49,6 +50,9 @@ class Settings(private val store: DataStore<Preferences>) {
     /** Android backup (Google); off by default (ADR 0003). */
     val backupEnabled: Flow<Boolean> = store.data.map { it[BACKUP] ?: false }
 
+    /** German UI only: say "Abo" instead of "Sub"; off by default. */
+    val useAbo: Flow<Boolean> = store.data.map { it[USE_ABO] ?: false }
+
     /** True once the notification permission was asked. */
     val notificationPermissionAsked: Flow<Boolean> = store.data.map { it[PERMISSION_ASKED] ?: false }
 
@@ -69,6 +73,24 @@ class Settings(private val store: DataStore<Preferences>) {
 
     suspend fun setBackupEnabled(enabled: Boolean) { store.edit { it[BACKUP] = enabled } }
 
+    suspend fun setUseAbo(on: Boolean) { store.edit { it[USE_ABO] = on } }
+
+    /**
+     * Takes over the settings of an imported file in one write: currency, reminder time and wording.
+     * The Android backup switch stays as chosen on this device (ADR 0003: only the user turns it on
+     * here). The sent Reminders are forgotten, since the imported Sub ids name other Subs.
+     */
+    suspend fun applyImported(imported: ExportSettings) {
+        val time = LocalTime.parse(imported.reminderTime)
+        store.edit {
+            it[CURRENCY] = imported.currency
+            it[REMINDER_HOUR] = time.hour
+            it[REMINDER_MINUTE] = time.minute
+            it[USE_ABO] = imported.useAbo
+            it.remove(SENT_REMINDERS)
+        }
+    }
+
     suspend fun setNotificationPermissionAsked(asked: Boolean) { store.edit { it[PERMISSION_ASKED] = asked } }
 
     suspend fun setSentReminderKeys(keys: Set<String>) { store.edit { it[SENT_REMINDERS] = keys } }
@@ -83,6 +105,7 @@ class Settings(private val store: DataStore<Preferences>) {
         val REMINDER_HOUR = intPreferencesKey("reminder_hour")
         val REMINDER_MINUTE = intPreferencesKey("reminder_minute")
         val BACKUP = booleanPreferencesKey("backup_enabled")
+        val USE_ABO = booleanPreferencesKey("use_abo")
         val PERMISSION_ASKED = booleanPreferencesKey("notification_permission_asked")
         val SENT_REMINDERS = stringSetPreferencesKey("sent_reminder_keys")
         val LAST_CHECK = stringPreferencesKey("last_reminder_check")

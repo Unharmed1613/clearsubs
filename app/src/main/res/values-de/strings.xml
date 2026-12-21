@@ -156,6 +156,7 @@
     <string name="error_amount">Betrag wie 9,99 eingeben</string>
     <string name="error_whole_number">Ganze Zahl eingeben</string>
     <string name="error_positive">1 oder mehr eingeben</string>
+    <string name="error_too_large">Höchstens %1$d</string>
     <string name="error_start_for_term">Nötig, um das Ende der Laufzeit zu berechnen</string>
     <string name="error_form">Bitte die markierten Felder prüfen.</string>
     <string name="save_failed">Speichern hat nicht geklappt. Bitte noch einmal versuchen.</string>
@@ -235,8 +236,8 @@
     <string name="export_failed">Die Datei ließ sich nicht speichern. Bitte versuch es noch einmal oder wähl einen anderen Ort.</string>
     <string name="import_title">Import</string>
     <plurals name="import_question">
-        <item quantity="one">Die Datei enthält %d Sub. Alle vorhandenen Daten ersetzen?</item>
-        <item quantity="other">Die Datei enthält %d Subs. Alle vorhandenen Daten ersetzen?</item>
+        <item quantity="one">Die Datei enthält %d Sub. Alle vorhandenen Daten und die Einstellungen (Währung, Uhrzeit der Erinnerungen) ersetzen?</item>
+        <item quantity="other">Die Datei enthält %d Subs. Alle vorhandenen Daten und die Einstellungen (Währung, Uhrzeit der Erinnerungen) ersetzen?</item>
     </plurals>
     <string name="import_replace">Ersetzen</string>
     <plurals name="import_done">

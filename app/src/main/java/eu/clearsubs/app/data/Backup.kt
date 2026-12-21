@@ -10,7 +10,6 @@ import eu.clearsubs.app.core.ExportSettings
 import eu.clearsubs.app.core.decodeExport
 import eu.clearsubs.app.core.encodeExport
 import java.time.LocalDate
-import java.time.LocalTime
 import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -64,9 +63,7 @@ class RoomBackupSink(private val db: SubsDb, private val settings: Settings) : B
                 dao.insertPrices(sub.prices.map { PriceEntity(subId = sub.id, amount = it.amount, validFrom = it.validFrom) })
             }
         }
-        settings.setCurrencyCode(file.settings.currency)
-        settings.setReminderTime(LocalTime.parse(file.settings.reminderTime))
-        settings.setBackupEnabled(file.settings.backupEnabled)
+        settings.applyImported(file.settings)
     }
 }
 
@@ -105,6 +102,7 @@ class Backup(
         currency = settings.currencyCode.first(),
         reminderTime = settings.reminderTime.first().toString(),
         backupEnabled = settings.backupEnabled.first(),
+        useAbo = settings.useAbo.first(),
     )
 
     private suspend fun write(uri: Uri, text: String) = withContext(Dispatchers.IO) {

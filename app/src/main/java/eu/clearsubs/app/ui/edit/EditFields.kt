@@ -67,6 +67,7 @@ import androidx.compose.ui.unit.dp
 import eu.clearsubs.app.R
 import eu.clearsubs.app.core.SpanUnit
 import eu.clearsubs.app.ui.rememberDateFormats
+import eu.clearsubs.app.core.MAX_SPAN_AMOUNT
 import eu.clearsubs.app.ui.theme.clearColors
 import java.time.Instant
 import java.time.LocalDate
@@ -80,6 +81,7 @@ fun problemText(problem: Problem?): String? = when (problem) {
     Problem.AMOUNT -> stringResource(R.string.error_amount)
     Problem.WHOLE_NUMBER -> stringResource(R.string.error_whole_number)
     Problem.POSITIVE -> stringResource(R.string.error_positive)
+    Problem.TOO_LARGE -> stringResource(R.string.error_too_large, MAX_SPAN_AMOUNT)
     Problem.START_FOR_TERM -> stringResource(R.string.error_start_for_term)
 }
 

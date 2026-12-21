@@ -156,6 +156,7 @@
     <string name="error_amount">Enter an amount such as 9.99</string>
     <string name="error_whole_number">Enter a whole number</string>
     <string name="error_positive">Enter 1 or more</string>
+    <string name="error_too_large">%1$d or less</string>
     <string name="error_start_for_term">Needed to work out when the term ends</string>
     <string name="error_form">Please check the marked fields.</string>
     <string name="save_failed">Could not save. Please try again.</string>
@@ -235,8 +236,8 @@
     <string name="export_failed">Could not save the file. Please try again or choose another place.</string>
     <string name="import_title">Import</string>
     <plurals name="import_question">
-        <item quantity="one">The file holds %d Sub. Replace all existing data?</item>
-        <item quantity="other">The file holds %d Subs. Replace all existing data?</item>
+        <item quantity="one">The file holds %d Sub. Replace all existing data and the settings (currency, reminder time)?</item>
+        <item quantity="other">The file holds %d Subs. Replace all existing data and the settings (currency, reminder time)?</item>
     </plurals>
     <string name="import_replace">Replace</string>
     <plurals name="import_done">

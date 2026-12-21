@@ -5,6 +5,7 @@ import eu.clearsubs.app.core.Share
 import eu.clearsubs.app.core.Span
 import eu.clearsubs.app.core.SpanUnit
 import eu.clearsubs.app.core.TrialOutcome
+import eu.clearsubs.app.core.nextCharge
 import eu.clearsubs.app.data.ReminderDefaults
 import eu.clearsubs.app.data.Sub
 import java.math.BigDecimal
@@ -47,6 +48,22 @@ class EditFormTest {
         assertEquals(Problem.REQUIRED, problems[Field.PRICE])
         assertEquals(Problem.REQUIRED, problems[Field.NEXT_CHARGE])
         assertEquals(3, problems.size)
+    }
+
+    @Test fun spansAreCappedAt1000() {
+        val long = valid.copy(
+            interval = IntervalChoice.CUSTOM, customInterval = SpanInput("1001", SpanUnit.DAYS),
+            term = SpanInput("1001"), notice = SpanInput("1001"), renewal = SpanInput("1001"),
+            start = LocalDate.of(2025, 1, 15),
+        )
+        val problems = long.validate()
+        for (field in listOf(Field.INTERVAL, Field.TERM, Field.NOTICE, Field.RENEWAL)) {
+            assertEquals(field.name, Problem.TOO_LARGE, problems[field])
+        }
+        val longest = long.copy(
+            customInterval = SpanInput("1000", SpanUnit.DAYS), term = SpanInput("1000"), notice = SpanInput("1000"), renewal = SpanInput("1000"),
+        )
+        assertTrue(longest.validate().isEmpty())
     }
 
     @Test fun badPrice() = assertEquals(Problem.AMOUNT, valid.copy(price = "abc").validate()[Field.PRICE])
@@ -208,6 +225,28 @@ class EditFormTest {
         val form = EditForm.of(planned, today) { it.toPlainString() }
         assertEquals("34.99", form.price)
         assertNull(form.toSub(planned, today, 12).newPrice)
+    }
+
+    @Test fun changingOnlyTheIntervalKeepsTheDayOfMonth() {
+        // Charged on the 31st; next Charge shown as 31.12.2026. Switch to quarterly, date untouched.
+        val form = EditForm.of(existing, today) { it.toPlainString() }.copy(interval = IntervalChoice.QUARTERLY)
+        val sub = form.toSub(existing, today, 12).sub
+        assertEquals(Span(3, SpanUnit.MONTHS), sub.interval)
+        val anchor = checkNotNull(sub.chargeAnchor)
+        assertEquals(LocalDate.of(2026, 12, 31), nextCharge(anchor, sub.interval, today))
+        // The schedule keeps the 31st where the month has one, not the 28th of February.
+        assertEquals(LocalDate.of(2027, 3, 31), nextCharge(anchor, sub.interval, LocalDate.of(2027, 1, 1)))
+    }
+
+    @Test fun changingOnlyTheIntervalWhenTheShownDateWasClampedKeepsTheDayOfMonth() {
+        // On 01.02.2027 the next Charge of a Sub charged on the 31st is 28.02.2027 (clamped).
+        val feb = LocalDate.of(2027, 2, 1)
+        val form = EditForm.of(existing, feb) { it.toPlainString() }.copy(interval = IntervalChoice.QUARTERLY)
+        assertEquals(LocalDate.of(2027, 2, 28), form.nextCharge)
+        val sub = form.toSub(existing, feb, 12).sub
+        val anchor = checkNotNull(sub.chargeAnchor)
+        assertEquals(LocalDate.of(2027, 2, 28), nextCharge(anchor, sub.interval, feb))
+        assertEquals(LocalDate.of(2027, 5, 31), nextCharge(anchor, sub.interval, LocalDate.of(2027, 3, 1)))
     }
 
     @Test fun intervalChoiceOfSpan() {

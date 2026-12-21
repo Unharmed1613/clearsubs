@@ -2,6 +2,9 @@ package eu.clearsubs.app.core
 
 import java.time.LocalDate
 
+/** Longest Span amount the app accepts (form and import), so a typo like 10000 years cannot overflow dates. */
+const val MAX_SPAN_AMOUNT = 1000
+
 enum class SpanUnit { DAYS, WEEKS, MONTHS, YEARS }
 
 /** A length of time such as a Term, Notice period, Renewal period or Billing interval. */

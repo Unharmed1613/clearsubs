@@ -9,7 +9,8 @@ The JSON export is the backup and import format of clearsubs and the planned inp
 - Money is a plain decimal string with a dot, never a JSON number: `"9.90"`. Trailing zeros are kept.
 - Spans are objects `{"amount": 3, "unit": "MONTHS"}` with `unit` one of `DAYS`, `WEEKS`, `MONTHS`, `YEARS`.
 - Fields marked optional may be missing or `null`. Readers must ignore unknown fields.
-- All `id` values are numbers that identify rows inside the file; they are kept on import so references stay intact.
+- All `id` values are numbers of 1 or higher that identify rows inside the file; they are kept on import so references stay intact.
+- Every span amount is at most 1000.
 
 ## Version policy
 
@@ -32,7 +33,8 @@ reader would misread (renamed or removed field, changed meaning) increases it. A
 |---|---|---|
 | `currency` | string | ISO 4217 code, for example `EUR`. Only the symbol; amounts are never converted |
 | `reminderTime` | string | Time of day of reminders, `HH:mm` |
-| `backupEnabled` | bool | Android backup switched on (ADR 0003) |
+| `backupEnabled` | bool | Android backup switched on (ADR 0003). Informational: an import keeps the switch of the importing device |
+| `useAbo` | bool, optional | German UI shows "Abo" instead of "Sub" (ADR 0001 addendum). Missing means `false` |
 
 ## `categories[]`
 
@@ -52,18 +54,18 @@ Exactly one of `key` and `name` is set.
 | `id` | int | Unique in the file |
 | `name` | string | |
 | `categoryId` | int | An `id` in `categories` |
-| `interval` | span | Billing interval; amount greater than 0 |
+| `interval` | span | Billing interval; amount 1 to 1000 |
 | `chargeAnchor` | date, optional | A Charge date; all other Charges follow from it and `interval`. Missing if no Charge follows |
 | `prices` | array | At least one `{ "amount": "9.90", "validFrom": "2026-01-01" }`. A price holds for every Charge from `validFrom` until the next entry; no two entries share a `validFrom` (ADR 0006) |
 | `start` | date, optional | Start date of the contract |
-| `term` | span, optional | Minimum term |
-| `noticePeriod` | span, optional | Notice period |
-| `renewalPeriod` | span | How long the Sub runs on after its term; amount greater than 0 |
+| `term` | span, optional | Minimum term; amount 1 to 1000 |
+| `noticePeriod` | span, optional | Notice period; amount 0 to 1000 |
+| `renewalPeriod` | span | How long the Sub runs on after its term; amount 1 to 1000 |
 | `trialEnd` | date, optional | End of a trial |
 | `trialOutcome` | string, optional | `PAID` (becomes paid) or `ENDS` (just ends) |
-| `share` | object | `{ "kind": "full" }`, `{ "kind": "amount", "value": "4.50" }` (own amount per Charge) or `{ "kind": "split", "value": "3" }` (price divided by 3 people) |
+| `share` | object | `{ "kind": "full" }`, `{ "kind": "amount", "value": "4.50" }` (own amount per Charge) or `{ "kind": "split", "value": "3" }` (price divided by 3 people). An own amount is not negative, the number of people is 1 or more |
 | `paymentMethod`, `customerNumber`, `contractNumber`, `plan`, `link`, `note` | string, optional | Free text |
-| `cancelReminder`, `chargeReminder`, `trialReminder` | `{ "enabled": bool, "daysBefore": int }` | Reminder settings |
+| `cancelReminder`, `chargeReminder`, `trialReminder` | `{ "enabled": bool, "daysBefore": int }` | Reminder settings; `daysBefore` is not negative |
 | `cancelledOn` | date, optional | Day the Cancellation was made |
 | `endsOn` | date, optional | Day the Sub ends because of the Cancellation |
 | `confirmedOn` | date, optional | Day the Confirmation arrived |
@@ -71,12 +73,14 @@ Exactly one of `key` and `name` is set.
 
 ## Not exported
 
-The "notification permission asked" flag is device state and is not part of the file.
+The "notification permission asked" flag and the list of Reminders already shown are device state and are not part of the file.
 
 ## Import
 
 Importing replaces all data in one transaction. A file that is not valid JSON, has a higher `formatVersion`,
 contains an invalid value, an unknown reference, or two prices with the same `validFrom` for one Sub changes nothing.
+The settings `currency`, `reminderTime` and `useAbo` are taken over; `backupEnabled` is not, and the record of
+Reminders already shown is cleared.
 
 ## CSV
 

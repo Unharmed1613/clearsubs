@@ -74,6 +74,40 @@ class ExportFormatTest {
         assertTrue(decodeExport(encodeExport(file(sub(), categories = cats))) is DecodeResult.Malformed)
     }
 
+    @Test fun `spans longer than 1000, ids below 1 and negative own amounts are malformed`() {
+        val bad = listOf(
+            sub().copy(interval = ExportSpan(1001, "DAYS")),
+            sub().copy(renewalPeriod = ExportSpan(1001, "MONTHS")),
+            sub().copy(term = ExportSpan(1001, "MONTHS")),
+            sub().copy(noticePeriod = ExportSpan(1001, "DAYS")),
+            sub().copy(term = ExportSpan(0, "MONTHS")),
+            sub(id = 0),
+            sub(id = -5),
+            sub().copy(share = ExportShare("amount", "-1.00")),
+            sub().copy(cancelReminder = ExportReminder(true, -1)),
+        )
+        for (s in bad) assertTrue("$s", decodeExport(encodeExport(file(s))) is DecodeResult.Malformed)
+        val zeroCategory = listOf(ExportCategory(0, key = "other"))
+        assertTrue(decodeExport(encodeExport(file(sub(categoryId = 0), categories = zeroCategory))) is DecodeResult.Malformed)
+    }
+
+    @Test fun `spans up to 1000 and a notice period of 0 are fine`() {
+        val ok = sub().copy(
+            interval = ExportSpan(1000, "DAYS"), renewalPeriod = ExportSpan(1000, "MONTHS"),
+            term = ExportSpan(1000, "MONTHS"), noticePeriod = ExportSpan(0, "DAYS"),
+            share = ExportShare("amount", "0"),
+        )
+        assertTrue(decodeExport(encodeExport(file(ok))) is DecodeResult.Ok)
+    }
+
+    @Test fun `a file without the Abo setting reads it as off, a file with it keeps it`() {
+        val old = encodeExport(file(sub())).replace(",\n        \"useAbo\": false", "")
+        assertTrue(old, !old.contains("useAbo"))
+        assertEquals(false, (decodeExport(old) as DecodeResult.Ok).file.settings.useAbo)
+        val on = file(sub()).copy(settings = ExportSettings("EUR", "09:00", false, useAbo = true))
+        assertEquals(true, decoded(on).settings.useAbo)
+    }
+
     @Test fun `a leading BOM is tolerated`() {
         assertTrue(decodeExport("\uFEFF" + encodeExport(file(sub()))) is DecodeResult.Ok)
     }

@@ -1,11 +1,13 @@
 package eu.clearsubs.app.ui.edit
 
+import eu.clearsubs.app.core.MAX_SPAN_AMOUNT
 import eu.clearsubs.app.core.PricePoint
 import eu.clearsubs.app.core.Share
 import eu.clearsubs.app.core.Span
 import eu.clearsubs.app.core.SpanUnit
 import eu.clearsubs.app.core.TrialOutcome
 import eu.clearsubs.app.core.nextCharge
+import eu.clearsubs.app.core.plus
 import eu.clearsubs.app.core.priceOn
 import eu.clearsubs.app.data.ReminderDefaults
 import eu.clearsubs.app.data.ReminderSetting
@@ -69,7 +71,7 @@ enum class Field {
 }
 
 /** Why a field is wrong. */
-enum class Problem { REQUIRED, AMOUNT, WHOLE_NUMBER, POSITIVE, START_FOR_TERM }
+enum class Problem { REQUIRED, AMOUNT, WHOLE_NUMBER, POSITIVE, TOO_LARGE, START_FOR_TERM }
 
 /**
  * Everything the form holds, as typed. Turned into a [Sub] by [toSub] once [validate] finds nothing.
@@ -192,15 +194,16 @@ fun parseAmount(text: String): BigDecimal? {
 
 private fun parseWhole(text: String): Int? = text.trim().toIntOrNull()
 
-/** The [Span] of a filled [SpanInput] if its amount is a whole number ≥ [min], else null. */
-private fun SpanInput.toSpan(min: Int): Span? = parseWhole(amount)?.takeIf { it >= min }?.let { Span(it, unit) }
+/** The [Span] of a filled [SpanInput] if its amount is a whole number from [min] to [MAX_SPAN_AMOUNT], else null. */
+private fun SpanInput.toSpan(min: Int): Span? = parseWhole(amount)?.takeIf { it in min..MAX_SPAN_AMOUNT }?.let { Span(it, unit) }
 
 /** The chosen Billing interval, or null if the custom one is not valid. */
 fun EditForm.intervalSpan(): Span? = interval.span ?: customInterval.toSpan(min = 1)
 
 /**
  * Checks the form. Required: name, price, Billing interval and Next charge, except for a trial
- * that ends (no price, no Charge). A Term needs a Start date and a Renewal period. Optional
+ * that ends (no price, no Charge). A Term needs a Start date and a Renewal period. Every length
+ * is at most [MAX_SPAN_AMOUNT]. Optional
  * fields are checked only when filled; Reminder days only when the Reminder is on. Empty means valid.
  */
 fun EditForm.validate(): Map<Field, Problem> = buildMap {
@@ -244,6 +247,7 @@ private fun MutableMap<Field, Problem>.checkSpan(field: Field, input: SpanInput,
     when {
         n == null -> put(field, Problem.WHOLE_NUMBER)
         n < min -> put(field, Problem.POSITIVE)
+        n > MAX_SPAN_AMOUNT -> put(field, Problem.TOO_LARGE)
     }
 }
 
@@ -313,12 +317,33 @@ private fun shownPrice(original: Sub, today: LocalDate): BigDecimal {
     return priceOn(original.prices, charge ?: today)
 }
 
+/**
+ * The Charge anchor to save. With the date untouched the old anchor stays; if only the interval
+ * changed, the new schedule runs through the shown date and keeps the old anchor's day of month
+ * (a Sub charged on the 31st stays on the 31st, also when the date shown was clamped to the 28th).
+ */
 private fun EditForm.chargeAnchor(original: Sub?, today: LocalDate, interval: Span): LocalDate? {
     val oldAnchor = original?.chargeAnchor
-    if (oldAnchor != null && interval == original.interval && nextCharge == nextCharge(oldAnchor, original.interval, today)) {
-        return oldAnchor
+    val date = nextCharge
+    if (oldAnchor == null || date == null || date != nextCharge(oldAnchor, original.interval, today)) return date
+    if (interval == original.interval) return oldAnchor
+    return anchorKeepingDay(date, oldAnchor.dayOfMonth, interval)
+}
+
+/**
+ * An anchor whose schedule with [interval] hits [date] and otherwise falls on [day] of the month.
+ * [date] itself if it is on [day] or the interval is not counted in months; else the latest
+ * earlier Charge of that schedule whose month has [day], so later Charges are not clamped for good.
+ */
+internal fun anchorKeepingDay(date: LocalDate, day: Int, interval: Span): LocalDate {
+    if (date.dayOfMonth == day || (interval.unit != SpanUnit.MONTHS && interval.unit != SpanUnit.YEARS)) return date
+    for (k in 1..12) {
+        val month = date.withDayOfMonth(1).plus(interval, -k)
+        if (month.lengthOfMonth() < day) continue
+        val anchor = month.withDayOfMonth(day)
+        if (anchor.plus(interval, k) == date) return anchor
     }
-    return nextCharge
+    return date
 }
 
 private fun ReminderInput.toSetting(): ReminderSetting = ReminderSetting(enabled, parseWhole(days)?.coerceAtLeast(0) ?: 0)

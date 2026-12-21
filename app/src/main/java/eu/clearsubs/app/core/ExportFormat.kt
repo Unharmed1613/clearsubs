@@ -34,6 +34,8 @@ data class ExportSettings(
     /** "HH:mm". */
     val reminderTime: String,
     val backupEnabled: Boolean,
+    /** German UI says "Abo" instead of "Sub"; missing in older files, then off. */
+    val useAbo: Boolean = false,
 )
 
 /** A standard category has a [key] and no [name]; a custom one has a [name] and no key. */
@@ -145,12 +147,14 @@ private fun ExportFile.validate() {
     val categoryIds = HashSet<Long>()
     val keys = HashSet<String>()
     for (c in categories) {
+        require(c.id > 0) { "Category id ${c.id} must be 1 or higher" }
         require(categoryIds.add(c.id)) { "Duplicate category id ${c.id}" }
         require((c.key != null) != (c.name != null)) { "Category ${c.id} needs exactly one of key and name" }
         c.key?.let { require(keys.add(it)) { "Duplicate category key $it" } }
     }
     val subIds = HashSet<Long>()
     for (s in subs) {
+        require(s.id > 0) { "Sub id ${s.id} must be 1 or higher" }
         require(subIds.add(s.id)) { "Duplicate Sub id ${s.id}" }
         require(s.categoryId in categoryIds) { "Sub ${s.id} refers to unknown category ${s.categoryId}" }
         require(s.prices.isNotEmpty()) { "Sub ${s.id} has no price" }
@@ -159,15 +163,25 @@ private fun ExportFile.validate() {
             require(p.amount().signum() >= 0) { "Negative price in Sub ${s.id}" }
             require(dates.add(p.validFromDate())) { "Sub ${s.id} has two prices valid from ${p.validFrom}" }
         }
-        require(s.interval.toSpan().amount > 0) { "Sub ${s.id}: interval must be positive" }
-        require(s.renewalPeriod.toSpan().amount > 0) { "Sub ${s.id}: renewalPeriod must be positive" }
-        s.term?.toSpan()
-        s.noticePeriod?.toSpan()
+        s.interval.checkAmount(s.id, "interval", min = 1)
+        s.renewalPeriod.checkAmount(s.id, "renewalPeriod", min = 1)
+        s.term?.checkAmount(s.id, "term", min = 1)
+        s.noticePeriod?.checkAmount(s.id, "noticePeriod", min = 0)
+        for (r in listOf(s.cancelReminder, s.chargeReminder, s.trialReminder)) {
+            require(r.daysBefore >= 0) { "Sub ${s.id}: reminder days must not be negative" }
+        }
         listOf(s.chargeAnchor, s.start, s.trialEnd, s.cancelledOn, s.endsOn, s.confirmedOn, s.archivedAt)
             .forEach { it?.let(LocalDate::parse) }
         s.trialOutcome?.let { TrialOutcome.valueOf(it) }
-        s.toShare()
+        val share = s.toShare()
+        require(share !is Share.Amount || share.value.signum() >= 0) { "Sub ${s.id}: own amount must not be negative" }
     }
+}
+
+/** Parses the span and checks its amount lies in [min]..[MAX_SPAN_AMOUNT]. */
+private fun ExportSpan.checkAmount(subId: Long, field: String, min: Int) {
+    val span = toSpan()
+    require(span.amount in min..MAX_SPAN_AMOUNT) { "Sub $subId: $field must be $min to $MAX_SPAN_AMOUNT" }
 }
 
 fun ExportSpan.toSpan() = Span(amount, SpanUnit.valueOf(unit))
