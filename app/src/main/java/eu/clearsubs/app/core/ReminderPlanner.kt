@@ -56,16 +56,33 @@ fun parseReminderKey(text: String): ReminderKey? {
  *
  * A Reminder is due when today ≥ event day − lead days and the event is not past (today ≤ event day).
  * A day that was already past when the Sub was saved therefore makes it due at the next check.
- * - CANCEL: event = Last cancellation day ([Deadline.Known]); none for an unknown day.
- * - CHARGE: event = the Next charge on or after today; Charges up to the end of a trial that
- *   turns paid are skipped, a trial that ends has none.
- * - TRIAL_END: event = the trial end.
+ * - CANCEL: event = Last cancellation day ([Deadline.Known]); none for an unknown day, and only
+ *   for Subs whose day is watched ([watchesLastCancellationDay], same rule as "Cancel soon").
+ * - CHARGE: event = the next paid Charge on or after today ([upcomingCharge]): Charges before the
+ *   end of a trial that turns paid are skipped, a Charge on the trial end counts, a trial that
+ *   ends has none.
+ * - TRIAL_END: event = the trial end; none once the Sub was cancelled.
  * - CONFIRMATION: event = cancelled on + [CONFIRMATION_AFTER_DAYS]; due from then on while the
  *   Confirmation is missing and the Sub has not ended. It keeps its event date, so it comes once.
  * - Cancelled Subs get no CANCEL and no CHARGE reminder; archived Subs get none at all.
+ *
+ * A Sub whose planning throws is left out and handed to [onError], so one broken Sub never keeps
+ * the Reminders of all others from coming.
  */
-fun dueReminders(subs: List<SubForReminders>, today: LocalDate, alreadySent: Set<ReminderKey>): List<DueReminder> =
-    subs.flatMap { sub -> candidates(sub, today) }.filter { it !in alreadySent }
+fun dueReminders(
+    subs: List<SubForReminders>,
+    today: LocalDate,
+    alreadySent: Set<ReminderKey>,
+    onError: (SubForReminders, RuntimeException) -> Unit = { _, _ -> },
+): List<DueReminder> =
+    subs.flatMap { sub ->
+        try {
+            candidates(sub, today)
+        } catch (e: RuntimeException) {
+            onError(sub, e)
+            emptyList()
+        }
+    }.filter { it !in alreadySent }
 
 /**
  * The Reminders of [due] whose event is [today]. Posted right after a Sub was saved past the
@@ -95,7 +112,7 @@ private fun candidates(sub: SubForReminders, today: LocalDate): List<DueReminder
     return listOfNotNull(
         if (cancelled) null else inWindow(sub, DueReminder.Kind.CANCEL, cancelDay(sub, today), sub.cancelDaysBefore, today),
         if (cancelled) null else inWindow(sub, DueReminder.Kind.CHARGE, chargeDay(sub, today), sub.chargeDaysBefore, today),
-        inWindow(sub, DueReminder.Kind.TRIAL_END, sub.trialEnd, sub.trialDaysBefore, today),
+        if (cancelled) null else inWindow(sub, DueReminder.Kind.TRIAL_END, sub.trialEnd, sub.trialDaysBefore, today),
         confirmation(sub, today),
     )
 }
@@ -106,16 +123,13 @@ private fun inWindow(sub: SubForReminders, kind: DueReminder.Kind, event: LocalD
     return DueReminder(sub.id, kind, event)
 }
 
-private fun cancelDay(sub: SubForReminders, today: LocalDate): LocalDate? =
-    (deadline(sub.terms, today) as? Deadline.Known)?.lastDay
-
-private fun chargeDay(sub: SubForReminders, today: LocalDate): LocalDate? {
-    val anchor = sub.terms.nextCharge ?: return null
-    if (sub.trialEnd != null && sub.trialOutcome == TrialOutcome.ENDS) return null
-    val from = if (sub.trialEnd != null && sub.trialEnd >= today) sub.trialEnd.plusDays(1) else today
-    val interval = sub.terms.billingInterval ?: return anchor.takeIf { it >= from }
-    return nextCharge(anchor, interval, from)
+private fun cancelDay(sub: SubForReminders, today: LocalDate): LocalDate? {
+    if (!watchesLastCancellationDay(sub.terms.term, sub.terms.billingInterval)) return null
+    return (deadline(sub.terms, today) as? Deadline.Known)?.lastDay
 }
+
+private fun chargeDay(sub: SubForReminders, today: LocalDate): LocalDate? =
+    upcomingCharge(sub.terms.nextCharge, sub.terms.billingInterval, today, sub.trialEnd, sub.trialOutcome)
 
 private fun confirmationDay(sub: SubForReminders): LocalDate? {
     if (sub.archived || sub.confirmedOn != null) return null

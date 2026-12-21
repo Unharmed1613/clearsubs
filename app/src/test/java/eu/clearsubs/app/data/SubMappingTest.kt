@@ -65,8 +65,8 @@ class SubMappingTest {
         assertEquals(full.share, t.share)
         assertEquals(TrialOutcome.ENDS, t.trialOutcome)
         assertEquals(full.endsOn, t.endsOn)
-        assertTrue(t.archived)
-        assertFalse(full.copy(archivedAt = null).toSubForTotals().archived)
+        assertEquals(full.archivedAt, t.archivedOn)
+        assertNull(full.copy(archivedAt = null).toSubForTotals().archivedOn)
     }
 
     @Test fun `maps to SubForReminders`() {

@@ -2,6 +2,7 @@ package eu.clearsubs.app.reminders
 
 import android.content.BroadcastReceiver
 import android.content.Context
+import android.util.Log
 import eu.clearsubs.app.core.dueReminders
 import eu.clearsubs.app.core.eventToday
 import eu.clearsubs.app.core.parseReminderKey
@@ -11,6 +12,7 @@ import eu.clearsubs.app.data.SubsDb
 import eu.clearsubs.app.data.SubsRepository
 import java.time.LocalDate
 import java.time.LocalDateTime
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -25,7 +27,12 @@ import kotlinx.coroutines.sync.withLock
  * edited or its Cancellation changed; the receivers call the rest.
  */
 object Reminders {
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private const val TAG = "Reminders"
+
+    /** A failed check is logged and never crashes the app; the next alarm or app start tries again. */
+    private val logErrors = CoroutineExceptionHandler { _, e -> Log.e(TAG, "Reminder check failed", e) }
+
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default + logErrors)
 
     /** One check at a time, so the alarm and a catch-up never post the same Reminder twice. */
     private val mutex = Mutex()
@@ -100,11 +107,27 @@ object Reminders {
         repository.autoArchive(today)
         val subs = repository.allSubs()
         val byId = subs.associateBy { it.id }
-        val plans = subs.map { it.toSubForReminders() }
+        // One broken Sub is logged and skipped, so it never keeps the others' Reminders away.
+        val plans = subs.mapNotNull { sub ->
+            try {
+                sub.toSubForReminders()
+            } catch (e: RuntimeException) {
+                Log.e(TAG, "Sub ${sub.id} cannot be planned", e)
+                null
+            }
+        }
         val sent = settings.sentReminderKeys.first().mapNotNullTo(mutableSetOf(), ::parseReminderKey)
         val notifier = Notifier(context, settings.currencyCode.first())
-        val due = dueReminders(plans, today, sent).let { if (onlyEventToday) eventToday(it, today) else it }
-        val posted = due.filter { notifier.post(it, byId.getValue(it.subId), today) }
+        val due = dueReminders(plans, today, sent) { sub, e -> Log.e(TAG, "Sub ${sub.id} cannot be planned", e) }
+            .let { if (onlyEventToday) eventToday(it, today) else it }
+        val posted = due.filter { reminder ->
+            try {
+                notifier.post(reminder, byId.getValue(reminder.subId), today)
+            } catch (e: RuntimeException) {
+                Log.e(TAG, "Reminder ${reminder.keyText()} could not be posted", e)
+                false
+            }
+        }
         settings.setSentReminderKeys(sentKeysToKeep(plans, today, sent + posted).mapTo(mutableSetOf()) { it.keyText() })
         if (!onlyEventToday) settings.setLastReminderCheck(today)
     }

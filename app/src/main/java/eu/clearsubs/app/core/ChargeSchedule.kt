@@ -23,6 +23,36 @@ fun nextCharge(anchor: LocalDate, interval: Span, today: LocalDate): LocalDate =
     anchor.plus(interval, firstChargeIndexOnOrAfter(anchor, interval, today))
 
 /**
+ * True if a Charge on [charge] is paid. A trial that ends has no paid Charge; for a trial that
+ * turns paid, the first paid Charge is the first one on or after [trialEnd] (one on that day counts).
+ */
+fun isPaidCharge(charge: LocalDate, trialEnd: LocalDate?, trialOutcome: TrialOutcome?): Boolean {
+    if (trialEnd == null) return true
+    return trialOutcome != TrialOutcome.ENDS && charge >= trialEnd
+}
+
+/**
+ * The next paid Charge still to come on or after [today]: Charges before the end of a trial that
+ * turns paid are skipped ([isPaidCharge]), a trial that ends has none, and none follows after
+ * [endsOn]. Without [interval] only [anchor] itself counts. Home, totals, reminders and CSV share it.
+ */
+fun upcomingCharge(
+    anchor: LocalDate?,
+    interval: Span?,
+    today: LocalDate,
+    trialEnd: LocalDate? = null,
+    trialOutcome: TrialOutcome? = null,
+    endsOn: LocalDate? = null,
+): LocalDate? {
+    if (anchor == null) return null
+    if (trialEnd != null && trialOutcome == TrialOutcome.ENDS) return null
+    val from = if (trialEnd != null && trialEnd > today) trialEnd else today
+    val charge = if (interval == null) anchor.takeIf { it >= from } else nextCharge(anchor, interval, from)
+    if (charge == null || (endsOn != null && charge > endsOn)) return null
+    return charge
+}
+
+/**
  * Smallest j ≥ 0 with anchor + j × interval ≥ [date]. Jumps close to [date] first,
  * so an anchor decades ago costs only a few steps.
  */

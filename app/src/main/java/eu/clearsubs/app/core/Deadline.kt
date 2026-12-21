@@ -112,3 +112,20 @@ private fun Span.inMonths(): Long? = when (unit) {
     SpanUnit.YEARS -> amount * 12L
     else -> null
 }
+
+/** True for a Billing interval of one month or less. */
+fun Span.isMonthlyOrShorter(): Boolean = when (unit) {
+    SpanUnit.DAYS -> amount <= 31
+    SpanUnit.WEEKS -> amount <= 4
+    SpanUnit.MONTHS -> amount <= 1
+    SpanUnit.YEARS -> false
+}
+
+/**
+ * True if the Last cancellation day of a Sub is worth watching: in "Cancel soon" and for the
+ * cancel Reminder. That holds for a Sub with a [term] and for one billed less often than monthly.
+ * A Sub billed monthly or more often can be cancelled at any time and its day is always near,
+ * so a warning would only repeat the Subs list (spec sketch: Netflix and Spotify are not listed).
+ */
+fun watchesLastCancellationDay(term: Span?, billingInterval: Span?): Boolean =
+    term != null || billingInterval == null || !billingInterval.isMonthlyOrShorter()

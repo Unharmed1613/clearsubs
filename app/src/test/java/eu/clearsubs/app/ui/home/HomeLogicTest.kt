@@ -5,6 +5,7 @@ import eu.clearsubs.app.core.Share
 import eu.clearsubs.app.core.Span
 import eu.clearsubs.app.core.SpanUnit
 import eu.clearsubs.app.core.TrialOutcome
+import eu.clearsubs.app.core.isMonthlyOrShorter
 import eu.clearsubs.app.data.Sub
 import java.math.BigDecimal
 import java.time.LocalDate
@@ -91,6 +92,15 @@ class HomeLogicTest {
         ).single()
         assertEquals(d(2027, 1, 1), row.nextCharge)
         assertEquals(RowStatus.Trial(d(2026, 12, 28), paidAfter = true), row.status)
+    }
+
+    @Test fun chargeOnTheTrialEndIsTheNextCharge() {
+        // Emulator check: Disney+ trial until 28.12.2026, next charge 28.12.2026, turns paid.
+        val row = homeRows(
+            listOf(sub(1, anchor = d(2026, 12, 28), trialEnd = d(2026, 12, 28), trialOutcome = TrialOutcome.PAID)),
+            today,
+        ).single()
+        assertEquals(d(2026, 12, 28), row.nextCharge)
     }
 
     // --- Cancel soon ---

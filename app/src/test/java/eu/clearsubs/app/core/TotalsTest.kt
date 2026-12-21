@@ -19,8 +19,8 @@ class TotalsTest {
         trialEnd: LocalDate? = null,
         trialOutcome: TrialOutcome? = null,
         endsOn: LocalDate? = null,
-        archived: Boolean = false,
-    ) = SubForTotals(prices, interval, anchor, share, trialEnd, trialOutcome, endsOn, archived)
+        archivedOn: LocalDate? = null,
+    ) = SubForTotals(prices, interval, anchor, share, trialEnd, trialOutcome, endsOn, archivedOn)
 
     private fun Totals.rounded() = Triple(monthlyAverage.roundForDisplay(), yearly.roundForDisplay(), thisMonth.roundForDisplay())
 
@@ -58,24 +58,48 @@ class TotalsTest {
         assertEquals(Triple(d("6.00"), d("72.00"), d("6.00")), t.rounded())
     }
 
-    @Test fun archivedNeverCounts() =
-        assertEquals(Triple(d("0.00"), d("0.00"), d("0.00")), totals(listOf(sub(archived = true)), today).rounded())
+    @Test fun archivedBeforeThisMonthNeverCounts() {
+        val s = sub(endsOn = LocalDate.of(2026, 2, 27), archivedOn = LocalDate.of(2026, 2, 28))
+        assertEquals(Triple(d("0.00"), d("0.00"), d("0.00")), totals(listOf(s), today).rounded())
+    }
+
+    @Test fun archivedThisMonthCountsItsChargesThisMonthUpToItsEndButNotInTheAverage() {
+        // ends 12.03., archived 13.03.: the charge of 10.03. was paid this month
+        val s = sub(endsOn = LocalDate.of(2026, 3, 12), archivedOn = LocalDate.of(2026, 3, 13))
+        assertEquals(Triple(d("0.00"), d("0.00"), d("10.00")), totals(listOf(s), today).rounded())
+        // ended 09.03., before the charge of 10.03.
+        val early = sub(endsOn = LocalDate.of(2026, 3, 9), archivedOn = LocalDate.of(2026, 3, 10))
+        assertEquals(d("0.00"), totals(listOf(early), today).thisMonth.roundForDisplay())
+    }
+
+    @Test fun archivedByHandWithoutEndCountsChargesUpToTheArchiveDay() {
+        val s = sub(archivedOn = LocalDate.of(2026, 3, 11))
+        assertEquals(Triple(d("0.00"), d("0.00"), d("10.00")), totals(listOf(s), today).rounded())
+        val before = sub(archivedOn = LocalDate.of(2026, 3, 9))
+        assertEquals(d("0.00"), totals(listOf(before), today).thisMonth.roundForDisplay())
+    }
 
     @Test fun trialThatEndsNeverCounts() {
         val s = sub(trialEnd = LocalDate.of(2026, 3, 1), trialOutcome = TrialOutcome.ENDS)
         assertEquals(Triple(d("0.00"), d("0.00"), d("0.00")), totals(listOf(s), today).rounded())
     }
 
-    @Test fun trialThatBecomesPaidCountsOnlyAfterTrialEnd() {
+    @Test fun trialThatBecomesPaidCountsFromItsTrialEnd() {
         // trial ends 20.03. (future): nothing counts yet, also not the past charge of 10.03.
         val running = sub(trialEnd = LocalDate.of(2026, 3, 20), trialOutcome = TrialOutcome.PAID)
         assertEquals(Triple(d("0.00"), d("0.00"), d("0.00")), totals(listOf(running), today).rounded())
-        // trial end today: still not after it
+        // trial end today: the first paid Charge may fall on it, so it counts from today
         val endsToday = sub(trialEnd = today, trialOutcome = TrialOutcome.PAID)
-        assertEquals(d("0.00"), totals(listOf(endsToday), today).monthlyAverage.roundForDisplay())
+        assertEquals(d("10.00"), totals(listOf(endsToday), today).monthlyAverage.roundForDisplay())
         // trial ended 12.03.: average counts, charge of 10.03. (before trial end) does not, 
         val paid = sub(trialEnd = LocalDate.of(2026, 3, 12), trialOutcome = TrialOutcome.PAID)
         assertEquals(Triple(d("10.00"), d("120.00"), d("0.00")), totals(listOf(paid), today).rounded())
+    }
+
+    @Test fun chargeOnTheTrialEndIsTheFirstPaidCharge() {
+        // Disney+ case: trial until 10.03., Charge on 10.03. → paid
+        val paid = sub(trialEnd = LocalDate.of(2026, 3, 10), trialOutcome = TrialOutcome.PAID)
+        assertEquals(d("10.00"), totals(listOf(paid), today).thisMonth.roundForDisplay())
     }
 
     @Test fun trialChargeAfterTrialEndCountsThisMonth() {

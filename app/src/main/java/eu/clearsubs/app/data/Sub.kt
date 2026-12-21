@@ -71,7 +71,7 @@ data class Sub(
         trialEnd = trialEnd,
         trialOutcome = trialOutcome,
         endsOn = endsOn,
-        archived = archivedAt != null,
+        archivedOn = archivedAt,
     )
 
     fun toSubForReminders() = SubForReminders(

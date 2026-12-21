@@ -52,7 +52,8 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             loaded = true,
             today = day,
             currencyCode = currency,
-            totals = totals(running.map { it.toSubForTotals() }, day),
+            // All Subs: one archived this month still adds what it cost this month (not to the average).
+            totals = totals(subs.map { it.toSubForTotals() }, day),
             cancelSoon = cancelSoon(running, day),
             rows = homeRows(running, day),
             categories = categories.associateBy { it.id },
