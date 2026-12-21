@@ -1,4 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">clearsubs</string>
+    <string name="category_streaming">Streaming</string>
+    <string name="category_music_audiobooks">Musik und Hörbücher</string>
+    <string name="category_software_cloud">Software und Cloud</string>
+    <string name="category_gaming">Gaming</string>
+    <string name="category_news_reading">Nachrichten und Lesen</string>
+    <string name="category_mobile_internet">Mobilfunk und Internet</string>
+    <string name="category_energy">Strom und Gas</string>
+    <string name="category_insurance">Versicherung</string>
+    <string name="category_fitness_health">Fitness und Gesundheit</string>
+    <string name="category_membership">Mitgliedschaft</string>
+    <string name="category_finance">Finanzen</string>
+    <string name="category_other">Sonstiges</string>
+    <string name="template_mobile_contract">Handyvertrag</string>
+    <string name="template_internet">Internet</string>
+    <string name="template_electricity">Strom</string>
+    <string name="template_gas">Gas</string>
+    <string name="template_liability_insurance">Haftpflichtversicherung</string>
+    <string name="template_home_contents_insurance">Hausratversicherung</string>
+    <string name="template_car_insurance">Kfz-Versicherung</string>
+    <string name="template_gym">Fitnessstudio</string>
+    <string name="template_newspaper">Zeitung</string>
+    <string name="template_magazine">Zeitschrift</string>
+    <string name="template_club">Verein</string>
 </resources>

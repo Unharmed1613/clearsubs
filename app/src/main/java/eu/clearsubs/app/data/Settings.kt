@@ -1,0 +1,70 @@
+package eu.clearsubs.app.data
+
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import java.time.LocalTime
+import java.util.Currency
+import java.util.Locale
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.runBlocking
+
+private val Context.settingsStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
+
+/** ISO 4217 code of the phone's currency for [locale], or "EUR" if it has none. */
+fun defaultCurrencyCode(locale: Locale = Locale.getDefault()): String =
+    try {
+        Currency.getInstance(locale).currencyCode
+    } catch (_: Exception) {
+        "EUR"
+    }
+
+/** App settings in DataStore. */
+class Settings(private val store: DataStore<Preferences>) {
+    constructor(context: Context) : this(context.applicationContext.settingsStore)
+
+    /** Currency code; changing it only changes the symbol, nothing is converted. */
+    val currencyCode: Flow<String> = store.data.map { it[CURRENCY] ?: defaultCurrencyCode() }
+
+    /** Time of day for reminders; 09:00 by default. */
+    val reminderTime: Flow<LocalTime> = store.data.map {
+        LocalTime.of(it[REMINDER_HOUR] ?: 9, it[REMINDER_MINUTE] ?: 0)
+    }
+
+    /** Android backup (Google); off by default (ADR 0003). */
+    val backupEnabled: Flow<Boolean> = store.data.map { it[BACKUP] ?: false }
+
+    /** True once the notification permission was asked. */
+    val notificationPermissionAsked: Flow<Boolean> = store.data.map { it[PERMISSION_ASKED] ?: false }
+
+    suspend fun setCurrencyCode(code: String) { store.edit { it[CURRENCY] = code } }
+
+    suspend fun setReminderTime(time: LocalTime) {
+        store.edit {
+            it[REMINDER_HOUR] = time.hour
+            it[REMINDER_MINUTE] = time.minute
+        }
+    }
+
+    suspend fun setBackupEnabled(enabled: Boolean) { store.edit { it[BACKUP] = enabled } }
+
+    suspend fun setNotificationPermissionAsked(asked: Boolean) { store.edit { it[PERMISSION_ASKED] = asked } }
+
+    /** Blocking read for callers that cannot suspend, such as the BackupAgent. */
+    fun backupEnabledBlocking(): Boolean = runBlocking { backupEnabled.first() }
+
+    private companion object {
+        val CURRENCY = stringPreferencesKey("currency")
+        val REMINDER_HOUR = intPreferencesKey("reminder_hour")
+        val REMINDER_MINUTE = intPreferencesKey("reminder_minute")
+        val BACKUP = booleanPreferencesKey("backup_enabled")
+        val PERMISSION_ASKED = booleanPreferencesKey("notification_permission_asked")
+    }
+}

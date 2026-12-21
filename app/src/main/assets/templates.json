@@ -1,0 +1,478 @@
+{
+ "templates": [
+  {
+   "key": "template_mobile_contract",
+   "category": "mobile_internet",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "key": "template_internet",
+   "category": "mobile_internet",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "key": "template_electricity",
+   "category": "energy",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "key": "template_gas",
+   "category": "energy",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "key": "template_liability_insurance",
+   "category": "insurance",
+   "interval": {
+    "amount": 1,
+    "unit": "YEARS"
+   }
+  },
+  {
+   "key": "template_home_contents_insurance",
+   "category": "insurance",
+   "interval": {
+    "amount": 1,
+    "unit": "YEARS"
+   }
+  },
+  {
+   "key": "template_car_insurance",
+   "category": "insurance",
+   "interval": {
+    "amount": 1,
+    "unit": "YEARS"
+   }
+  },
+  {
+   "key": "template_gym",
+   "category": "fitness_health",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "key": "template_newspaper",
+   "category": "news_reading",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "key": "template_magazine",
+   "category": "news_reading",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "key": "template_club",
+   "category": "membership",
+   "interval": {
+    "amount": 1,
+    "unit": "YEARS"
+   }
+  }
+ ],
+ "services": [
+  {
+   "name": "Netflix",
+   "category": "streaming",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "Disney+",
+   "category": "streaming",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "Prime Video",
+   "category": "streaming",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "Apple TV+",
+   "category": "streaming",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "YouTube Premium",
+   "category": "streaming",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "Paramount+",
+   "category": "streaming",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "Max",
+   "category": "streaming",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "DAZN",
+   "category": "streaming",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "Crunchyroll",
+   "category": "streaming",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "Spotify",
+   "category": "music_audiobooks",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "Apple Music",
+   "category": "music_audiobooks",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "YouTube Music",
+   "category": "music_audiobooks",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "Deezer",
+   "category": "music_audiobooks",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "Tidal",
+   "category": "music_audiobooks",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "Amazon Music Unlimited",
+   "category": "music_audiobooks",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "Audible",
+   "category": "music_audiobooks",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "Storytel",
+   "category": "music_audiobooks",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "Microsoft 365",
+   "category": "software_cloud",
+   "interval": {
+    "amount": 1,
+    "unit": "YEARS"
+   }
+  },
+  {
+   "name": "Google One",
+   "category": "software_cloud",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "iCloud+",
+   "category": "software_cloud",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "Dropbox",
+   "category": "software_cloud",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "Koofr",
+   "category": "software_cloud",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "Proton",
+   "category": "software_cloud",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "Adobe Creative Cloud",
+   "category": "software_cloud",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "Canva",
+   "category": "software_cloud",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "1Password",
+   "category": "software_cloud",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "Bitwarden",
+   "category": "software_cloud",
+   "interval": {
+    "amount": 1,
+    "unit": "YEARS"
+   }
+  },
+  {
+   "name": "NordVPN",
+   "category": "software_cloud",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "ChatGPT Plus",
+   "category": "software_cloud",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "Claude Pro",
+   "category": "software_cloud",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "Notion",
+   "category": "software_cloud",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "GitHub",
+   "category": "software_cloud",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "Xbox Game Pass",
+   "category": "gaming",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "PlayStation Plus",
+   "category": "gaming",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "Nintendo Switch Online",
+   "category": "gaming",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "Apple Arcade",
+   "category": "gaming",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "EA Play",
+   "category": "gaming",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "Kindle Unlimited",
+   "category": "news_reading",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "The New York Times",
+   "category": "news_reading",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "Medium",
+   "category": "news_reading",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "Patreon",
+   "category": "news_reading",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "Strava",
+   "category": "fitness_health",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "Headspace",
+   "category": "fitness_health",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "Calm",
+   "category": "fitness_health",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "Duolingo",
+   "category": "fitness_health",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "Amazon Prime",
+   "category": "other",
+   "interval": {
+    "amount": 1,
+    "unit": "YEARS"
+   }
+  },
+  {
+   "name": "Apple One",
+   "category": "other",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  },
+  {
+   "name": "LinkedIn Premium",
+   "category": "other",
+   "interval": {
+    "amount": 1,
+    "unit": "MONTHS"
+   }
+  }
+ ]
+}
