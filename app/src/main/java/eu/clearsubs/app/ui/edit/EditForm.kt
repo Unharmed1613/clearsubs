@@ -31,6 +31,18 @@ enum class IntervalChoice(val span: Span?) {
     }
 }
 
+/** Renewal period prefilled in the form (spec: 1 month). */
+val DEFAULT_RENEWAL = Span(1, SpanUnit.MONTHS)
+
+/** True if both spans are the same length; 12 months and 1 year are the same Billing interval. */
+fun sameLength(a: Span, b: Span): Boolean = a == b || (a.inMonthsOrNull() != null && a.inMonthsOrNull() == b.inMonthsOrNull())
+
+private fun Span.inMonthsOrNull(): Int? = when (unit) {
+    SpanUnit.MONTHS -> amount
+    SpanUnit.YEARS -> amount * 12
+    else -> null
+}
+
 /** How the own Share is entered. */
 enum class ShareMode { FULL, AMOUNT, SPLIT }
 
@@ -75,7 +87,7 @@ data class EditForm(
     val term: SpanInput = SpanInput(),
     val notice: SpanInput = SpanInput(),
     /** Prefilled with 1 month (spec). */
-    val renewal: SpanInput = SpanInput("1", SpanUnit.MONTHS),
+    val renewal: SpanInput = SpanInput.of(DEFAULT_RENEWAL),
     // Trial period
     val trialEnd: LocalDate? = null,
     val trialOutcome: TrialOutcome = TrialOutcome.PAID,
@@ -132,7 +144,7 @@ data class EditForm(
                 start = sub.start,
                 term = SpanInput.of(sub.term),
                 notice = SpanInput.of(sub.noticePeriod),
-                renewal = SpanInput.of(sub.renewalPeriod),
+                renewal = SpanInput.of(sub.renewalPeriod.takeIf { it.amount > 0 } ?: DEFAULT_RENEWAL),
                 trialEnd = sub.trialEnd,
                 trialOutcome = sub.trialOutcome ?: TrialOutcome.PAID,
                 paymentMethod = sub.paymentMethod.orEmpty(),
@@ -249,7 +261,9 @@ private fun MutableMap<Field, Problem>.checkReminder(field: Field, input: Remind
  *   was while date and interval are unchanged, so a Sub charged on the 31st keeps its day.
  */
 fun EditForm.toSub(original: Sub?, today: LocalDate, defaultCategoryId: Long): EditResult {
-    val interval = checkNotNull(intervalSpan())
+    val chosen = checkNotNull(intervalSpan())
+    // "Yearly" shows a stored 12 months too; keep the stored form so the anchor stays.
+    val interval = if (original != null && sameLength(original.interval, chosen)) original.interval else chosen
     val anchor = if (trialEnds) null else chargeAnchor(original, today, interval)
     val price = if (trialEnds) BigDecimal.ZERO else checkNotNull(parseAmount(price))
     val termSpan = term.toSpan(min = 1)

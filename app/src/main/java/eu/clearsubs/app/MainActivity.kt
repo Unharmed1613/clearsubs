@@ -36,9 +36,16 @@ class MainActivity : ComponentActivity() {
         handleIntent(intent)
     }
 
+    /**
+     * Opens the Sub of a tapped Reminder once. Started again from Recents, Android hands back the
+     * old intent with its extra, so that launch is ignored and the extra is removed after use.
+     */
     private fun handleIntent(intent: Intent?) {
-        val id = intent?.getLongExtra(EXTRA_SUB_ID, 0L) ?: 0L
-        if (id > 0L) openSubId.value = id
+        if (intent == null) return
+        val fromHistory = intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
+        val id = intent.getLongExtra(EXTRA_SUB_ID, 0L)
+        intent.removeExtra(EXTRA_SUB_ID)
+        if (id > 0L && !fromHistory) openSubId.value = id
     }
 
     companion object {

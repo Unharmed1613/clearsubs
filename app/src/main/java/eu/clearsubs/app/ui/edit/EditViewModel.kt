@@ -103,15 +103,14 @@ class EditViewModel(application: Application, private val route: Route.Edit) : A
                     NotificationPermission.name != null &&
                     !NotificationPermission.isGranted(app) &&
                     !settings.notificationPermissionAsked.first()
-                _state.update { it.copy(saving = false, outcome = SaveOutcome(ask)) }
+                // Remember the question before the screen can leave, so the write is never cancelled
+                // with this ViewModel; the explanation is shown only once either way.
+                if (ask) runCatching { settings.setNotificationPermissionAsked(true) }
+                // Stay in "saving" until the screen leaves, so a second tap cannot insert the Sub twice.
+                _state.update { it.copy(outcome = SaveOutcome(ask)) }
             }.onFailure {
                 _state.update { it.copy(saving = false, saveFailed = true) }
             }
         }
-    }
-
-    /** The permission was explained (and maybe requested): never ask on its own again. */
-    fun markPermissionAsked() {
-        viewModelScope.launch { settings.setNotificationPermissionAsked(true) }
     }
 }

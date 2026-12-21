@@ -39,7 +39,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -116,7 +119,9 @@ fun EditScreen(route: Route.Edit, onBack: () -> Unit, onSaved: () -> Unit) {
                     stringResource(R.string.error_form),
                     color = c.error,
                     style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
+                    modifier = Modifier
+                        .padding(horizontal = 20.dp, vertical = 8.dp)
+                        .semantics { liveRegion = LiveRegionMode.Polite },
                 )
             }
             if (state.saveFailed) {
@@ -124,7 +129,9 @@ fun EditScreen(route: Route.Edit, onBack: () -> Unit, onSaved: () -> Unit) {
                     stringResource(R.string.save_failed),
                     color = c.error,
                     style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
+                    modifier = Modifier
+                        .padding(horizontal = 20.dp, vertical = 8.dp)
+                        .semantics { liveRegion = LiveRegionMode.Assertive },
                 )
             }
             Button(
@@ -144,7 +151,6 @@ fun EditScreen(route: Route.Edit, onBack: () -> Unit, onSaved: () -> Unit) {
         AlertDialog(
             onDismissRequest = {
                 explainPermission = false
-                viewModel.markPermissionAsked()
                 onSaved()
             },
             title = { Text(stringResource(R.string.permission_title)) },
@@ -152,14 +158,12 @@ fun EditScreen(route: Route.Edit, onBack: () -> Unit, onSaved: () -> Unit) {
             confirmButton = {
                 TextButton(onClick = {
                     explainPermission = false
-                    viewModel.markPermissionAsked()
                     if (permission != null) permissionLauncher.launch(permission) else onSaved()
                 }) { Text(stringResource(R.string.permission_continue)) }
             },
             dismissButton = {
                 TextButton(onClick = {
                     explainPermission = false
-                    viewModel.markPermissionAsked()
                     onSaved()
                 }) { Text(stringResource(R.string.permission_not_now)) }
             },

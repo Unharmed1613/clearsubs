@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -50,9 +51,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -181,6 +186,8 @@ fun DateInput(
     clearable: Boolean = false,
     supporting: String? = null,
     initial: LocalDate? = null,
+    /** An error in words, for checks that are no [Problem]. */
+    errorMessage: String? = null,
 ) {
     val dates = rememberDateFormats()
     var open by rememberSaveable { mutableStateOf(false) }
@@ -188,14 +195,14 @@ fun DateInput(
     LaunchedEffect(interaction) {
         interaction.interactions.collect { if (it is PressInteraction.Release) open = true }
     }
-    val message = problemText(error) ?: supporting
+    val message = errorMessage ?: problemText(error) ?: supporting
     OutlinedTextField(
         value = value?.let(dates::full).orEmpty(),
         onValueChange = {},
         readOnly = true,
         label = { Text(label) },
         modifier = Modifier.fillMaxWidth(),
-        isError = error != null,
+        isError = error != null || errorMessage != null,
         singleLine = true,
         interactionSource = interaction,
         supportingText = message?.let { { Text(it) } },
@@ -240,6 +247,8 @@ fun <T> ChoiceInput(
     text: @Composable (T) -> String,
     modifier: Modifier = Modifier,
     icon: ((T) -> ImageVector)? = null,
+    /** What TalkBack reads for the field when [label] alone is ambiguous (for example "Term, unit"). */
+    fieldDescription: String? = null,
 ) {
     var open by remember { mutableStateOf(false) }
     ExposedDropdownMenuBox(expanded = open, onExpandedChange = { open = it }, modifier = modifier) {
@@ -251,7 +260,10 @@ fun <T> ChoiceInput(
             label = { Text(label) },
             leadingIcon = icon?.let { { Icon(it(value), contentDescription = null, tint = clearColors.mark) } },
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = open) },
-            modifier = Modifier.fillMaxWidth().menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
+            modifier = Modifier
+                .fillMaxWidth()
+                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
+                .then(if (fieldDescription != null) Modifier.semantics { contentDescription = fieldDescription } else Modifier),
         )
         ExposedDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             options.forEach { option ->
@@ -281,7 +293,11 @@ fun unitText(unit: SpanUnit, amount: String): String {
     }
 }
 
-/** A length: whole number and unit side by side. */
+/**
+ * A length: whole number and unit side by side, or one below the other at large font sizes so
+ * long labels such as "Notice period" are not cut off. TalkBack hears the field's label with the
+ * unit and the error text with the number.
+ */
 @Composable
 fun SpanInputField(
     value: SpanInput,
@@ -291,34 +307,53 @@ fun SpanInputField(
     units: List<SpanUnit> = SpanUnit.entries,
     supporting: String? = null,
 ) {
+    val errorText = problemText(error)
+    val message = errorText ?: supporting
+    val unitDescription = stringResource(R.string.field_unit_of, label)
+    val stacked = LocalDensity.current.fontScale >= 1.5f
+    val amountField: @Composable (Modifier) -> Unit = { modifier ->
+        OutlinedTextField(
+            value = value.amount,
+            onValueChange = { onChange(value.copy(amount = it.filter(Char::isDigit).take(4))) },
+            label = { Text(label) },
+            singleLine = true,
+            isError = error != null,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            modifier = modifier.semantics { if (errorText != null) error(errorText) },
+        )
+    }
+    val unitField: @Composable (Modifier) -> Unit = { modifier ->
+        ChoiceInput(
+            value = value.unit,
+            options = units,
+            onChange = { onChange(value.copy(unit = it)) },
+            label = stringResource(R.string.field_unit),
+            text = { unitText(it, value.amount) },
+            modifier = modifier,
+            fieldDescription = unitDescription,
+        )
+    }
     Column {
-        Row(verticalAlignment = Alignment.Top) {
-            OutlinedTextField(
-                value = value.amount,
-                onValueChange = { onChange(value.copy(amount = it.filter(Char::isDigit).take(4))) },
-                label = { Text(label) },
-                singleLine = true,
-                isError = error != null,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                modifier = Modifier.weight(0.45f),
-            )
-            Spacer(Modifier.width(8.dp))
-            ChoiceInput(
-                value = value.unit,
-                options = units,
-                onChange = { onChange(value.copy(unit = it)) },
-                label = stringResource(R.string.field_unit),
-                text = { unitText(it, value.amount) },
-                modifier = Modifier.weight(0.55f),
-            )
+        if (stacked) {
+            amountField(Modifier.fillMaxWidth())
+            Spacer(Modifier.height(8.dp))
+            unitField(Modifier.fillMaxWidth())
+        } else {
+            Row(verticalAlignment = Alignment.Top) {
+                amountField(Modifier.weight(0.45f))
+                Spacer(Modifier.width(8.dp))
+                unitField(Modifier.weight(0.55f))
+            }
         }
-        val message = problemText(error) ?: supporting
         if (message != null) {
             Text(
                 message,
                 style = MaterialTheme.typography.bodySmall,
                 color = if (error != null) clearColors.error else clearColors.body,
-                modifier = Modifier.padding(start = 16.dp, top = 4.dp),
+                modifier = Modifier
+                    .padding(start = 16.dp, top = 4.dp)
+                    // The error is already part of the number field for TalkBack.
+                    .then(if (error != null) Modifier.clearAndSetSemantics { } else Modifier),
             )
         }
     }
@@ -328,6 +363,7 @@ fun SpanInputField(
 @Composable
 fun ReminderInputRow(label: String, value: ReminderInput, onChange: (ReminderInput) -> Unit, error: Problem?) {
     val c = clearColors
+    val daysDescription = stringResource(R.string.field_days_before_of, label)
     Column {
         Row(
             Modifier
@@ -358,7 +394,7 @@ fun ReminderInputRow(label: String, value: ReminderInput, onChange: (ReminderInp
                 isError = error != null,
                 supportingText = problemText(error)?.let { { Text(it) } },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().semantics { contentDescription = daysDescription },
             )
         }
     }

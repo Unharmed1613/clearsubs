@@ -7,19 +7,21 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
-import eu.clearsubs.app.R
 import eu.clearsubs.app.core.Span
 import eu.clearsubs.app.core.SpanUnit
+import eu.clearsubs.app.ui.archive.ArchiveScreen
+import eu.clearsubs.app.ui.detail.DetailScreen
 import eu.clearsubs.app.ui.edit.EditScreen
 import eu.clearsubs.app.ui.home.HomeMenuItem
 import eu.clearsubs.app.ui.home.HomeScreen
+import eu.clearsubs.app.ui.settings.CategoriesScreen
+import eu.clearsubs.app.ui.settings.InfoScreen
+import eu.clearsubs.app.ui.settings.SettingsAction
+import eu.clearsubs.app.ui.settings.SettingsScreen
 import eu.clearsubs.app.ui.templates.TemplatesScreen
 import kotlinx.serialization.Serializable
 
-/**
- * The screens of the app. Task 8b replaces the placeholders of [Detail], [Archive], [Settings],
- * [Categories] and [Info] in [ClearSubsNavHost]; the routes themselves stay.
- */
+/** The screens of the app. */
 sealed interface Route {
     @Serializable data object Home : Route
 
@@ -50,13 +52,18 @@ sealed interface Route {
         }
     }
 
-    /** View of one Sub (Task 8b). */
+    /** View of one Sub, also of an archived one. */
     @Serializable data class Detail(val subId: Long) : Route
 
     @Serializable data object Archive : Route
 
-    /** Settings; Export and Import from the home menu also land here until Task 8b wires them. */
-    @Serializable data object Settings : Route
+    /**
+     * Settings. [action] "EXPORT" or "IMPORT" (a [SettingsAction] name) opens that file dialog
+     * right away, when reached from the home menu.
+     */
+    @Serializable data class Settings(val action: String? = null) : Route {
+        fun settingsAction(): SettingsAction? = SettingsAction.entries.firstOrNull { it.name == action }
+    }
 
     @Serializable data object Categories : Route
 
@@ -76,9 +83,10 @@ fun ClearSubsNavHost(
 ) {
     LaunchedEffect(openSubId) {
         if (openSubId != null) {
+            // Everything above the list is replaced; no singleTop, which would keep a Detail
+            // of another Sub (same destination, other arguments) on screen.
             navController.navigate(Route.Detail(openSubId)) {
                 popUpTo<Route.Home>()
-                launchSingleTop = true
             }
             onOpenSubHandled()
         }
@@ -94,8 +102,11 @@ fun ClearSubsNavHost(
                         when (item) {
                             HomeMenuItem.ARCHIVE -> Route.Archive
                             HomeMenuItem.CATEGORIES -> Route.Categories
-                            // Task 8b: Export and Import open the file dialogs instead.
-                            HomeMenuItem.EXPORT, HomeMenuItem.IMPORT, HomeMenuItem.SETTINGS -> Route.Settings
+                            // Export and Import open their file dialog on top of the settings,
+                            // which then show the result and hold the other file actions.
+                            HomeMenuItem.EXPORT -> Route.Settings(SettingsAction.EXPORT.name)
+                            HomeMenuItem.IMPORT -> Route.Settings(SettingsAction.IMPORT.name)
+                            HomeMenuItem.SETTINGS -> Route.Settings()
                             HomeMenuItem.INFO -> Route.Info
                         },
                     )
@@ -122,15 +133,24 @@ fun ClearSubsNavHost(
         }
         composable<Route.Detail> { entry ->
             val route = entry.toRoute<Route.Detail>()
-            DetailPlaceholder(
+            DetailScreen(
                 subId = route.subId,
                 onBack = back,
                 onEdit = { navController.navigate(Route.Edit(subId = route.subId)) },
             )
         }
-        composable<Route.Archive> { Placeholder(R.string.menu_archive, back) }
-        composable<Route.Settings> { Placeholder(R.string.menu_settings, back) }
-        composable<Route.Categories> { Placeholder(R.string.menu_categories, back) }
-        composable<Route.Info> { Placeholder(R.string.menu_info, back) }
+        composable<Route.Archive> {
+            ArchiveScreen(onBack = back, onOpenSub = { navController.navigate(Route.Detail(it)) })
+        }
+        composable<Route.Settings> { entry ->
+            SettingsScreen(
+                initialAction = entry.toRoute<Route.Settings>().settingsAction(),
+                onBack = back,
+                onCategories = { navController.navigate(Route.Categories) },
+                onInfo = { navController.navigate(Route.Info) },
+            )
+        }
+        composable<Route.Categories> { CategoriesScreen(onBack = back) }
+        composable<Route.Info> { InfoScreen(onBack = back) }
     }
 }

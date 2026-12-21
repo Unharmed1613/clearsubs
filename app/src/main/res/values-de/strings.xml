@@ -41,7 +41,6 @@
     <string name="cancel">Abbrechen</string>
     <string name="expanded">aufgeklappt</string>
     <string name="collapsed">zugeklappt</string>
-    <string name="placeholder_text">Dieser Bildschirm folgt bald.</string>
     <plurals name="days_left">
         <item quantity="one">%d Tag</item>
         <item quantity="other">%d Tage</item>
@@ -164,4 +163,114 @@
     <string name="permission_text">clearsubs erinnert dich vor dem letzten Kündigungstag, einer Abbuchung oder dem Ende einer Probezeit und braucht dafür Benachrichtigungen.</string>
     <string name="permission_continue">Weiter</string>
     <string name="permission_not_now">Nicht jetzt</string>
+
+    <string name="field_unit_of">%1$s, Einheit</string>
+    <string name="field_days_before_of">%1$s: Tage vorher</string>
+
+    <!-- Detail -->
+    <string name="price_weekly">%1$s wöchentlich</string>
+    <string name="price_monthly">%1$s monatlich</string>
+    <string name="price_quarterly">%1$s vierteljährlich</string>
+    <string name="price_half_yearly">%1$s halbjährlich</string>
+    <string name="price_yearly">%1$s jährlich</string>
+    <string name="price_every">%1$s alle %2$s</string>
+    <string name="detail_share_split">Dein Anteil %1$s (geteilt durch %2$d)</string>
+    <string name="detail_share_amount">Dein Anteil %1$s</string>
+    <string name="detail_cancel_by">Kündigen bis</string>
+    <string name="detail_ends_then">Endet dann am</string>
+    <string name="detail_notice_unknown">Frist unbekannt. Am besten gleich kündigen, die Bestätigung oder dein Kundenkonto zeigt dann, wann das Sub endet.</string>
+    <string name="detail_start_unknown">Ohne Beginn lässt sich der letzte Kündigungstag nicht berechnen.</string>
+    <string name="detail_enter_start">Beginn eintragen</string>
+    <string name="detail_trial_then_paid">danach kostenpflichtig</string>
+    <string name="detail_trial_then_ends">endet dann</string>
+    <string name="detail_cancelled">Gekündigt am %1$s, läuft bis %2$s</string>
+    <string name="detail_runs_until">Läuft bis %1$s</string>
+    <string name="detail_confirmed_on">Bestätigung erhalten am %1$s</string>
+    <string name="detail_archived">Im Archiv seit %1$s</string>
+    <string name="detail_missing">Dieses Sub gibt es nicht mehr.</string>
+    <string name="contract_since">seit %1$s</string>
+    <string name="contract_notice">Frist %1$s</string>
+    <string name="contract_renews">verlängert sich um %1$s</string>
+    <string name="open_link">Anbieter-Seite öffnen</string>
+    <string name="link_no_app">Keine App kann diesen Link öffnen.</string>
+    <string name="record_cancellation">Kündigung vermerken</string>
+    <string name="field_cancelled_on">Gekündigt am</string>
+    <string name="field_ends_on">Endet am</string>
+    <string name="ends_on_hint">Aus der Frist berechnet. Ändere es, sobald die Bestätigung das Datum nennt.</string>
+    <string name="ends_on_unknown_hint">Trag das Datum aus der Bestätigung oder deinem Kundenkonto ein.</string>
+    <string name="error_ends_before">Kann nicht vor der Kündigung liegen</string>
+    <string name="confirmation_received">Bestätigung erhalten</string>
+    <string name="undo_cancellation">Kündigung zurücknehmen</string>
+    <string name="move_to_archive">Ins Archiv</string>
+    <string name="restore">Wiederherstellen</string>
+    <string name="delete">Löschen</string>
+    <string name="delete_title">%1$s löschen?</string>
+    <string name="delete_text">Das Sub und alle seine Preise werden endgültig entfernt. Das lässt sich nicht rückgängig machen.</string>
+    <string name="copy">kopieren</string>
+    <string name="copied">Kopiert</string>
+    <string name="action_failed">Das hat nicht geklappt. Bitte versuch es noch einmal.</string>
+    <string name="actions_for">Aktionen für %1$s</string>
+
+    <!-- Archive -->
+    <string name="archive_empty">Noch keine beendeten Subs. Gekündigte Subs wandern am Tag nach ihrem Ende hierher.</string>
+    <string name="archive_period">%1$s – %2$s</string>
+    <string name="archive_until">bis %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_currency">Währung</string>
+    <string name="settings_currency_hint">Ein Wechsel ändert nur das Zeichen und rechnet nichts um.</string>
+    <string name="search_currency">Währung suchen</string>
+    <string name="settings_reminder_time">Uhrzeit der Erinnerungen</string>
+    <string name="settings_backup">Android-Sicherung (bei Google)</string>
+    <string name="settings_backup_text">Eingeschaltet sichert Android deine Daten in deinem Google-Konto, dort liegen sie verschlüsselt. Standardmäßig aus. Ausschalten löscht eine dort schon gespeicherte Sicherung nicht.</string>
+    <string name="settings_categories">Kategorien verwalten</string>
+    <string name="settings_files">Export und Import</string>
+    <string name="export_json">Export JSON</string>
+    <string name="export_json_hint">Alles, zum Sichern oder für ein anderes Handy</string>
+    <string name="export_csv">Export CSV</string>
+    <string name="export_csv_hint">Eine Zeile je Sub, zum Anschauen in einer Tabelle</string>
+    <string name="import_json">Import JSON</string>
+    <string name="import_json_hint">Ersetzt alle Daten durch einen JSON-Export</string>
+    <string name="export_done">Gespeichert.</string>
+    <string name="export_failed">Die Datei ließ sich nicht speichern. Bitte versuch es noch einmal oder wähl einen anderen Ort.</string>
+    <string name="import_title">Import</string>
+    <plurals name="import_question">
+        <item quantity="one">Die Datei enthält %d Sub. Alle vorhandenen Daten ersetzen?</item>
+        <item quantity="other">Die Datei enthält %d Subs. Alle vorhandenen Daten ersetzen?</item>
+    </plurals>
+    <string name="import_replace">Ersetzen</string>
+    <plurals name="import_done">
+        <item quantity="one">%d Sub importiert.</item>
+        <item quantity="other">%d Subs importiert.</item>
+    </plurals>
+    <string name="file_problem_title">Nichts geändert</string>
+    <string name="import_unreadable">Die Datei ließ sich nicht lesen. Es wurde nichts geändert.</string>
+    <string name="import_too_new">Diese Datei stammt aus einer neueren Version von clearsubs. Bitte aktualisiere die App und versuch es noch einmal. Es wurde nichts geändert.</string>
+    <string name="import_malformed">Das ist kein JSON-Export von clearsubs, oder die Datei ist beschädigt. Es wurde nichts geändert.</string>
+
+    <!-- Categories -->
+    <string name="categories_hint">Ausgeblendete Kategorien werden für neue Subs nicht angeboten. Wird eine eigene Kategorie gelöscht, wandern ihre Subs nach „Sonstiges“.</string>
+    <string name="category_add">Kategorie anlegen</string>
+    <string name="category_rename">Kategorie umbenennen</string>
+    <string name="category_rename_of">%1$s umbenennen</string>
+    <string name="category_delete_of">%1$s löschen</string>
+    <string name="category_delete_title">%1$s löschen?</string>
+    <plurals name="category_delete_text">
+        <item quantity="one">Ihr %d Sub wandert nach „Sonstiges“.</item>
+        <item quantity="other">Ihre %d Subs wandern nach „Sonstiges“.</item>
+    </plurals>
+    <string name="category_delete_empty">In dieser Kategorie ist kein Sub.</string>
+    <string name="category_hidden">ausgeblendet</string>
+    <plurals name="sub_count">
+        <item quantity="one">%d Sub</item>
+        <item quantity="other">%d Subs</item>
+    </plurals>
+
+    <!-- About -->
+    <string name="info_version">Version %1$s</string>
+    <string name="info_license">Quellcode einsehbar, nicht Open Source</string>
+    <string name="info_rights">© 2026 Timo Genzen. Alle Rechte vorbehalten. Rechteinhaber: Timo Genzen.</string>
+    <string name="info_text">Der Quellcode ist öffentlich zum Lesen und Prüfen. Jede andere Nutzung des Codes braucht eine schriftliche Erlaubnis. clearsubs enthält AndroidX- und Kotlin-Bibliotheken unter der Apache License 2.0.</string>
+    <string name="info_repo">Quellcode auf GitHub</string>
+    <string name="info_privacy">Keine Werbung, kein Konto, kein Internetzugriff. Deine Daten bleiben auf diesem Gerät.</string>
 </resources>

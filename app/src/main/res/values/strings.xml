@@ -41,7 +41,6 @@
     <string name="cancel">Cancel</string>
     <string name="expanded">expanded</string>
     <string name="collapsed">collapsed</string>
-    <string name="placeholder_text">This screen follows soon.</string>
     <plurals name="days_left">
         <item quantity="one">%d day</item>
         <item quantity="other">%d days</item>
@@ -164,4 +163,114 @@
     <string name="permission_text">clearsubs reminds you before the last cancellation day, a charge or the end of a trial, and needs notifications for that.</string>
     <string name="permission_continue">Continue</string>
     <string name="permission_not_now">Not now</string>
+
+    <string name="field_unit_of">%1$s, unit</string>
+    <string name="field_days_before_of">%1$s: days before</string>
+
+    <!-- Detail -->
+    <string name="price_weekly">%1$s weekly</string>
+    <string name="price_monthly">%1$s monthly</string>
+    <string name="price_quarterly">%1$s quarterly</string>
+    <string name="price_half_yearly">%1$s every six months</string>
+    <string name="price_yearly">%1$s yearly</string>
+    <string name="price_every">%1$s every %2$s</string>
+    <string name="detail_share_split">Your share %1$s (split by %2$d)</string>
+    <string name="detail_share_amount">Your share %1$s</string>
+    <string name="detail_cancel_by">Cancel by</string>
+    <string name="detail_ends_then">Then ends on</string>
+    <string name="detail_notice_unknown">Notice period unknown. Best cancel right away; the confirmation or your customer account will then show when the Sub ends.</string>
+    <string name="detail_start_unknown">Without a start date the last cancellation day cannot be worked out.</string>
+    <string name="detail_enter_start">Enter start date</string>
+    <string name="detail_trial_then_paid">then turns paid</string>
+    <string name="detail_trial_then_ends">then ends</string>
+    <string name="detail_cancelled">Cancelled on %1$s, runs until %2$s</string>
+    <string name="detail_runs_until">Runs until %1$s</string>
+    <string name="detail_confirmed_on">Confirmation received on %1$s</string>
+    <string name="detail_archived">In the archive since %1$s</string>
+    <string name="detail_missing">This Sub no longer exists.</string>
+    <string name="contract_since">since %1$s</string>
+    <string name="contract_notice">notice %1$s</string>
+    <string name="contract_renews">renews for %1$s</string>
+    <string name="open_link">Open provider page</string>
+    <string name="link_no_app">No app can open this link.</string>
+    <string name="record_cancellation">Record cancellation</string>
+    <string name="field_cancelled_on">Cancelled on</string>
+    <string name="field_ends_on">Ends on</string>
+    <string name="ends_on_hint">Worked out from the notice period. Change it once the confirmation names the date.</string>
+    <string name="ends_on_unknown_hint">Enter the date from the confirmation or your customer account.</string>
+    <string name="error_ends_before">Cannot be before the cancellation</string>
+    <string name="confirmation_received">Confirmation received</string>
+    <string name="undo_cancellation">Undo cancellation</string>
+    <string name="move_to_archive">Move to archive</string>
+    <string name="restore">Restore</string>
+    <string name="delete">Delete</string>
+    <string name="delete_title">Delete %1$s?</string>
+    <string name="delete_text">The Sub and all its prices are removed for good. This cannot be undone.</string>
+    <string name="copy">copy</string>
+    <string name="copied">Copied</string>
+    <string name="action_failed">That did not work. Please try again.</string>
+    <string name="actions_for">Actions for %1$s</string>
+
+    <!-- Archive -->
+    <string name="archive_empty">No ended Subs yet. Cancelled Subs move here the day after they end.</string>
+    <string name="archive_period">%1$s – %2$s</string>
+    <string name="archive_until">until %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_currency">Currency</string>
+    <string name="settings_currency_hint">Changing it only changes the symbol; no amounts are converted.</string>
+    <string name="search_currency">Search currency</string>
+    <string name="settings_reminder_time">Time of reminders</string>
+    <string name="settings_backup">Android backup (Google)</string>
+    <string name="settings_backup_text">When on, Android backs up your data to your Google account, where it is stored encrypted. Off by default. Switching it off does not delete a backup that is already stored there.</string>
+    <string name="settings_categories">Manage categories</string>
+    <string name="settings_files">Export and import</string>
+    <string name="export_json">Export JSON</string>
+    <string name="export_json_hint">Everything, to back up or move to another phone</string>
+    <string name="export_csv">Export CSV</string>
+    <string name="export_csv_hint">One row per Sub, to look at in a spreadsheet</string>
+    <string name="import_json">Import JSON</string>
+    <string name="import_json_hint">Replaces all data with a JSON export</string>
+    <string name="export_done">Saved.</string>
+    <string name="export_failed">Could not save the file. Please try again or choose another place.</string>
+    <string name="import_title">Import</string>
+    <plurals name="import_question">
+        <item quantity="one">The file holds %d Sub. Replace all existing data?</item>
+        <item quantity="other">The file holds %d Subs. Replace all existing data?</item>
+    </plurals>
+    <string name="import_replace">Replace</string>
+    <plurals name="import_done">
+        <item quantity="one">Imported %d Sub.</item>
+        <item quantity="other">Imported %d Subs.</item>
+    </plurals>
+    <string name="file_problem_title">Nothing changed</string>
+    <string name="import_unreadable">The file could not be read. Nothing was changed.</string>
+    <string name="import_too_new">This file comes from a newer version of clearsubs. Please update the app and try again. Nothing was changed.</string>
+    <string name="import_malformed">This is not a clearsubs JSON export, or the file is damaged. Nothing was changed.</string>
+
+    <!-- Categories -->
+    <string name="categories_hint">Hidden categories are not offered for new Subs. Deleting your own category moves its Subs to “Other”.</string>
+    <string name="category_add">Add category</string>
+    <string name="category_rename">Rename category</string>
+    <string name="category_rename_of">Rename %1$s</string>
+    <string name="category_delete_of">Delete %1$s</string>
+    <string name="category_delete_title">Delete %1$s?</string>
+    <plurals name="category_delete_text">
+        <item quantity="one">Its %d Sub moves to “Other”.</item>
+        <item quantity="other">Its %d Subs move to “Other”.</item>
+    </plurals>
+    <string name="category_delete_empty">No Sub is in this category.</string>
+    <string name="category_hidden">hidden</string>
+    <plurals name="sub_count">
+        <item quantity="one">%d Sub</item>
+        <item quantity="other">%d Subs</item>
+    </plurals>
+
+    <!-- About -->
+    <string name="info_version">Version %1$s</string>
+    <string name="info_license">Source available, not open source</string>
+    <string name="info_rights">© 2026 Timo Genzen. All rights reserved. Rights holder: Timo Genzen.</string>
+    <string name="info_text">The source code is public to read and review. Any other use of the code requires written permission. clearsubs contains AndroidX and Kotlin libraries, licensed under the Apache License 2.0.</string>
+    <string name="info_repo">Source code on GitHub</string>
+    <string name="info_privacy">No ads, no account, no internet access. Your data stays on this device.</string>
 </resources>

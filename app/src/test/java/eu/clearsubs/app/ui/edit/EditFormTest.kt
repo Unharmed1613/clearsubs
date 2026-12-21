@@ -216,4 +216,40 @@ class EditFormTest {
         assertEquals(IntervalChoice.WEEKLY, IntervalChoice.of(Span(1, SpanUnit.WEEKS)))
         assertEquals(IntervalChoice.CUSTOM, IntervalChoice.of(Span(10, SpanUnit.DAYS)))
     }
+
+    // --- 8a review fixes ---
+
+    @Test fun untouchedTwelveMonthSubKeepsItsIntervalAndAnchor() {
+        val yearly = existing.copy(interval = Span(12, SpanUnit.MONTHS), chargeAnchor = LocalDate.of(2026, 1, 31), cancelledOn = null, endsOn = null)
+        val form = EditForm.of(yearly, today) { it.toPlainString() }
+        assertEquals(IntervalChoice.YEARLY, form.interval)
+        val sub = form.toSub(yearly, today, 12).sub
+        assertEquals(Span(12, SpanUnit.MONTHS), sub.interval)
+        assertEquals(LocalDate.of(2026, 1, 31), sub.chargeAnchor)
+    }
+
+    @Test fun yearlyChosenForAMonthlySubIsSavedAsOneYear() {
+        val form = EditForm.of(existing, today) { it.toPlainString() }.copy(interval = IntervalChoice.YEARLY)
+        assertEquals(Span(1, SpanUnit.YEARS), form.toSub(existing, today, 12).sub.interval)
+    }
+
+    @Test fun sameLengthTreatsTwelveMonthsAsOneYear() {
+        assertTrue(sameLength(Span(12, SpanUnit.MONTHS), Span(1, SpanUnit.YEARS)))
+        assertTrue(sameLength(Span(2, SpanUnit.WEEKS), Span(2, SpanUnit.WEEKS)))
+        assertTrue(!sameLength(Span(14, SpanUnit.DAYS), Span(1, SpanUnit.MONTHS)))
+    }
+
+    @Test fun existingSubWithoutTermShowsTheDefaultRenewalAndTakesATerm() {
+        val noTerm = existing.copy(cancelledOn = null, endsOn = null)
+        val form = EditForm.of(noTerm, today) { it.toPlainString() }
+        assertEquals(SpanInput("1", SpanUnit.MONTHS), form.renewal)
+        val withTerm = form.copy(term = SpanInput("24", SpanUnit.MONTHS), start = LocalDate.of(2025, 1, 15))
+        assertTrue(withTerm.validate().isEmpty())
+        assertEquals(month, withTerm.toSub(noTerm, today, 12).sub.renewalPeriod)
+    }
+
+    @Test fun existingSubWithRenewalOfZeroFallsBackToOneMonth() {
+        val broken = existing.copy(renewalPeriod = Span(0, SpanUnit.MONTHS), cancelledOn = null, endsOn = null)
+        assertEquals(SpanInput("1", SpanUnit.MONTHS), EditForm.of(broken, today) { it.toPlainString() }.renewal)
+    }
 }
