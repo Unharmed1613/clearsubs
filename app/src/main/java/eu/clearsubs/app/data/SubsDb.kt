@@ -144,7 +144,7 @@ interface SubsDao {
     @Query("DELETE FROM categories") suspend fun deleteAllCategories()
 }
 
-@Database(entities = [SubEntity::class, PriceEntity::class, CategoryEntity::class], version = 1, exportSchema = false)
+@Database(entities = [SubEntity::class, PriceEntity::class, CategoryEntity::class], version = 1, exportSchema = true)
 @TypeConverters(Converters::class)
 abstract class SubsDb : RoomDatabase() {
     abstract fun dao(): SubsDao

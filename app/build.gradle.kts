@@ -56,6 +56,8 @@ android {
 
 ksp {
     arg("room.generateKotlin", "true")
+    // Schema history in the repo, so later versions can test their migrations against 1.json.
+    arg("room.schemaLocation", "$projectDir/schemas")
 }
 
 dependencies {
