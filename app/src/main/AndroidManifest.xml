@@ -5,12 +5,16 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <application
-        android:allowBackup="false"
+        android:allowBackup="true"
+        android:backupAgent=".data.OptInBackupAgent"
+        android:fullBackupOnly="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@style/Theme.ClearSubs">
-        <!-- allowBackup is off for now; the opt-in backup agent (ADR 0003) changes this in Task 7. -->
+        <!-- Backup is gated by OptInBackupAgent: nothing goes to the cloud until the user switches it on (ADR 0003). -->
 
         <activity
             android:name=".MainActivity"
