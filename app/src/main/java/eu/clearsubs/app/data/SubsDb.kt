@@ -83,7 +83,7 @@ data class SubEntity(
 @Entity(
     tableName = "prices",
     foreignKeys = [ForeignKey(SubEntity::class, ["id"], ["subId"], onDelete = ForeignKey.CASCADE)],
-    indices = [Index("subId")],
+    indices = [Index("subId", "validFrom", unique = true)],
 )
 data class PriceEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,

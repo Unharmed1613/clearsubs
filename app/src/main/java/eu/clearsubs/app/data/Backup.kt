@@ -1,0 +1,119 @@
+package eu.clearsubs.app.data
+
+import android.content.ContentResolver
+import android.net.Uri
+import androidx.room.withTransaction
+import eu.clearsubs.app.core.CsvExport
+import eu.clearsubs.app.core.DecodeResult
+import eu.clearsubs.app.core.ExportFile
+import eu.clearsubs.app.core.ExportSettings
+import eu.clearsubs.app.core.decodeExport
+import eu.clearsubs.app.core.encodeExport
+import java.time.LocalDate
+import java.time.LocalTime
+import java.util.Locale
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withContext
+
+/** Suggested file names for the Android file dialog. */
+fun backupFileName(today: LocalDate = LocalDate.now()) = "clearsubs-$today.json"
+
+fun csvFileName(today: LocalDate = LocalDate.now()) = "clearsubs-$today.csv"
+
+/** What happened to an import. Anything but [Imported] left the data untouched. */
+sealed interface ImportResult {
+    data class Imported(val subCount: Int) : ImportResult
+    data class UnsupportedVersion(val found: Int) : ImportResult
+    data class Malformed(val message: String) : ImportResult
+}
+
+/** Where a decoded file goes; replaces everything or nothing. */
+interface BackupSink {
+    suspend fun replaceAll(file: ExportFile)
+}
+
+/**
+ * Decodes [text] completely, and only if that works hands it to [sink]. A broken or too new file
+ * never reaches the sink, so nothing is changed.
+ */
+suspend fun importBackup(text: String, sink: BackupSink): ImportResult = when (val result = decodeExport(text)) {
+    is DecodeResult.Ok -> {
+        sink.replaceAll(result.file)
+        ImportResult.Imported(result.file.subs.size)
+    }
+    is DecodeResult.UnsupportedVersion -> ImportResult.UnsupportedVersion(result.found)
+    is DecodeResult.Malformed -> ImportResult.Malformed(result.message)
+}
+
+/** Writes the imported file into Room in one transaction, then the settings. */
+class RoomBackupSink(private val db: SubsDb, private val settings: Settings) : BackupSink {
+    override suspend fun replaceAll(file: ExportFile) {
+        val dao = db.dao()
+        db.withTransaction {
+            dao.deleteAllSubs() // prices go with their Subs
+            dao.deleteAllCategories()
+            file.categories.forEach { dao.insertCategory(CategoryEntity(it.id, it.key, it.name, it.hidden)) }
+            // A file may lack a standard category (older version); the app expects all of them.
+            val present = file.categories.mapNotNull { it.key }.toSet()
+            StandardCategories.keys.filter { it !in present }
+                .forEach { dao.insertCategory(CategoryEntity(key = it)) }
+            file.subs.forEach { exported ->
+                val sub = exported.toDomain()
+                dao.insertSub(sub.toEntity())
+                dao.insertPrices(sub.prices.map { PriceEntity(subId = sub.id, amount = it.amount, validFrom = it.validFrom) })
+            }
+        }
+        settings.setCurrencyCode(file.settings.currency)
+        settings.setReminderTime(LocalTime.parse(file.settings.reminderTime))
+        settings.setBackupEnabled(file.settings.backupEnabled)
+    }
+}
+
+/** Reading and writing export files through Android file dialog URIs (SAF). */
+class Backup(
+    private val resolver: ContentResolver,
+    private val repository: SubsRepository,
+    private val settings: Settings,
+    private val sink: BackupSink,
+) {
+    suspend fun exportJson(uri: Uri) {
+        val text = encodeExport(buildExport(repository.allSubs(), repository.categories.first(), currentSettings()))
+        write(uri, text)
+    }
+
+    /** [categoryName] turns a category into its display name (standard ones come from string resources). */
+    suspend fun exportCsv(uri: Uri, today: LocalDate, locale: Locale, categoryName: (Category) -> String) {
+        val categories = repository.categories.first().associateBy { it.id }
+        val export = buildExport(repository.allSubs(), categories.values.toList(), currentSettings())
+        val text = CsvExport.build(
+            subs = export.subs,
+            currency = export.settings.currency,
+            today = today,
+            locale = locale,
+            categoryName = { id -> categories[id]?.let(categoryName).orEmpty() },
+        )
+        write(uri, text)
+    }
+
+    /** Reads the file without changing anything, to show how many Subs it holds before asking to replace. */
+    suspend fun peek(uri: Uri): DecodeResult = decodeExport(read(uri))
+
+    suspend fun import(uri: Uri): ImportResult = importBackup(read(uri), sink)
+
+    private suspend fun currentSettings() = ExportSettings(
+        currency = settings.currencyCode.first(),
+        reminderTime = settings.reminderTime.first().toString(),
+        backupEnabled = settings.backupEnabled.first(),
+    )
+
+    private suspend fun write(uri: Uri, text: String) = withContext(Dispatchers.IO) {
+        val stream = resolver.openOutputStream(uri, "wt") ?: error("Cannot open $uri for writing")
+        stream.use { it.write(text.toByteArray(Charsets.UTF_8)) }
+    }
+
+    private suspend fun read(uri: Uri): String = withContext(Dispatchers.IO) {
+        val stream = resolver.openInputStream(uri) ?: error("Cannot open $uri for reading")
+        stream.use { String(it.readBytes(), Charsets.UTF_8) }
+    }
+}

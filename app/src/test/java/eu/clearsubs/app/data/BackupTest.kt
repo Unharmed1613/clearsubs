@@ -1,0 +1,87 @@
+package eu.clearsubs.app.data
+
+import eu.clearsubs.app.core.DecodeResult
+import eu.clearsubs.app.core.ExportFile
+import eu.clearsubs.app.core.ExportSettings
+import eu.clearsubs.app.core.PricePoint
+import eu.clearsubs.app.core.Share
+import eu.clearsubs.app.core.Span
+import eu.clearsubs.app.core.SpanUnit
+import eu.clearsubs.app.core.TrialOutcome
+import eu.clearsubs.app.core.decodeExport
+import eu.clearsubs.app.core.encodeExport
+import java.math.BigDecimal
+import java.time.LocalDate
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class BackupTest {
+    private val d = LocalDate.of(2027, 1, 15)
+    private val settings = ExportSettings("CHF", "07:30", true)
+    private val categories = listOf(
+        Category(1, "streaming", null, false),
+        Category(2, "other", null, true),
+        Category(13, null, "Pets", false),
+    )
+    private val full = Sub(
+        id = 3, name = "Phone \"Ü\"", categoryId = 13, interval = Span(1, SpanUnit.MONTHS), chargeAnchor = d,
+        prices = listOf(PricePoint(BigDecimal("29.90"), d.minusYears(1)), PricePoint(BigDecimal("31.99"), d)),
+        start = d.minusYears(2), term = Span(24, SpanUnit.MONTHS), noticePeriod = Span(1, SpanUnit.MONTHS),
+        renewalPeriod = Span(3, SpanUnit.MONTHS), trialEnd = d, trialOutcome = TrialOutcome.ENDS,
+        share = Share.Amount(BigDecimal("4.50")), paymentMethod = "Direct debit", customerNumber = "4711",
+        contractNumber = "0815", plan = "Giga M", link = "https://example.org", note = "n\nl2",
+        cancelReminder = ReminderSetting(false, 10), chargeReminder = ReminderSetting(true, 1),
+        trialReminder = ReminderSetting(false, 5), cancelledOn = d, endsOn = d.plusDays(30),
+        confirmedOn = d.plusDays(2), archivedAt = d.plusDays(31),
+    )
+    private val minimal = Sub(
+        id = 4, name = "Gym", categoryId = 1, interval = Span(1, SpanUnit.YEARS), chargeAnchor = null,
+        prices = listOf(PricePoint(BigDecimal("0.10"), d)), share = Share.SplitBy(3),
+    )
+
+    private fun roundTrip(file: ExportFile) = (decodeExport(encodeExport(file)) as DecodeResult.Ok).file
+
+    @Test fun `domain to json to domain is lossless`() {
+        val export = roundTrip(buildExport(listOf(full, minimal), categories, settings))
+        assertEquals(listOf(full, minimal), export.subs.map { it.toDomain() })
+        assertEquals(categories, export.categories.map { it.toDomain() })
+        assertEquals(settings, export.settings)
+    }
+
+    @Test fun `ids are kept so references stay intact`() {
+        val export = roundTrip(buildExport(listOf(full), categories, settings))
+        assertEquals(13L, export.subs.single().toDomain().categoryId)
+        assertTrue(export.categories.any { it.id == 13L && it.name == "Pets" })
+    }
+
+    private class FakeSink : BackupSink {
+        var calls = 0
+        var received: ExportFile? = null
+        override suspend fun replaceAll(file: ExportFile) { calls++; received = file }
+    }
+
+    @Test fun `a broken or too new file never reaches the sink`() = runBlocking {
+        val sink = FakeSink()
+        assertTrue(importBackup("{ nope", sink) is ImportResult.Malformed)
+        assertEquals(ImportResult.UnsupportedVersion(9), importBackup("""{"formatVersion": 9}""", sink))
+        val duplicatePrice = encodeExport(buildExport(listOf(minimal), categories, settings))
+            .replace("\"validFrom\": \"2027-01-15\"", "\"validFrom\": \"2027-01-15\"},{\"amount\": \"1\", \"validFrom\": \"2027-01-15\"")
+        assertTrue(importBackup(duplicatePrice, sink) is ImportResult.Malformed)
+        assertEquals(0, sink.calls)
+    }
+
+    @Test fun `a good file is handed over once and reports its Sub count`() = runBlocking {
+        val sink = FakeSink()
+        val text = encodeExport(buildExport(listOf(full, minimal), categories, settings))
+        assertEquals(ImportResult.Imported(2), importBackup(text, sink))
+        assertEquals(1, sink.calls)
+        assertEquals(2, sink.received!!.subs.size)
+    }
+
+    @Test fun `file names carry the date`() {
+        assertEquals("clearsubs-2026-12-21.json", backupFileName(LocalDate.of(2026, 12, 21)))
+        assertEquals("clearsubs-2026-12-21.csv", csvFileName(LocalDate.of(2026, 12, 21)))
+    }
+}
