@@ -77,6 +77,21 @@ class DeadlineTest {
     }
 
     @Test
+    fun `term without start date is unknown, not guessed from the next charge`() {
+        val sub = SubTerms(
+            start = null, term = months(24), noticePeriod = months(3), renewalPeriod = months(12),
+            nextCharge = d(5, 1, 2027), billingInterval = months(1),
+        )
+        assertEquals(Deadline.UnknownStart, deadline(sub, today))
+    }
+
+    @Test
+    fun `term without start date and notice period reports the missing notice period`() {
+        val sub = SubTerms(start = null, term = months(24), noticePeriod = null, nextCharge = d(5, 1, 2027), billingInterval = months(1))
+        assertEquals(Deadline.UnknownNoticePeriod, deadline(sub, today))
+    }
+
+    @Test
     fun `nothing to cancel without term and next charge`() {
         val sub = SubTerms(start = d(1, 1, 2026), term = null, noticePeriod = months(1), nextCharge = null)
         assertEquals(Deadline.None, deadline(sub, today))

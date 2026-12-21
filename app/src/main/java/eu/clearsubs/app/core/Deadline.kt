@@ -11,6 +11,9 @@ sealed interface Deadline {
     /** The Sub has a Term but no Notice period, so no day can be computed. */
     data object UnknownNoticePeriod : Deadline
 
+    /** The Sub has a Term but no Start date, so the end of the Term is unknown. */
+    data object UnknownStart : Deadline
+
     /** Nothing to cancel: no Term and no Next charge (for example a trial that just ends). */
     data object None : Deadline
 }
@@ -44,10 +47,12 @@ data class SubTerms(
 /**
  * The Last cancellation day for [sub] as seen on [today]. A day equal to [today] still counts.
  *
- * - Term and no Notice period → [Deadline.UnknownNoticePeriod].
+ * - Term and no Notice period → [Deadline.UnknownNoticePeriod] (checked first, also without Start date).
+ * - Term and no Start date → [Deadline.UnknownStart]: the Term cannot be placed in time, and
+ *   no day is better than a wrong one.
  * - Term and Start date → ends are Start + Term + k × Renewal period − 1 day (k = 0, 1, …);
  *   the first end whose day (end − Notice period) is not past wins.
- * - No Term (or a Term without Start date, which cannot be placed in time) → ends are the
+ * - No Term → ends are the
  *   day before each Charge from [SubTerms.nextCharge] on; the day is that end minus the Notice
  *   period, or the end itself without one. Without Billing interval only [SubTerms.nextCharge]
  *   is used, even if its day is past.
@@ -56,7 +61,8 @@ data class SubTerms(
 fun deadline(sub: SubTerms, today: LocalDate): Deadline {
     if (sub.term != null) {
         val notice = sub.noticePeriod ?: return Deadline.UnknownNoticePeriod
-        if (sub.start != null) return termDeadline(sub.start, sub.term, sub.renewalPeriod, notice, today)
+        val start = sub.start ?: return Deadline.UnknownStart
+        return termDeadline(start, sub.term, sub.renewalPeriod, notice, today)
     }
     val charge = sub.nextCharge ?: return Deadline.None
     return chargeDeadline(charge, sub.billingInterval, sub.noticePeriod, today)
