@@ -232,6 +232,22 @@
     <string name="export_csv_hint">Eine Zeile je Sub, zum Anschauen in einer Tabelle</string>
     <string name="import_json">Import JSON</string>
     <string name="import_json_hint">Ersetzt alle Daten durch einen JSON-Export</string>
+    <string-array name="csv_header">
+        <item>Name</item>
+        <item>Kategorie</item>
+        <item>Preis</item>
+        <item>Eigener Anteil</item>
+        <item>Währung</item>
+        <item>Zeitraum</item>
+        <item>Nächste Abbuchung</item>
+        <item>Letzter Kündigungstag</item>
+        <item>Endet am</item>
+        <item>Ende der Probezeit</item>
+        <item>Gekündigt am</item>
+        <item>Im Archiv seit</item>
+        <item>Zahlungsart</item>
+        <item>Notiz</item>
+    </string-array>
     <string name="export_done">Gespeichert.</string>
     <string name="export_failed">Die Datei ließ sich nicht speichern. Bitte versuch es noch einmal oder wähl einen anderen Ort.</string>
     <string name="import_title">Import</string>

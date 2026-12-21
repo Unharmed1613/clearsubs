@@ -2,11 +2,14 @@ package eu.clearsubs.app.ui.settings
 
 import android.app.Application
 import android.app.backup.BackupManager
+import android.content.res.Resources
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import eu.clearsubs.app.R
 import eu.clearsubs.app.core.DecodeResult
+import eu.clearsubs.app.core.Span
+import eu.clearsubs.app.core.SpanUnit
 import eu.clearsubs.app.data.Backup
 import eu.clearsubs.app.data.ImportResult
 import eu.clearsubs.app.data.RoomBackupSink
@@ -48,6 +51,17 @@ sealed interface FileMessage {
     data object Unreadable : FileMessage
     data class TooNew(val version: Int) : FileMessage
     data object NotABackup : FileMessage
+}
+
+/** "3 months" / "3 Monate" for the CSV, with the plural form the language needs. */
+private fun intervalText(res: Resources, span: Span): String {
+    val unit = when (span.unit) {
+        SpanUnit.DAYS -> R.plurals.unit_days
+        SpanUnit.WEEKS -> R.plurals.unit_weeks
+        SpanUnit.MONTHS -> R.plurals.unit_months
+        SpanUnit.YEARS -> R.plurals.unit_years
+    }
+    return res.getString(R.string.term_summary, span.amount.toString(), res.getQuantityString(unit, span.amount))
 }
 
 class SettingsViewModel(application: Application) : AndroidViewModel(application) {
@@ -116,7 +130,9 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     fun exportJson(uri: Uri) = file { backup.exportJson(uri) }
 
     fun exportCsv(uri: Uri) = file {
-        backup.exportCsv(uri, LocalDate.now(), locale) { category ->
+        val res = app.resources
+        val header = res.getStringArray(R.array.csv_header).toList()
+        backup.exportCsv(uri, LocalDate.now(), locale, header, { span -> intervalText(res, span) }) { category ->
             category.key?.let(::categoryNameRes)?.let(app::getString)
                 ?: category.name
                 ?: app.getString(R.string.category_other)

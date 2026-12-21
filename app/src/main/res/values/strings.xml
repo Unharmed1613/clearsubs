@@ -232,6 +232,22 @@
     <string name="export_csv_hint">One row per Sub, to look at in a spreadsheet</string>
     <string name="import_json">Import JSON</string>
     <string name="import_json_hint">Replaces all data with a JSON export</string>
+    <string-array name="csv_header">
+        <item>Name</item>
+        <item>Category</item>
+        <item>Price</item>
+        <item>Own share</item>
+        <item>Currency</item>
+        <item>Billing interval</item>
+        <item>Next charge</item>
+        <item>Last cancellation day</item>
+        <item>Ends on</item>
+        <item>Trial end</item>
+        <item>Cancelled on</item>
+        <item>Archived on</item>
+        <item>Payment method</item>
+        <item>Note</item>
+    </string-array>
     <string name="export_done">Saved.</string>
     <string name="export_failed">Could not save the file. Please try again or choose another place.</string>
     <string name="import_title">Import</string>

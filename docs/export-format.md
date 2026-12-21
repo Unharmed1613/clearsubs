@@ -84,5 +84,6 @@ Reminders already shown is cleared.
 
 ## CSV
 
-A separate read-only CSV export (one row per Sub, current price) exists for spreadsheets. It cannot be imported
+A separate read-only CSV export (one row per Sub: current price and own share in the currency's digits with the
+locale's decimal separator, column names in the app's language) exists for spreadsheets. It cannot be imported
 and is not part of this contract.

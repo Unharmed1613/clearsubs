@@ -7,6 +7,7 @@ import eu.clearsubs.app.core.CsvExport
 import eu.clearsubs.app.core.DecodeResult
 import eu.clearsubs.app.core.ExportFile
 import eu.clearsubs.app.core.ExportSettings
+import eu.clearsubs.app.core.Span
 import eu.clearsubs.app.core.decodeExport
 import eu.clearsubs.app.core.encodeExport
 import java.time.LocalDate
@@ -79,8 +80,18 @@ class Backup(
         write(uri, text)
     }
 
-    /** [categoryName] turns a category into its display name (standard ones come from string resources). */
-    suspend fun exportCsv(uri: Uri, today: LocalDate, locale: Locale, categoryName: (Category) -> String) {
+    /**
+     * [categoryName] turns a category into its display name (standard ones come from string resources);
+     * [header] and [intervalText] are the translated column names and interval words.
+     */
+    suspend fun exportCsv(
+        uri: Uri,
+        today: LocalDate,
+        locale: Locale,
+        header: List<String>,
+        intervalText: (Span) -> String,
+        categoryName: (Category) -> String,
+    ) {
         val categories = repository.categories.first().associateBy { it.id }
         val export = buildExport(repository.allSubs(), categories.values.toList(), currentSettings())
         val text = CsvExport.build(
@@ -89,6 +100,8 @@ class Backup(
             today = today,
             locale = locale,
             categoryName = { id -> categories[id]?.let(categoryName).orEmpty() },
+            header = header,
+            intervalText = intervalText,
         )
         write(uri, text)
     }
