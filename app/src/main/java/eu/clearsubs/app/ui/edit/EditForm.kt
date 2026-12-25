@@ -71,7 +71,7 @@ enum class Field {
 }
 
 /** Why a field is wrong. */
-enum class Problem { REQUIRED, AMOUNT, WHOLE_NUMBER, POSITIVE, TOO_LARGE, START_FOR_TERM }
+enum class Problem { REQUIRED, AMOUNT, WHOLE_NUMBER, POSITIVE, TOO_LARGE, START_FOR_TERM, CHARGE_OR_START }
 
 /**
  * Everything the form holds, as typed. Turned into a [Sub] by [toSub] once [validate] finds nothing.
@@ -130,7 +130,8 @@ data class EditForm(
 
         /**
          * The form for an existing [sub] as seen on [today]. The price shown is the one of the next
-         * Charge (so a price change already planned shows), the date is the next Charge.
+         * Charge (so a price change already planned shows), the date is the next Charge, left empty if
+         * it follows from the Start date or the trial ([computedNextCharge]).
          * [formatAmount] writes an amount for an input field in the user's locale.
          */
         fun of(sub: Sub, today: LocalDate, formatAmount: (BigDecimal) -> String): EditForm {
@@ -141,7 +142,8 @@ data class EditForm(
                 price = formatAmount(priceOn(sub.prices, shownCharge ?: today)),
                 interval = choice,
                 customInterval = if (choice == IntervalChoice.CUSTOM) SpanInput.of(sub.interval) else SpanInput("1", SpanUnit.MONTHS),
-                nextCharge = shownCharge,
+                // A Charge that follows from the other dates stays empty, so it moves along with them.
+                nextCharge = shownCharge.takeIf { sub.chargeAnchor != computedAnchor(sub.start, sub.trialEnd) },
                 categoryId = sub.categoryId,
                 start = sub.start,
                 term = SpanInput.of(sub.term),
@@ -201,8 +203,8 @@ private fun SpanInput.toSpan(min: Int): Span? = parseWhole(amount)?.takeIf { it 
 fun EditForm.intervalSpan(): Span? = interval.span ?: customInterval.toSpan(min = 1)
 
 /**
- * Checks the form. Required: name, price, Billing interval and Next charge, except for a trial
- * that ends (no price, no Charge). A Term needs a Start date and a Renewal period. Every length
+ * Checks the form. Required: name, price, Billing interval and a Next charge, entered or worked
+ * out ([computedNextCharge]), except for a trial that ends (no price, no Charge). A Term needs a Start date and a Renewal period. Every length
  * is at most [MAX_SPAN_AMOUNT]. Optional
  * fields are checked only when filled; Reminder days only when the Reminder is on. Empty means valid.
  */
@@ -213,7 +215,7 @@ fun EditForm.validate(): Map<Field, Problem> = buildMap {
             price.isBlank() -> put(Field.PRICE, Problem.REQUIRED)
             parseAmount(price) == null -> put(Field.PRICE, Problem.AMOUNT)
         }
-        if (nextCharge == null) put(Field.NEXT_CHARGE, Problem.REQUIRED)
+        if (nextCharge == null && computedAnchor(start, trialEnd) == null) put(Field.NEXT_CHARGE, Problem.CHARGE_OR_START)
     }
     if (interval == IntervalChoice.CUSTOM) checkSpan(Field.INTERVAL, customInterval, required = true, min = 1)
     checkSpan(Field.TERM, term, required = false, min = 1)
@@ -308,6 +310,20 @@ fun EditForm.toSub(original: Sub?, today: LocalDate, defaultCategoryId: Long): E
     return EditResult(sub, newPrice)
 }
 
+/**
+ * The first Charge worked out from the other dates, for a Sub without an entered Next charge: the
+ * day after a trial that turns paid, else the Start date. Later Charges follow the Billing
+ * interval, not the Term (24 months can be billed monthly). Null if neither date is known.
+ */
+private fun computedAnchor(start: LocalDate?, trialEnd: LocalDate?): LocalDate? = trialEnd?.plusDays(1) ?: start
+
+/** The Next charge the app works out while the field is empty; null if it is filled or cannot be computed. */
+fun EditForm.computedNextCharge(today: LocalDate): LocalDate? {
+    if (nextCharge != null || trialEnds) return null
+    val anchor = computedAnchor(start, trialEnd) ?: return null
+    return intervalSpan()?.let { nextCharge(anchor, it, today) }
+}
+
 /** A [Sub] to save and, for an existing Sub, a new price to store from its next Charge on. */
 data class EditResult(val sub: Sub, val newPrice: BigDecimal?)
 
@@ -324,8 +340,8 @@ private fun shownPrice(original: Sub, today: LocalDate): BigDecimal {
  */
 private fun EditForm.chargeAnchor(original: Sub?, today: LocalDate, interval: Span): LocalDate? {
     val oldAnchor = original?.chargeAnchor
-    val date = nextCharge
-    if (oldAnchor == null || date == null || date != nextCharge(oldAnchor, original.interval, today)) return date
+    val date = nextCharge ?: return computedAnchor(start, trialEnd)
+    if (oldAnchor == null || date != nextCharge(oldAnchor, original.interval, today)) return date
     if (interval == original.interval) return oldAnchor
     return anchorKeepingDay(date, oldAnchor.dayOfMonth, interval)
 }

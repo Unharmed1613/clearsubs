@@ -46,7 +46,7 @@ class EditFormTest {
         val problems = EditForm().validate()
         assertEquals(Problem.REQUIRED, problems[Field.NAME])
         assertEquals(Problem.REQUIRED, problems[Field.PRICE])
-        assertEquals(Problem.REQUIRED, problems[Field.NEXT_CHARGE])
+        assertEquals(Problem.CHARGE_OR_START, problems[Field.NEXT_CHARGE])
         assertEquals(3, problems.size)
     }
 
@@ -73,9 +73,9 @@ class EditFormTest {
         assertTrue(trial.validate().isEmpty())
     }
 
-    @Test fun trialThatTurnsPaidNeedsPriceAndCharge() {
+    @Test fun trialThatTurnsPaidNeedsAPriceButNoCharge() {
         val trial = EditForm(name = "Disney+", trialEnd = LocalDate.of(2026, 12, 28), trialOutcome = TrialOutcome.PAID)
-        assertEquals(setOf(Field.PRICE, Field.NEXT_CHARGE), trial.validate().keys)
+        assertEquals(setOf(Field.PRICE), trial.validate().keys)
     }
 
     @Test fun termNeedsStartDate() {
@@ -254,6 +254,61 @@ class EditFormTest {
         assertEquals(IntervalChoice.YEARLY, IntervalChoice.of(Span(12, SpanUnit.MONTHS)))
         assertEquals(IntervalChoice.WEEKLY, IntervalChoice.of(Span(1, SpanUnit.WEEKS)))
         assertEquals(IntervalChoice.CUSTOM, IntervalChoice.of(Span(10, SpanUnit.DAYS)))
+    }
+
+    // --- Next charge worked out from the Start date ---
+
+    private val started = valid.copy(nextCharge = null, start = LocalDate.of(2025, 1, 31))
+
+    @Test fun startDateReplacesTheNextCharge() {
+        assertTrue(started.validate().isEmpty())
+        assertEquals(LocalDate.of(2026, 12, 31), started.computedNextCharge(today))
+        val sub = started.toSub(null, today, 12).sub
+        assertEquals(LocalDate.of(2025, 1, 31), sub.chargeAnchor)
+        assertEquals(LocalDate.of(2025, 1, 31), sub.prices.single().validFrom)
+    }
+
+    @Test fun computedChargeFollowsTheBillingIntervalNotTheTerm() {
+        val contract = started.copy(term = SpanInput("24"), interval = IntervalChoice.QUARTERLY)
+        assertEquals(LocalDate.of(2027, 1, 31), contract.computedNextCharge(today))
+    }
+
+    @Test fun futureStartIsTheFirstCharge() {
+        val start = LocalDate.of(2027, 2, 10)
+        assertEquals(start, started.copy(start = start).computedNextCharge(today))
+    }
+
+    @Test fun enteredNextChargeWinsOverTheStartDate() {
+        val form = valid.copy(start = LocalDate.of(2025, 1, 31))
+        assertNull(form.computedNextCharge(today))
+        assertEquals(LocalDate.of(2026, 12, 23), form.toSub(null, today, 12).sub.chargeAnchor)
+    }
+
+    @Test fun nothingIsComputedWithoutStartOrWithABrokenInterval() {
+        assertNull(started.copy(start = null).computedNextCharge(today))
+        assertNull(started.copy(interval = IntervalChoice.CUSTOM, customInterval = SpanInput("")).computedNextCharge(today))
+    }
+
+    @Test fun trialThatTurnsPaidIsFirstChargedOnTheDayAfterItEnds() {
+        val trial = started.copy(trialEnd = LocalDate.of(2026, 12, 28), trialOutcome = TrialOutcome.PAID)
+        assertEquals(LocalDate.of(2026, 12, 29), trial.computedNextCharge(today))
+        assertEquals(LocalDate.of(2026, 12, 29), trial.toSub(null, today, 12).sub.chargeAnchor)
+    }
+
+    @Test fun trialThatEndsHasNoComputedCharge() {
+        val trial = started.copy(trialEnd = LocalDate.of(2026, 12, 28), trialOutcome = TrialOutcome.ENDS)
+        assertNull(trial.computedNextCharge(today))
+        assertNull(trial.toSub(null, today, 12).sub.chargeAnchor)
+    }
+
+    @Test fun computedChargeStaysComputedWhenEditedAndFollowsACorrectedStart() {
+        val saved = started.toSub(null, today, 12).sub.copy(id = 7)
+        val form = EditForm.of(saved, today) { it.toPlainString() }
+        assertNull(form.nextCharge)
+        assertEquals(LocalDate.of(2026, 12, 31), form.computedNextCharge(today))
+        assertEquals(saved, form.toSub(saved, today, 12).sub)
+        val corrected = form.copy(start = LocalDate.of(2025, 1, 15))
+        assertEquals(LocalDate.of(2025, 1, 15), corrected.toSub(saved, today, 12).sub.chargeAnchor)
     }
 
     // --- 8a review fixes ---

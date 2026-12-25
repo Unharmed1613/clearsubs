@@ -84,6 +84,7 @@ fun problemText(problem: Problem?): String? = when (problem) {
     Problem.POSITIVE -> stringResource(R.string.error_positive)
     Problem.TOO_LARGE -> stringResource(R.string.error_too_large, MAX_SPAN_AMOUNT)
     Problem.START_FOR_TERM -> stringResource(R.string.error_start_for_term)
+    Problem.CHARGE_OR_START -> stringResource(R.string.error_charge_or_start)
 }
 
 /** A raised card holding fields. */

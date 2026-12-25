@@ -63,6 +63,7 @@ import eu.clearsubs.app.ui.categoryName
 import eu.clearsubs.app.ui.rememberDateFormats
 import eu.clearsubs.app.ui.rememberMoneyFormat
 import eu.clearsubs.app.ui.theme.clearColors
+import java.time.LocalDate
 
 @Composable
 fun EditScreen(route: Route.Edit, onBack: () -> Unit, onSaved: () -> Unit) {
@@ -245,11 +246,19 @@ private fun EditFormContent(
             )
         }
         if (!form.trialEnds) {
+            val computed = form.computedNextCharge(LocalDate.now())
             DateInput(
                 value = form.nextCharge,
                 onChange = { v -> update { it.copy(nextCharge = v) } },
                 label = stringResource(R.string.field_next_charge),
                 error = errors[Field.NEXT_CHARGE],
+                clearable = true,
+                supporting = when {
+                    form.nextCharge != null -> null
+                    computed != null -> stringResource(R.string.next_charge_computed, dates.full(computed))
+                    else -> stringResource(R.string.next_charge_hint)
+                },
+                initial = computed,
             )
         }
         val visible = categories.filter { !it.hidden || it.id == form.categoryId }
@@ -314,13 +323,8 @@ private fun EditFormContent(
     ) {
         DateInput(
             value = form.trialEnd,
-            onChange = { v ->
-                update {
-                    // A trial that turns paid is charged first on the day after it ends.
-                    val next = if (v != null && it.nextCharge == null) v.plusDays(1) else it.nextCharge
-                    it.copy(trialEnd = v, nextCharge = next)
-                }
-            },
+            // While the Next charge is empty, a trial that turns paid is charged on the day after it ends.
+            onChange = { v -> update { it.copy(trialEnd = v) } },
             label = stringResource(R.string.field_trial_end),
             clearable = true,
         )

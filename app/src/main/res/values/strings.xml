@@ -121,6 +121,8 @@
         <item quantity="other">years</item>
     </plurals>
     <string name="field_next_charge">Next charge</string>
+    <string name="next_charge_hint">Leave empty to work it out from the start date under Contract</string>
+    <string name="next_charge_computed">Worked out: %1$s</string>
     <string name="field_category">Category</string>
     <string name="pick_date">Choose date: %1$s</string>
     <string name="clear_date">Clear date: %1$s</string>
@@ -164,6 +166,7 @@
     <string name="error_positive">Enter 1 or more</string>
     <string name="error_too_large">%1$d or less</string>
     <string name="error_start_for_term">Needed to work out when the term ends</string>
+    <string name="error_charge_or_start">Enter the next charge or, under Contract, the start date</string>
     <string name="error_form">Please check the marked fields.</string>
     <string name="discard_title">Discard changes?</string>
     <string name="discard">Discard</string>

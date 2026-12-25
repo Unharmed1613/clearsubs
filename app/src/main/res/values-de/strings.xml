@@ -121,6 +121,8 @@
         <item quantity="other">Jahre</item>
     </plurals>
     <string name="field_next_charge">Nächste Abbuchung</string>
+    <string name="next_charge_hint">Leer lassen, um sie aus dem Beginn unter „Vertrag“ zu berechnen</string>
+    <string name="next_charge_computed">Berechnet: %1$s</string>
     <string name="field_category">Kategorie</string>
     <string name="pick_date">Datum wählen: %1$s</string>
     <string name="clear_date">Datum löschen: %1$s</string>
@@ -164,6 +166,7 @@
     <string name="error_positive">1 oder mehr eingeben</string>
     <string name="error_too_large">Höchstens %1$d</string>
     <string name="error_start_for_term">Nötig, um das Ende der Laufzeit zu berechnen</string>
+    <string name="error_charge_or_start">Nächste Abbuchung oder unter „Vertrag“ den Beginn angeben</string>
     <string name="error_form">Bitte die markierten Felder prüfen.</string>
     <string name="discard_title">Änderungen verwerfen?</string>
     <string name="discard">Verwerfen</string>
