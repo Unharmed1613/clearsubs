@@ -80,7 +80,7 @@ The "notification permission asked" flag and the list of Reminders already shown
 Importing replaces all data in one transaction. A file that is not valid JSON, has a higher `formatVersion`,
 contains an invalid value, an unknown reference, or two prices with the same `validFrom` for one Sub changes nothing.
 The settings `currency`, `reminderTime` and `useAbo` are taken over; `backupEnabled` is not, and the record of
-Reminders already shown is cleared.
+Reminders already shown is cleared. A Sub that has already ended on the day of the import is archived as of that day.
 
 ## CSV
 

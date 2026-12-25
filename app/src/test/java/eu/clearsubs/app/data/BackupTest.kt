@@ -64,20 +64,37 @@ class BackupTest {
 
     @Test fun `a broken or too new file never reaches the sink`() = runBlocking {
         val sink = FakeSink()
-        assertTrue(importBackup("{ nope", sink) is ImportResult.Malformed)
-        assertEquals(ImportResult.UnsupportedVersion(9), importBackup("""{"formatVersion": 9}""", sink))
+        assertTrue(importBackup("{ nope", sink, d) is ImportResult.Malformed)
+        assertEquals(ImportResult.UnsupportedVersion(9), importBackup("""{"formatVersion": 9}""", sink, d))
         val duplicatePrice = encodeExport(buildExport(listOf(minimal), categories, settings))
             .replace("\"validFrom\": \"2027-01-15\"", "\"validFrom\": \"2027-01-15\"},{\"amount\": \"1\", \"validFrom\": \"2027-01-15\"")
-        assertTrue(importBackup(duplicatePrice, sink) is ImportResult.Malformed)
+        assertTrue(importBackup(duplicatePrice, sink, d) is ImportResult.Malformed)
         assertEquals(0, sink.calls)
     }
 
     @Test fun `a good file is handed over once and reports its Sub count`() = runBlocking {
         val sink = FakeSink()
         val text = encodeExport(buildExport(listOf(full, minimal), categories, settings))
-        assertEquals(ImportResult.Imported(2), importBackup(text, sink))
+        assertEquals(ImportResult.Imported(2), importBackup(text, sink, d))
         assertEquals(1, sink.calls)
         assertEquals(2, sink.received!!.subs.size)
+    }
+
+    @Test fun `import archives Subs that have already ended`() = runBlocking {
+        val running = full.copy(trialEnd = null, trialOutcome = null, archivedAt = null)
+        val subs = listOf(
+            running.copy(id = 1, endsOn = d.minusDays(1)),
+            running.copy(id = 2, endsOn = d),
+            running.copy(id = 3, endsOn = d.minusDays(9), archivedAt = d.minusDays(8)),
+            minimal.copy(id = 4, trialEnd = d.minusDays(1), trialOutcome = TrialOutcome.ENDS),
+            minimal.copy(id = 5),
+        )
+        val sink = FakeSink()
+        importBackup(encodeExport(buildExport(subs, categories, settings)), sink, d)
+        assertEquals(
+            listOf(d, null, d.minusDays(8), d, null),
+            sink.received!!.subs.map { it.toDomain().archivedAt },
+        )
     }
 
     @Test fun `file names carry the date`() {

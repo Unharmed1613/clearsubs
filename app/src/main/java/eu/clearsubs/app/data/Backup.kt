@@ -35,11 +35,14 @@ interface BackupSink {
 
 /**
  * Decodes [text] completely, and only if that works hands it to [sink]. A broken or too new file
- * never reaches the sink, so nothing is changed.
+ * never reaches the sink, so nothing is changed. Subs that have ended by [today] arrive archived.
  */
-suspend fun importBackup(text: String, sink: BackupSink): ImportResult = when (val result = decodeExport(text)) {
+suspend fun importBackup(text: String, sink: BackupSink, today: LocalDate): ImportResult = when (val result = decodeExport(text)) {
     is DecodeResult.Ok -> {
-        sink.replaceAll(result.file)
+        val subs = result.file.subs.map {
+            if (it.toDomain().shouldAutoArchive(today)) it.copy(archivedAt = today.toString()) else it
+        }
+        sink.replaceAll(result.file.copy(subs = subs))
         ImportResult.Imported(result.file.subs.size)
     }
     is DecodeResult.UnsupportedVersion -> ImportResult.UnsupportedVersion(result.found)
@@ -109,7 +112,7 @@ class Backup(
     /** Reads the file without changing anything, to show how many Subs it holds before asking to replace. */
     suspend fun peek(uri: Uri): DecodeResult = decodeExport(read(uri))
 
-    suspend fun import(uri: Uri): ImportResult = importBackup(read(uri), sink)
+    suspend fun import(uri: Uri): ImportResult = importBackup(read(uri), sink, LocalDate.now())
 
     private suspend fun currentSettings() = ExportSettings(
         currency = settings.currencyCode.first(),

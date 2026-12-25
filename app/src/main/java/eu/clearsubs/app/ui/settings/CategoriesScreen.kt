@@ -85,7 +85,7 @@ fun CategoriesScreen(onBack: () -> Unit, viewModel: CategoriesViewModel = viewMo
                 onClick = { adding = true },
                 containerColor = c.action,
                 contentColor = c.onAction,
-                icon = { Icon(Icons.Filled.Add, contentDescription = null) },
+                icon = { Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.category_add)) },
                 text = { Text(stringResource(R.string.category_add)) },
             )
         },
