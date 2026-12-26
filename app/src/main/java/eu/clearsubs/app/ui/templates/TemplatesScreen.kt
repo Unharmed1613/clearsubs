@@ -39,6 +39,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import eu.clearsubs.app.ui.aboveNavigationBar
 import eu.clearsubs.app.ui.subString
 import eu.clearsubs.app.R
 import eu.clearsubs.app.ui.BackButton
@@ -63,8 +64,8 @@ fun TemplatesScreen(
         topBar = { ClearTopBar(subString(R.string.templates_title), navigationIcon = { BackButton(onBack) }) },
     ) { padding ->
         LazyColumn(
-            Modifier.fillMaxSize().imePadding(),
-            contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + 24.dp),
+            Modifier.fillMaxSize().aboveNavigationBar(padding).imePadding(),
+            contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = 24.dp),
         ) {
             item(key = "search") {
                 OutlinedTextField(

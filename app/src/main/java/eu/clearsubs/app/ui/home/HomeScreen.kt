@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import eu.clearsubs.app.ui.aboveNavigationBar
 import eu.clearsubs.app.ui.subString
 import eu.clearsubs.app.R
 import eu.clearsubs.app.core.Share
@@ -166,10 +167,10 @@ private fun HomeList(state: HomeState, onOpenSub: (Long) -> Unit, padding: Paddi
     val money = rememberMoneyFormat(state.currencyCode)
     val dates = rememberDateFormats()
     LazyColumn(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize().aboveNavigationBar(padding),
         contentPadding = PaddingValues(
             top = padding.calculateTopPadding(),
-            bottom = padding.calculateBottomPadding() + 96.dp,
+            bottom = 96.dp,
         ),
     ) {
         if (state.notificationsBlocked) item(key = "hint") { NotificationsHint() }

@@ -1,5 +1,8 @@
 package eu.clearsubs.app.ui
 
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -59,4 +62,13 @@ fun groupShape(index: Int, size: Int): Shape {
         bottomStart = if (index == size - 1) r else 0.dp,
         bottomEnd = if (index == size - 1) r else 0.dp,
     )
+}
+
+/**
+ * Ends a list above the navigation bar, so no rows scroll behind its three buttons. [padding] is
+ * the Scaffold's; the inset counts as consumed, so a following imePadding does not add it again.
+ */
+fun Modifier.aboveNavigationBar(padding: PaddingValues): Modifier {
+    val bottom = PaddingValues(bottom = padding.calculateBottomPadding())
+    return padding(bottom).consumeWindowInsets(bottom)
 }
