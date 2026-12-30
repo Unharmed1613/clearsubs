@@ -19,7 +19,7 @@ const val MIN_PASSWORD_LENGTH = 8
 
 private const val FORMAT = "clearsubs-backup"
 private const val VERSION = 1
-private const val DEFAULT_ITERATIONS = 600_000
+
 /** A file asking for less would be weak, one asking for more could stall the app. */
 private val ITERATIONS = 100_000..2_000_000
 
@@ -47,6 +47,7 @@ sealed interface ReadResult {
 
 /** The backup file of docs/cloud-backup-format.md: PBKDF2 and AES-256-GCM. */
 object BackupCrypto {
+    const val ITERATIONS_WRITTEN = 600_000
     private val encoder = Base64.getEncoder()
     private val decoder = Base64.getDecoder()
     private val random = SecureRandom()
@@ -54,7 +55,7 @@ object BackupCrypto {
 
     private fun randomBytes(size: Int) = ByteArray(size).also(random::nextBytes)
 
-    fun derive(password: String, salt: ByteArray = randomBytes(16), iterations: Int = DEFAULT_ITERATIONS): BackupKey {
+    fun derive(password: String, salt: ByteArray = randomBytes(16), iterations: Int = ITERATIONS_WRITTEN): BackupKey {
         // NFC: the same umlaut typed on two keyboards must be the same password.
         val spec = PBEKeySpec(Normalizer.normalize(password, Normalizer.Form.NFC).toCharArray(), salt, iterations, 256)
         val key = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(spec).encoded
