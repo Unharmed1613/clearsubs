@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>    <string name="category_streaming">Streaming</string>
+    <string name="category_music_audiobooks">Muziek en luisterboeken</string>
+    <string name="category_software_cloud">Software en cloud</string>
+    <string name="category_gaming">Gaming</string>
+    <string name="category_news_reading">Nieuws en lezen</string>
+    <string name="category_mobile_internet">Mobiel en internet</string>
+    <string name="category_energy">Stroom en gas</string>
+    <string name="category_insurance">Verzekering</string>
+    <string name="category_fitness_health">Fitness en gezondheid</string>
+    <string name="category_membership">Lidmaatschap</string>
+    <string name="category_finance">Financiën</string>
+    <string name="category_other">Overig</string>
+    <string name="template_mobile_contract">Telefoonabonnement</string>
+    <string name="template_internet">Internet</string>
+    <string name="template_electricity">Stroom</string>
+    <string name="template_gas">Gas</string>
+    <string name="template_liability_insurance">Aansprakelijkheidsverzekering</string>
+    <string name="template_home_contents_insurance">Inboedelverzekering</string>
+    <string name="template_car_insurance">Autoverzekering</string>
+    <string name="template_gym">Sportschool</string>
+    <string name="template_newspaper">Krant</string>
+    <string name="template_magazine">Tijdschrift</string>
+    <string name="template_club">Vereniging</string>
+    <string name="reminder_channel_name">Herinneringen</string>
+    <plurals name="reminder_cancel_days">
+        <item quantity="one">%1$s: nog %2$d dag om op te zeggen (tot %3$s)</item>
+        <item quantity="other">%1$s: nog %2$d dagen om op te zeggen (tot %3$s)</item>
+    </plurals>
+    <string name="reminder_cancel_today">%1$s: vandaag is de laatste dag om op te zeggen</string>
+    <string name="reminder_charge">%1$s: %2$s op %3$s</string>
+    <string name="reminder_trial_end">%1$s: proefperiode eindigt op %2$s</string>
+    <string name="reminder_confirmation">%1$s: opzegbevestiging nog niet binnen?</string>
+    <!-- Common -->
+    <string name="back">Terug</string>
+    <string name="edit">Bewerken</string>
+    <string name="save">Opslaan</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Annuleren</string>
+    <string name="expanded">uitgeklapt</string>
+    <string name="collapsed">ingeklapt</string>
+    <plurals name="days_left">
+        <item quantity="one">%d dag</item>
+        <item quantity="other">%d dagen</item>
+    </plurals>
+    <string name="days_left_today">vandaag</string>
+
+    <!-- Home -->
+    <string name="menu_more">Meer opties</string>
+    <string name="menu_archive">Archief</string>
+    <string name="menu_categories">Categorieën</string>
+    <string name="menu_export">Exporteren</string>
+    <string name="menu_import">Importeren</string>
+    <string name="menu_settings">Instellingen</string>
+    <string name="totals_month">per maand (gem.)</string>
+    <string name="totals_year">per jaar</string>
+    <string name="totals_this_month">deze maand</string>
+    <string name="totals_description">Gemiddeld %1$s per maand, %2$s per jaar, %3$s deze maand afgeschreven</string>
+    <string name="section_cancel_soon">Binnenkort opzeggen</string>
+    <string name="section_subs">Subs</string>
+    <string name="section_subs_abo">Subs</string>
+    <string name="cancel_soon_until">vóór of op %1$s</string>
+    <string name="cancel_soon_trial">proef tot %1$s</string>
+    <string name="row_runs_until">opgezegd, loopt tot %1$s</string>
+    <string name="row_trial_until">proef tot %1$s</string>
+    <string name="row_trial_ends">proef, eindigt op %1$s</string>
+    <string name="row_shared_split">gedeeld (1/%1$d van %2$s)</string>
+    <string name="row_shared_amount">jouw deel van %1$s</string>
+    <string name="next_charge_on">volgende afschrijving op %1$s</string>
+    <string name="add_sub">Sub toevoegen</string>
+    <string name="add_sub_abo">Sub toevoegen</string>
+    <string name="empty_text">clearsubs houdt al je abonnementen en contracten op één plek bij: wat ze kosten, wanneer er wordt afgeschreven en de laatste dag om op te zeggen.</string>
+    <string name="empty_button">Eerste Sub toevoegen</string>
+    <string name="empty_button_abo">Eerste Sub toevoegen</string>
+    <string name="notifications_blocked">Meldingen staan uit, dus herinneringen verschijnen niet. Tik om ze toe te staan.</string>
+
+    <!-- Templates -->
+    <string name="templates_title">Nieuwe Sub</string>
+    <string name="templates_title_abo">Nieuwe Sub</string>
+    <string name="search_templates">Zoeken …</string>
+    <string name="clear_search">Zoekopdracht wissen</string>
+    <string name="own_sub">Eigen Sub</string>
+    <string name="templates_general">Algemeen</string>
+    <string name="templates_no_match">Geen sjabloon gevonden. Voeg het toe als eigen Sub.</string>
+    <string name="templates_brand_hint">Namen dienen alleen ter herkenning. clearsubs is niet verbonden aan een van deze aanbieders.</string>
+
+    <!-- Form -->
+    <string name="edit_title_new">Nieuwe Sub</string>
+    <string name="edit_title_new_abo">Nieuwe Sub</string>
+    <string name="edit_title_edit">Sub bewerken</string>
+    <string name="edit_title_edit_abo">Sub bewerken</string>
+    <string name="field_name">Naam</string>
+    <string name="field_price">Prijs</string>
+    <string name="price_change_hint">De nieuwe prijs geldt vanaf de volgende afschrijving; de oude prijs blijft bewaard.</string>
+    <string name="field_interval">Betaalperiode</string>
+    <string name="interval_weekly">Wekelijks</string>
+    <string name="interval_monthly">Maandelijks</string>
+    <string name="interval_quarterly">Per kwartaal</string>
+    <string name="interval_half_yearly">Halfjaarlijks</string>
+    <string name="interval_yearly">Jaarlijks</string>
+    <string name="interval_custom">Aangepast</string>
+    <string name="field_every">Elke</string>
+    <string name="field_unit">Eenheid</string>
+    <plurals name="unit_days">
+        <item quantity="one">dag</item>
+        <item quantity="other">dagen</item>
+    </plurals>
+    <plurals name="unit_weeks">
+        <item quantity="one">week</item>
+        <item quantity="other">weken</item>
+    </plurals>
+    <plurals name="unit_months">
+        <item quantity="one">maand</item>
+        <item quantity="other">maanden</item>
+    </plurals>
+    <plurals name="unit_years">
+        <item quantity="one">jaar</item>
+        <item quantity="other">jaar</item>
+    </plurals>
+    <string name="field_next_charge">Volgende afschrijving</string>
+    <string name="next_charge_hint">Laat leeg om te berekenen uit de begindatum onder Contract</string>
+    <string name="next_charge_computed">Berekend: %1$s</string>
+    <string name="field_category">Categorie</string>
+    <string name="pick_date">Datum kiezen: %1$s</string>
+    <string name="clear_date">Datum wissen: %1$s</string>
+    <string name="section_contract">Contract</string>
+    <string name="contract_hint">Laat de looptijd leeg voor een Sub die je aan het eind van elke betaalperiode kunt opzeggen.</string>
+    <string name="field_start">Begindatum</string>
+    <string name="field_term">Looptijd</string>
+    <string name="field_notice">Opzegtermijn</string>
+    <string name="field_renewal">Verlengt met</string>
+    <string name="term_summary">%1$s %2$s</string>
+    <string name="section_trial">Proefperiode</string>
+    <string name="field_trial_end">Proefperiode eindigt op</string>
+    <string name="trial_summary">tot %1$s</string>
+    <string name="trial_then">Daarna</string>
+    <string name="trial_paid">wordt betaald</string>
+    <string name="trial_ends">stopt</string>
+    <string name="trial_ends_hint">Een proefperiode die gewoon stopt, kost niets en heeft geen afschrijving.</string>
+    <string name="section_details">Details</string>
+    <string name="field_payment">Betaalmethode</string>
+    <string name="field_payment_hint">Bijvoorbeeld “PayPal” of “Visa …1234”, nooit een volledig kaartnummer</string>
+    <string name="field_share">Eigen deel</string>
+    <string name="share_full">Volledige prijs</string>
+    <string name="share_amount">Bedrag</string>
+    <string name="share_split">Splitsen</string>
+    <string name="field_share_amount">Jouw bedrag per afschrijving</string>
+    <string name="field_share_people">Gedeeld door (personen)</string>
+    <string name="field_customer_number">Klantnummer</string>
+    <string name="field_contract_number">Contractnummer</string>
+    <string name="field_plan">Tarief</string>
+    <string name="field_link">Link</string>
+    <string name="field_note">Notitie</string>
+    <string name="section_reminders">Herinneringen</string>
+    <string name="reminder_cancel_label">Laatste opzegdag</string>
+    <string name="reminder_charge_label">Afschrijving</string>
+    <string name="reminder_trial_label">Einde proef</string>
+    <string name="reminders_none">Geen</string>
+    <string name="field_days_before">Dagen vooraf</string>
+    <string name="error_required">Verplicht</string>
+    <string name="error_amount">Voer een bedrag in zoals 9,99</string>
+    <string name="error_whole_number">Voer een heel getal in</string>
+    <string name="error_positive">Voer 1 of meer in</string>
+    <string name="error_too_large">Maximaal %1$d</string>
+    <string name="error_start_for_term">Nodig om het einde van de looptijd te berekenen</string>
+    <string name="error_charge_or_start">Voer de volgende afschrijving in of, onder Contract, de begindatum</string>
+    <string name="error_form">Controleer de gemarkeerde velden.</string>
+    <string name="discard_title">Wijzigingen verwerpen?</string>
+    <string name="discard">Verwerpen</string>
+    <string name="keep_editing">Verder bewerken</string>
+    <string name="export_failed_title">Exporteren mislukt</string>
+    <string name="save_failed">Opslaan is niet gelukt. Probeer het opnieuw.</string>
+    <string name="permission_title">Meldingen toestaan</string>
+    <string name="permission_text">clearsubs herinnert je vóór de laatste opzegdag, een afschrijving of het einde van een proefperiode, en heeft daarvoor meldingen nodig.</string>
+    <string name="permission_continue">Doorgaan</string>
+    <string name="permission_not_now">Niet nu</string>
+
+    <string name="field_unit_of">%1$s, eenheid</string>
+    <string name="field_days_before_of">%1$s: dagen vooraf</string>
+
+    <!-- Detail -->
+    <string name="price_weekly">%1$s per week</string>
+    <string name="price_monthly">%1$s per maand</string>
+    <string name="price_quarterly">%1$s per kwartaal</string>
+    <string name="price_half_yearly">%1$s per halfjaar</string>
+    <string name="price_yearly">%1$s per jaar</string>
+    <string name="price_every">%1$s per %2$s</string>
+    <string name="detail_share_split">Jouw deel %1$s (gedeeld door %2$d)</string>
+    <string name="detail_share_amount">Jouw deel %1$s</string>
+    <string name="detail_cancel_by">Opzeggen vóór of op</string>
+    <string name="detail_ends_then">Eindigt dan op</string>
+    <string name="detail_notice_unknown">Opzegtermijn onbekend. Zeg het liefst meteen op; de bevestiging of je klantaccount laat dan zien wanneer de Sub eindigt.</string>
+    <string name="detail_start_unknown">Zonder begindatum kan de laatste opzegdag niet worden berekend.</string>
+    <string name="detail_enter_start">Begindatum invoeren</string>
+    <string name="detail_trial_then_paid">wordt daarna betaald</string>
+    <string name="detail_trial_then_ends">stopt dan</string>
+    <string name="detail_cancelled">Opgezegd op %1$s, loopt tot %2$s</string>
+    <string name="detail_runs_until">Loopt tot %1$s</string>
+    <string name="detail_confirmed_on">Bevestiging ontvangen op %1$s</string>
+    <string name="detail_archived">In het archief sinds %1$s</string>
+    <string name="detail_missing">Deze Sub bestaat niet meer.</string>
+    <string name="detail_missing_abo">Deze Sub bestaat niet meer.</string>
+    <string name="contract_since">sinds %1$s</string>
+    <string name="contract_notice">opzegtermijn %1$s</string>
+    <string name="contract_renews">verlengt met %1$s</string>
+    <string name="open_link">Pagina van aanbieder openen</string>
+    <string name="link_no_app">Geen app kan deze link openen.</string>
+    <string name="record_cancellation">Opzegging noteren</string>
+    <string name="field_cancelled_on">Opgezegd op</string>
+    <string name="field_ends_on">Eindigt op</string>
+    <string name="ends_on_hint">Berekend uit de opzegtermijn. Pas aan zodra de bevestiging de datum noemt.</string>
+    <string name="ends_on_unknown_hint">Voer de datum uit de bevestiging of je klantaccount in.</string>
+    <string name="error_ends_before">Kan niet vóór de opzegging liggen</string>
+    <string name="confirmation_received">Bevestiging ontvangen</string>
+    <string name="undo_cancellation">Opzegging terugdraaien</string>
+    <string name="move_to_archive">Naar archief</string>
+    <string name="restore">Terugzetten</string>
+    <string name="delete">Verwijderen</string>
+    <string name="delete_title">%1$s verwijderen?</string>
+    <string name="delete_text">De Sub en alle prijzen worden definitief verwijderd. Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="delete_text_abo">De Sub en alle prijzen worden definitief verwijderd. Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="copy">kopiëren</string>
+    <string name="copied">Gekopieerd</string>
+    <string name="action_failed">Dat is niet gelukt. Probeer het opnieuw.</string>
+    <string name="actions_for">Acties voor %1$s</string>
+
+    <!-- Archive -->
+    <string name="archive_empty">Nog geen beëindigde Subs. Opgezegde Subs komen hier de dag nadat ze zijn geëindigd.</string>
+    <string name="archive_empty_abo">Nog geen beëindigde Subs. Opgezegde Subs komen hier de dag nadat ze zijn geëindigd.</string>
+    <string name="archive_period">%1$s – %2$s</string>
+    <string name="archive_until">tot %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_currency">Valuta</string>
+    <string name="settings_currency_hint">Wijzigen verandert alleen het teken; bedragen worden niet omgerekend.</string>
+    <string name="search_currency">Valuta zoeken</string>
+    <string name="settings_reminder_time">Tijd van herinneringen</string>
+    <string name="settings_backup">Android-back-up (Google)</string>
+    <string name="settings_backup_text">Als dit aanstaat, maakt Android een back-up van je gegevens in je Google-account, waar ze versleuteld worden opgeslagen. Standaard uit. Uitzetten verwijdert een daar al opgeslagen back-up niet.</string>
+    <string name="settings_abo_wording">“Abo” in plaats van “Sub”</string>
+    <string name="settings_abo_wording_hint">Toont overal in de app “Abo” in plaats van “Sub”.</string>
+    <string name="settings_categories">Categorieën beheren</string>
+    <string name="settings_files">Exporteren en importeren</string>
+    <string name="export_json">JSON exporteren</string>
+    <string name="export_json_hint">Alles, als back-up of voor een andere telefoon</string>
+    <string name="export_csv">CSV exporteren</string>
+    <string name="export_csv_hint">Eén regel per Sub, om in een spreadsheet te bekijken</string>
+    <string name="export_csv_hint_abo">Eén regel per Sub, om in een spreadsheet te bekijken</string>
+    <string name="import_json">JSON importeren</string>
+    <string name="import_json_hint">Vervangt alle gegevens door een JSON-export</string>
+    <string-array name="csv_header">
+        <item>Naam</item>
+        <item>Categorie</item>
+        <item>Prijs</item>
+        <item>Eigen deel</item>
+        <item>Valuta</item>
+        <item>Betaalperiode</item>
+        <item>Volgende afschrijving</item>
+        <item>Laatste opzegdag</item>
+        <item>Eindigt op</item>
+        <item>Einde proef</item>
+        <item>Opgezegd op</item>
+        <item>Gearchiveerd op</item>
+        <item>Betaalmethode</item>
+        <item>Notitie</item>
+    </string-array>
+    <string name="export_done">Opgeslagen.</string>
+    <string name="export_failed">Het bestand kon niet worden opgeslagen. Probeer het opnieuw of kies een andere plek.</string>
+    <string name="import_title">Importeren</string>
+    <plurals name="import_question">
+        <item quantity="one">Het bestand bevat %d Sub. Alle bestaande gegevens en de instellingen (valuta, herinneringstijd) vervangen?</item>
+        <item quantity="other">Het bestand bevat %d Subs. Alle bestaande gegevens en de instellingen (valuta, herinneringstijd) vervangen?</item>
+    </plurals>
+    <plurals name="import_question_abo">
+        <item quantity="one">Het bestand bevat %d Sub. Alle bestaande gegevens en de instellingen (valuta, herinneringstijd) vervangen?</item>
+        <item quantity="other">Het bestand bevat %d Subs. Alle bestaande gegevens en de instellingen (valuta, herinneringstijd) vervangen?</item>
+    </plurals>
+    <string name="import_replace">Vervangen</string>
+    <plurals name="import_done">
+        <item quantity="one">%d Sub geïmporteerd.</item>
+        <item quantity="other">%d Subs geïmporteerd.</item>
+    </plurals>
+    <plurals name="import_done_abo">
+        <item quantity="one">%d Sub geïmporteerd.</item>
+        <item quantity="other">%d Subs geïmporteerd.</item>
+    </plurals>
+    <string name="file_problem_title">Niets gewijzigd</string>
+    <string name="import_unreadable">Het bestand kon niet worden gelezen. Er is niets gewijzigd.</string>
+    <string name="import_too_new">Dit bestand komt uit een nieuwere versie van clearsubs. Werk de app bij en probeer het opnieuw. Er is niets gewijzigd.</string>
+    <string name="import_malformed">Dit is geen JSON-export van clearsubs, of het bestand is beschadigd. Er is niets gewijzigd.</string>
+
+    <!-- Categories -->
+    <string name="categories_hint">Verborgen categorieën worden niet aangeboden voor nieuwe Subs. Als je een eigen categorie verwijdert, gaan de Subs ervan naar “Overig”.</string>
+    <string name="categories_hint_abo">Verborgen categorieën worden niet aangeboden voor nieuwe Subs. Als je een eigen categorie verwijdert, gaan de Subs ervan naar “Overig”.</string>
+    <string name="category_add">Categorie toevoegen</string>
+    <string name="category_rename">Categorie hernoemen</string>
+    <string name="category_rename_of">%1$s hernoemen</string>
+    <string name="category_delete_of">%1$s verwijderen</string>
+    <string name="category_delete_title">%1$s verwijderen?</string>
+    <plurals name="category_delete_text">
+        <item quantity="one">%d Sub gaat naar “Overig”.</item>
+        <item quantity="other">%d Subs gaan naar “Overig”.</item>
+    </plurals>
+    <plurals name="category_delete_text_abo">
+        <item quantity="one">%d Sub gaat naar “Overig”.</item>
+        <item quantity="other">%d Subs gaan naar “Overig”.</item>
+    </plurals>
+    <string name="category_delete_empty">Er staat geen Sub in deze categorie.</string>
+    <string name="category_delete_empty_abo">Er staat geen Sub in deze categorie.</string>
+    <string name="category_hidden">verborgen</string>
+    <plurals name="sub_count">
+        <item quantity="one">%d Sub</item>
+        <item quantity="other">%d Subs</item>
+    </plurals>
+    <plurals name="sub_count_abo">
+        <item quantity="one">%d Sub</item>
+        <item quantity="other">%d Subs</item>
+    </plurals>
+
+    <!-- About -->
+</resources>

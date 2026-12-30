@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_streaming">Pretakanje</string>
+    <string name="category_music_audiobooks">Glasba in zvočne knjige</string>
+    <string name="category_software_cloud">Programska oprema in oblak</string>
+    <string name="category_gaming">Igre</string>
+    <string name="category_news_reading">Novice in branje</string>
+    <string name="category_mobile_internet">Mobilna telefonija in internet</string>
+    <string name="category_energy">Elektrika in plin</string>
+    <string name="category_insurance">Zavarovanje</string>
+    <string name="category_fitness_health">Fitnes in zdravje</string>
+    <string name="category_membership">Članstvo</string>
+    <string name="category_finance">Finance</string>
+    <string name="category_other">Drugo</string>
+    <string name="template_mobile_contract">Mobilna naročnina</string>
+    <string name="template_internet">Internet</string>
+    <string name="template_electricity">Elektrika</string>
+    <string name="template_gas">Plin</string>
+    <string name="template_liability_insurance">Zavarovanje odgovornosti</string>
+    <string name="template_home_contents_insurance">Zavarovanje stanovanjske opreme</string>
+    <string name="template_car_insurance">Avtomobilsko zavarovanje</string>
+    <string name="template_gym">Fitnes</string>
+    <string name="template_newspaper">Časopis</string>
+    <string name="template_magazine">Revija</string>
+    <string name="template_club">Društvo</string>
+    <string name="reminder_channel_name">Opomniki</string>
+    <plurals name="reminder_cancel_days">
+        <item quantity="one">%1$s: še %2$d dan za odpoved (do %3$s)</item>
+        <item quantity="two">%1$s: še %2$d dneva za odpoved (do %3$s)</item>
+        <item quantity="few">%1$s: še %2$d dnevi za odpoved (do %3$s)</item>
+        <item quantity="other">%1$s: še %2$d dni za odpoved (do %3$s)</item>
+    </plurals>
+    <string name="reminder_cancel_today">%1$s: danes je zadnji dan za odpoved</string>
+    <string name="reminder_charge">%1$s: %2$s dne %3$s</string>
+    <string name="reminder_trial_end">%1$s: preizkus se konča %2$s</string>
+    <string name="reminder_confirmation">%1$s: potrdila o odpovedi še ni?</string>
+    <!-- Common -->
+    <string name="back">Nazaj</string>
+    <string name="edit">Uredi</string>
+    <string name="save">Shrani</string>
+    <string name="ok">V redu</string>
+    <string name="cancel">Prekliči</string>
+    <string name="expanded">razprto</string>
+    <string name="collapsed">strnjeno</string>
+    <plurals name="days_left">
+        <item quantity="one">%d dan</item>
+        <item quantity="two">%d dneva</item>
+        <item quantity="few">%d dnevi</item>
+        <item quantity="other">%d dni</item>
+    </plurals>
+    <string name="days_left_today">danes</string>
+
+    <!-- Home -->
+    <string name="menu_more">Več možnosti</string>
+    <string name="menu_archive">Arhiv</string>
+    <string name="menu_categories">Kategorije</string>
+    <string name="menu_export">Izvoz</string>
+    <string name="menu_import">Uvoz</string>
+    <string name="menu_settings">Nastavitve</string>
+    <string name="totals_month">na mesec (povpr.)</string>
+    <string name="totals_year">na leto</string>
+    <string name="totals_this_month">ta mesec</string>
+    <string name="totals_description">Povprečno %1$s na mesec, %2$s na leto, ta mesec zaračunano %3$s</string>
+    <string name="section_cancel_soon">Kmalu odpovej</string>
+    <string name="section_subs">Subi</string>
+    <string name="section_subs_abo">Subi</string>
+    <string name="cancel_soon_until">do %1$s</string>
+    <string name="cancel_soon_trial">preizkus do %1$s</string>
+    <string name="row_runs_until">odpovedano, velja do %1$s</string>
+    <string name="row_trial_until">preizkus do %1$s</string>
+    <string name="row_trial_ends">preizkus, konča se %1$s</string>
+    <string name="row_shared_split">deljeno (1/%1$d od %2$s)</string>
+    <string name="row_shared_amount">tvoj delež od %1$s</string>
+    <string name="next_charge_on">naslednja bremenitev %1$s</string>
+    <string name="add_sub">Dodaj Sub</string>
+    <string name="add_sub_abo">Dodaj Sub</string>
+    <string name="empty_text">clearsubs zbere vse tvoje naročnine in pogodbe na enem mestu: koliko stanejo, kdaj se zaračunajo in kateri je zadnji dan za odpoved.</string>
+    <string name="empty_button">Dodaj prvi Sub</string>
+    <string name="empty_button_abo">Dodaj prvi Sub</string>
+    <string name="notifications_blocked">Obvestila so izklopljena, zato se opomniki ne morejo prikazati. Tapni, da jih dovoliš.</string>
+
+    <!-- Templates -->
+    <string name="templates_title">Nov Sub</string>
+    <string name="templates_title_abo">Nov Sub</string>
+    <string name="search_templates">Iskanje …</string>
+    <string name="clear_search">Počisti iskanje</string>
+    <string name="own_sub">Lasten Sub</string>
+    <string name="templates_general">Splošno</string>
+    <string name="templates_no_match">Ni ustrezne predloge. Dodaj ga kot lasten Sub.</string>
+    <string name="templates_brand_hint">Imena so samo za prepoznavo. clearsubs ni povezan z nobenim od teh ponudnikov.</string>
+
+    <!-- Form -->
+    <string name="edit_title_new">Nov Sub</string>
+    <string name="edit_title_new_abo">Nov Sub</string>
+    <string name="edit_title_edit">Uredi Sub</string>
+    <string name="edit_title_edit_abo">Uredi Sub</string>
+    <string name="field_name">Ime</string>
+    <string name="field_price">Cena</string>
+    <string name="price_change_hint">Nova cena velja od naslednje bremenitve; stara cena ostane shranjena.</string>
+    <string name="field_interval">Obračunsko obdobje</string>
+    <string name="interval_weekly">Tedensko</string>
+    <string name="interval_monthly">Mesečno</string>
+    <string name="interval_quarterly">Četrtletno</string>
+    <string name="interval_half_yearly">Polletno</string>
+    <string name="interval_yearly">Letno</string>
+    <string name="interval_custom">Po meri</string>
+    <string name="field_every">Razmik</string>
+    <string name="field_unit">Enota</string>
+    <plurals name="unit_days">
+        <item quantity="one">dan</item>
+        <item quantity="two">dneva</item>
+        <item quantity="few">dnevi</item>
+        <item quantity="other">dni</item>
+    </plurals>
+    <plurals name="unit_weeks">
+        <item quantity="one">teden</item>
+        <item quantity="two">tedna</item>
+        <item quantity="few">tedni</item>
+        <item quantity="other">tednov</item>
+    </plurals>
+    <plurals name="unit_months">
+        <item quantity="one">mesec</item>
+        <item quantity="two">meseca</item>
+        <item quantity="few">meseci</item>
+        <item quantity="other">mesecev</item>
+    </plurals>
+    <plurals name="unit_years">
+        <item quantity="one">leto</item>
+        <item quantity="two">leti</item>
+        <item quantity="few">leta</item>
+        <item quantity="other">let</item>
+    </plurals>
+    <string name="field_next_charge">Naslednja bremenitev</string>
+    <string name="next_charge_hint">Pusti prazno, da se izračuna iz datuma začetka pod »Pogodba«</string>
+    <string name="next_charge_computed">Izračunano: %1$s</string>
+    <string name="field_category">Kategorija</string>
+    <string name="pick_date">Izberi datum: %1$s</string>
+    <string name="clear_date">Počisti datum: %1$s</string>
+    <string name="section_contract">Pogodba</string>
+    <string name="contract_hint">Trajanje pusti prazno pri Subu, ki ga lahko odpoveš ob koncu vsakega obračunskega obdobja.</string>
+    <string name="field_start">Datum začetka</string>
+    <string name="field_term">Trajanje</string>
+    <string name="field_notice">Odpovedni rok</string>
+    <string name="field_renewal">Podaljša se za</string>
+    <string name="term_summary">%1$s %2$s</string>
+    <string name="section_trial">Preizkusno obdobje</string>
+    <string name="field_trial_end">Preizkus se konča</string>
+    <string name="trial_summary">do %1$s</string>
+    <string name="trial_then">Potem</string>
+    <string name="trial_paid">postane plačljivo</string>
+    <string name="trial_ends">se konča</string>
+    <string name="trial_ends_hint">Preizkus, ki se konča, ne stane nič in nima bremenitve.</string>
+    <string name="section_details">Podrobnosti</string>
+    <string name="field_payment">Način plačila</string>
+    <string name="field_payment_hint">Na primer »PayPal« ali »Visa …1234«, nikoli cela številka kartice</string>
+    <string name="field_share">Lasten delež</string>
+    <string name="share_full">Polna cena</string>
+    <string name="share_amount">Znesek</string>
+    <string name="share_split">Deljeno</string>
+    <string name="field_share_amount">Tvoj znesek na bremenitev</string>
+    <string name="field_share_people">Deljeno na (oseb)</string>
+    <string name="field_customer_number">Številka stranke</string>
+    <string name="field_contract_number">Številka pogodbe</string>
+    <string name="field_plan">Paket</string>
+    <string name="field_link">Povezava</string>
+    <string name="field_note">Opomba</string>
+    <string name="section_reminders">Opomniki</string>
+    <string name="reminder_cancel_label">Zadnji dan za odpoved</string>
+    <string name="reminder_charge_label">Bremenitev</string>
+    <string name="reminder_trial_label">Konec preizkusa</string>
+    <string name="reminders_none">Brez</string>
+    <string name="field_days_before">Dni prej</string>
+    <string name="error_required">Obvezno</string>
+    <string name="error_amount">Vnesi znesek, npr. 9,99</string>
+    <string name="error_whole_number">Vnesi celo število</string>
+    <string name="error_positive">Vnesi 1 ali več</string>
+    <string name="error_too_large">Največ %1$d</string>
+    <string name="error_start_for_term">Potrebno za izračun konca trajanja</string>
+    <string name="error_charge_or_start">Vnesi naslednjo bremenitev ali pod »Pogodba« datum začetka</string>
+    <string name="error_form">Preveri označena polja.</string>
+    <string name="discard_title">Zavržem spremembe?</string>
+    <string name="discard">Zavrzi</string>
+    <string name="keep_editing">Uredi naprej</string>
+    <string name="export_failed_title">Izvoz ni uspel</string>
+    <string name="save_failed">Shranjevanje ni uspelo. Poskusi znova.</string>
+    <string name="permission_title">Dovoli obvestila</string>
+    <string name="permission_text">clearsubs te opomni pred zadnjim dnem za odpoved, pred bremenitvijo ali koncem preizkusa in za to potrebuje obvestila.</string>
+    <string name="permission_continue">Nadaljuj</string>
+    <string name="permission_not_now">Ne zdaj</string>
+
+    <string name="field_unit_of">%1$s, enota</string>
+    <string name="field_days_before_of">%1$s: dni prej</string>
+
+    <!-- Detail -->
+    <string name="price_weekly">%1$s tedensko</string>
+    <string name="price_monthly">%1$s mesečno</string>
+    <string name="price_quarterly">%1$s četrtletno</string>
+    <string name="price_half_yearly">%1$s polletno</string>
+    <string name="price_yearly">%1$s letno</string>
+    <string name="price_every">%1$s / %2$s</string>
+    <string name="detail_share_split">Tvoj delež %1$s (deljeno na %2$d)</string>
+    <string name="detail_share_amount">Tvoj delež %1$s</string>
+    <string name="detail_cancel_by">Odpovej do</string>
+    <string name="detail_ends_then">Potem se konča</string>
+    <string name="detail_notice_unknown">Odpovedni rok ni znan. Najbolje odpovej takoj; potrdilo ali tvoj uporabniški račun bo nato pokazal, kdaj se Sub konča.</string>
+    <string name="detail_start_unknown">Brez datuma začetka ni mogoče izračunati zadnjega dne za odpoved.</string>
+    <string name="detail_enter_start">Vnesi datum začetka</string>
+    <string name="detail_trial_then_paid">potem postane plačljivo</string>
+    <string name="detail_trial_then_ends">potem se konča</string>
+    <string name="detail_cancelled">Odpovedano %1$s, velja do %2$s</string>
+    <string name="detail_runs_until">Velja do %1$s</string>
+    <string name="detail_confirmed_on">Potrdilo prejeto %1$s</string>
+    <string name="detail_archived">V arhivu od %1$s</string>
+    <string name="detail_missing">Ta Sub ne obstaja več.</string>
+    <string name="detail_missing_abo">Ta Sub ne obstaja več.</string>
+    <string name="contract_since">od %1$s</string>
+    <string name="contract_notice">odpovedni rok: %1$s</string>
+    <string name="contract_renews">podaljšanje: %1$s</string>
+    <string name="open_link">Odpri stran ponudnika</string>
+    <string name="link_no_app">Nobena aplikacija ne more odpreti te povezave.</string>
+    <string name="record_cancellation">Zabeleži odpoved</string>
+    <string name="field_cancelled_on">Odpovedano dne</string>
+    <string name="field_ends_on">Konča se</string>
+    <string name="ends_on_hint">Izračunano iz odpovednega roka. Spremeni, ko potrdilo navede datum.</string>
+    <string name="ends_on_unknown_hint">Vnesi datum iz potrdila ali uporabniškega računa.</string>
+    <string name="error_ends_before">Ne more biti pred odpovedjo</string>
+    <string name="confirmation_received">Potrdilo prejeto</string>
+    <string name="undo_cancellation">Razveljavi odpoved</string>
+    <string name="move_to_archive">Premakni v arhiv</string>
+    <string name="restore">Obnovi</string>
+    <string name="delete">Izbriši</string>
+    <string name="delete_title">Izbrišem %1$s?</string>
+    <string name="delete_text">Sub in vse njegove cene bodo trajno odstranjeni. Tega ni mogoče razveljaviti.</string>
+    <string name="delete_text_abo">Sub in vse njegove cene bodo trajno odstranjeni. Tega ni mogoče razveljaviti.</string>
+    <string name="copy">kopiraj</string>
+    <string name="copied">Kopirano</string>
+    <string name="action_failed">Ni uspelo. Poskusi znova.</string>
+    <string name="actions_for">Dejanja za %1$s</string>
+
+    <!-- Archive -->
+    <string name="archive_empty">Končanih Subov še ni. Odpovedani Subi se premaknejo sem dan po izteku.</string>
+    <string name="archive_empty_abo">Končanih Subov še ni. Odpovedani Subi se premaknejo sem dan po izteku.</string>
+    <string name="archive_period">%1$s – %2$s</string>
+    <string name="archive_until">do %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_currency">Valuta</string>
+    <string name="settings_currency_hint">Sprememba zamenja le simbol; zneski se ne preračunajo.</string>
+    <string name="search_currency">Išči valuto</string>
+    <string name="settings_reminder_time">Ura opomnikov</string>
+    <string name="settings_backup">Varnostna kopija Android (Google)</string>
+    <string name="settings_backup_text">Ko je vklopljeno, Android varnostno kopira tvoje podatke v tvoj Google Račun, kjer so shranjeni šifrirano. Privzeto izklopljeno. Izklop ne izbriše kopije, ki je tam že shranjena.</string>
+    <string name="settings_abo_wording">»Abo« namesto »Sub«</string>
+    <string name="settings_abo_wording_hint">V vsej aplikaciji prikaže »Abo« namesto »Sub«.</string>
+    <string name="settings_categories">Upravljaj kategorije</string>
+    <string name="settings_files">Izvoz in uvoz</string>
+    <string name="export_json">Izvozi JSON</string>
+    <string name="export_json_hint">Vse, za varnostno kopijo ali selitev na drug telefon</string>
+    <string name="export_csv">Izvozi CSV</string>
+    <string name="export_csv_hint">Ena vrstica na Sub, za ogled v preglednici</string>
+    <string name="export_csv_hint_abo">Ena vrstica na Sub, za ogled v preglednici</string>
+    <string name="import_json">Uvozi JSON</string>
+    <string name="import_json_hint">Vse podatke zamenja z izvozom JSON</string>
+    <string-array name="csv_header">
+        <item>Ime</item>
+        <item>Kategorija</item>
+        <item>Cena</item>
+        <item>Lasten delež</item>
+        <item>Valuta</item>
+        <item>Obračunsko obdobje</item>
+        <item>Naslednja bremenitev</item>
+        <item>Zadnji dan za odpoved</item>
+        <item>Konča se</item>
+        <item>Konec preizkusa</item>
+        <item>Odpovedano dne</item>
+        <item>Arhivirano dne</item>
+        <item>Način plačila</item>
+        <item>Opomba</item>
+    </string-array>
+    <string name="export_done">Shranjeno.</string>
+    <string name="export_failed">Datoteke ni bilo mogoče shraniti. Poskusi znova ali izberi drugo mesto.</string>
+    <string name="import_title">Uvoz</string>
+    <plurals name="import_question">
+        <item quantity="one">Datoteka vsebuje %d Sub. Zamenjam vse obstoječe podatke in nastavitve (valuta, ura opomnikov)?</item>
+        <item quantity="two">Datoteka vsebuje %d Suba. Zamenjam vse obstoječe podatke in nastavitve (valuta, ura opomnikov)?</item>
+        <item quantity="few">Datoteka vsebuje %d Sube. Zamenjam vse obstoječe podatke in nastavitve (valuta, ura opomnikov)?</item>
+        <item quantity="other">Datoteka vsebuje %d Subov. Zamenjam vse obstoječe podatke in nastavitve (valuta, ura opomnikov)?</item>
+    </plurals>
+    <plurals name="import_question_abo">
+        <item quantity="one">Datoteka vsebuje %d Sub. Zamenjam vse obstoječe podatke in nastavitve (valuta, ura opomnikov)?</item>
+        <item quantity="two">Datoteka vsebuje %d Suba. Zamenjam vse obstoječe podatke in nastavitve (valuta, ura opomnikov)?</item>
+        <item quantity="few">Datoteka vsebuje %d Sube. Zamenjam vse obstoječe podatke in nastavitve (valuta, ura opomnikov)?</item>
+        <item quantity="other">Datoteka vsebuje %d Subov. Zamenjam vse obstoječe podatke in nastavitve (valuta, ura opomnikov)?</item>
+    </plurals>
+    <string name="import_replace">Zamenjaj</string>
+    <plurals name="import_done">
+        <item quantity="one">Uvožen %d Sub.</item>
+        <item quantity="two">Uvožena %d Suba.</item>
+        <item quantity="few">Uvoženi %d Subi.</item>
+        <item quantity="other">Uvoženih %d Subov.</item>
+    </plurals>
+    <plurals name="import_done_abo">
+        <item quantity="one">Uvožen %d Sub.</item>
+        <item quantity="two">Uvožena %d Suba.</item>
+        <item quantity="few">Uvoženi %d Subi.</item>
+        <item quantity="other">Uvoženih %d Subov.</item>
+    </plurals>
+    <string name="file_problem_title">Nič ni spremenjeno</string>
+    <string name="import_unreadable">Datoteke ni bilo mogoče prebrati. Nič ni bilo spremenjeno.</string>
+    <string name="import_too_new">Ta datoteka je iz novejše različice aplikacije clearsubs. Posodobi aplikacijo in poskusi znova. Nič ni bilo spremenjeno.</string>
+    <string name="import_malformed">To ni izvoz JSON iz aplikacije clearsubs ali pa je datoteka poškodovana. Nič ni bilo spremenjeno.</string>
+
+    <!-- Categories -->
+    <string name="categories_hint">Skrite kategorije niso na voljo za nove Sube. Če izbrišeš lastno kategorijo, se njeni Subi premaknejo v »Drugo«.</string>
+    <string name="categories_hint_abo">Skrite kategorije niso na voljo za nove Sube. Če izbrišeš lastno kategorijo, se njeni Subi premaknejo v »Drugo«.</string>
+    <string name="category_add">Dodaj kategorijo</string>
+    <string name="category_rename">Preimenuj kategorijo</string>
+    <string name="category_rename_of">Preimenuj %1$s</string>
+    <string name="category_delete_of">Izbriši %1$s</string>
+    <string name="category_delete_title">Izbrišem %1$s?</string>
+    <plurals name="category_delete_text">
+        <item quantity="one">%d Sub se premakne v »Drugo«.</item>
+        <item quantity="two">%d Suba se premakneta v »Drugo«.</item>
+        <item quantity="few">%d Subi se premaknejo v »Drugo«.</item>
+        <item quantity="other">%d Subov se premakne v »Drugo«.</item>
+    </plurals>
+    <plurals name="category_delete_text_abo">
+        <item quantity="one">%d Sub se premakne v »Drugo«.</item>
+        <item quantity="two">%d Suba se premakneta v »Drugo«.</item>
+        <item quantity="few">%d Subi se premaknejo v »Drugo«.</item>
+        <item quantity="other">%d Subov se premakne v »Drugo«.</item>
+    </plurals>
+    <string name="category_delete_empty">V tej kategoriji ni nobenega Suba.</string>
+    <string name="category_delete_empty_abo">V tej kategoriji ni nobenega Suba.</string>
+    <string name="category_hidden">skrito</string>
+    <plurals name="sub_count">
+        <item quantity="one">%d Sub</item>
+        <item quantity="two">%d Suba</item>
+        <item quantity="few">%d Subi</item>
+        <item quantity="other">%d Subov</item>
+    </plurals>
+    <plurals name="sub_count_abo">
+        <item quantity="one">%d Sub</item>
+        <item quantity="two">%d Suba</item>
+        <item quantity="few">%d Subi</item>
+        <item quantity="other">%d Subov</item>
+    </plurals>
+
+    <!-- About -->
+</resources>

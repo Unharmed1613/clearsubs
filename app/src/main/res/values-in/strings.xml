@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>    <string name="category_streaming">Streaming</string>
+    <string name="category_music_audiobooks">Musik dan buku audio</string>
+    <string name="category_software_cloud">Software dan cloud</string>
+    <string name="category_gaming">Game</string>
+    <string name="category_news_reading">Berita dan bacaan</string>
+    <string name="category_mobile_internet">Seluler dan internet</string>
+    <string name="category_energy">Listrik dan gas</string>
+    <string name="category_insurance">Asuransi</string>
+    <string name="category_fitness_health">Kebugaran dan kesehatan</string>
+    <string name="category_membership">Keanggotaan</string>
+    <string name="category_finance">Keuangan</string>
+    <string name="category_other">Lainnya</string>
+    <string name="template_mobile_contract">Paket seluler</string>
+    <string name="template_internet">Internet</string>
+    <string name="template_electricity">Listrik</string>
+    <string name="template_gas">Gas</string>
+    <string name="template_liability_insurance">Asuransi tanggung gugat</string>
+    <string name="template_home_contents_insurance">Asuransi isi rumah</string>
+    <string name="template_car_insurance">Asuransi mobil</string>
+    <string name="template_gym">Gym</string>
+    <string name="template_newspaper">Koran</string>
+    <string name="template_magazine">Majalah</string>
+    <string name="template_club">Klub</string>
+    <string name="reminder_channel_name">Pengingat</string>
+    <plurals name="reminder_cancel_days">
+        <item quantity="other">%1$s: sisa %2$d hari untuk membatalkan (sampai %3$s)</item>
+    </plurals>
+    <string name="reminder_cancel_today">%1$s: hari ini hari terakhir untuk membatalkan</string>
+    <string name="reminder_charge">%1$s: %2$s pada %3$s</string>
+    <string name="reminder_trial_end">%1$s: masa uji coba berakhir pada %2$s</string>
+    <string name="reminder_confirmation">%1$s: konfirmasi pembatalan belum datang?</string>
+    <!-- Common -->
+    <string name="back">Kembali</string>
+    <string name="edit">Edit</string>
+    <string name="save">Simpan</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Batal</string>
+    <string name="expanded">diperluas</string>
+    <string name="collapsed">diciutkan</string>
+    <plurals name="days_left">
+        <item quantity="other">%d hari</item>
+    </plurals>
+    <string name="days_left_today">hari ini</string>
+
+    <!-- Home -->
+    <string name="menu_more">Opsi lainnya</string>
+    <string name="menu_archive">Arsip</string>
+    <string name="menu_categories">Kategori</string>
+    <string name="menu_export">Ekspor</string>
+    <string name="menu_import">Impor</string>
+    <string name="menu_settings">Setelan</string>
+    <string name="totals_month">per bulan (rata²)</string>
+    <string name="totals_year">per tahun</string>
+    <string name="totals_this_month">bulan ini</string>
+    <string name="totals_description">Rata-rata %1$s per bulan, %2$s per tahun, %3$s ditagih bulan ini</string>
+    <string name="section_cancel_soon">Segera batalkan</string>
+    <string name="section_subs">Sub</string>
+    <string name="section_subs_abo">Sub</string>
+    <string name="cancel_soon_until">sebelum %1$s</string>
+    <string name="cancel_soon_trial">uji coba s.d. %1$s</string>
+    <string name="row_runs_until">dibatalkan, aktif s.d. %1$s</string>
+    <string name="row_trial_until">uji coba s.d. %1$s</string>
+    <string name="row_trial_ends">uji coba, berakhir %1$s</string>
+    <string name="row_shared_split">patungan (1/%1$d dari %2$s)</string>
+    <string name="row_shared_amount">bagianmu dari %1$s</string>
+    <string name="next_charge_on">tagihan berikutnya %1$s</string>
+    <string name="add_sub">Tambah Sub</string>
+    <string name="add_sub_abo">Tambah Sub</string>
+    <string name="empty_text">clearsubs menyimpan semua langganan dan kontrakmu di satu tempat: biayanya, kapan ditagih, dan hari terakhir untuk membatalkan.</string>
+    <string name="empty_button">Tambah Sub pertama</string>
+    <string name="empty_button_abo">Tambah Sub pertama</string>
+    <string name="notifications_blocked">Notifikasi nonaktif, jadi pengingat tidak bisa muncul. Ketuk untuk mengizinkan.</string>
+
+    <!-- Templates -->
+    <string name="templates_title">Sub baru</string>
+    <string name="templates_title_abo">Sub baru</string>
+    <string name="search_templates">Cari …</string>
+    <string name="clear_search">Hapus pencarian</string>
+    <string name="own_sub">Sub sendiri</string>
+    <string name="templates_general">Umum</string>
+    <string name="templates_no_match">Templat tidak ditemukan. Tambahkan sebagai Sub sendiri.</string>
+    <string name="templates_brand_hint">Nama hanya untuk pengenalan. clearsubs tidak berafiliasi dengan penyedia mana pun di sini.</string>
+
+    <!-- Form -->
+    <string name="edit_title_new">Sub baru</string>
+    <string name="edit_title_new_abo">Sub baru</string>
+    <string name="edit_title_edit">Edit Sub</string>
+    <string name="edit_title_edit_abo">Edit Sub</string>
+    <string name="field_name">Nama</string>
+    <string name="field_price">Harga</string>
+    <string name="price_change_hint">Harga baru berlaku mulai tagihan berikutnya; harga lama tetap disimpan.</string>
+    <string name="field_interval">Siklus tagihan</string>
+    <string name="interval_weekly">Mingguan</string>
+    <string name="interval_monthly">Bulanan</string>
+    <string name="interval_quarterly">Tiga bulanan</string>
+    <string name="interval_half_yearly">Enam bulanan</string>
+    <string name="interval_yearly">Tahunan</string>
+    <string name="interval_custom">Kustom</string>
+    <string name="field_every">Setiap</string>
+    <string name="field_unit">Satuan</string>
+    <plurals name="unit_days">
+        <item quantity="other">hari</item>
+    </plurals>
+    <plurals name="unit_weeks">
+        <item quantity="other">minggu</item>
+    </plurals>
+    <plurals name="unit_months">
+        <item quantity="other">bulan</item>
+    </plurals>
+    <plurals name="unit_years">
+        <item quantity="other">tahun</item>
+    </plurals>
+    <string name="field_next_charge">Tagihan berikutnya</string>
+    <string name="next_charge_hint">Kosongkan agar dihitung dari tanggal mulai di bagian Kontrak</string>
+    <string name="next_charge_computed">Hasil hitung: %1$s</string>
+    <string name="field_category">Kategori</string>
+    <string name="pick_date">Pilih tanggal: %1$s</string>
+    <string name="clear_date">Hapus tanggal: %1$s</string>
+    <string name="section_contract">Kontrak</string>
+    <string name="contract_hint">Kosongkan durasi untuk Sub yang bisa dibatalkan di akhir setiap siklus tagihan.</string>
+    <string name="field_start">Tanggal mulai</string>
+    <string name="field_term">Durasi</string>
+    <string name="field_notice">Tenggat pemberitahuan</string>
+    <string name="field_renewal">Diperpanjang</string>
+    <string name="term_summary">%1$s %2$s</string>
+    <string name="section_trial">Masa uji coba</string>
+    <string name="field_trial_end">Uji coba berakhir</string>
+    <string name="trial_summary">sampai %1$s</string>
+    <string name="trial_then">Setelahnya</string>
+    <string name="trial_paid">jadi berbayar</string>
+    <string name="trial_ends">berakhir</string>
+    <string name="trial_ends_hint">Uji coba yang langsung berakhir tidak berbiaya dan tidak ada tagihan.</string>
+    <string name="section_details">Detail</string>
+    <string name="field_payment">Metode pembayaran</string>
+    <string name="field_payment_hint">Misalnya “PayPal” atau “Visa …1234”, jangan nomor kartu lengkap</string>
+    <string name="field_share">Bagian sendiri</string>
+    <string name="share_full">Harga penuh</string>
+    <string name="share_amount">Jumlah</string>
+    <string name="share_split">Bagi rata</string>
+    <string name="field_share_amount">Jumlahmu per tagihan</string>
+    <string name="field_share_people">Dibagi (orang)</string>
+    <string name="field_customer_number">Nomor pelanggan</string>
+    <string name="field_contract_number">Nomor kontrak</string>
+    <string name="field_plan">Paket</string>
+    <string name="field_link">Tautan</string>
+    <string name="field_note">Catatan</string>
+    <string name="section_reminders">Pengingat</string>
+    <string name="reminder_cancel_label">Hari pembatalan terakhir</string>
+    <string name="reminder_charge_label">Tagihan</string>
+    <string name="reminder_trial_label">Akhir uji coba</string>
+    <string name="reminders_none">Tidak ada</string>
+    <string name="field_days_before">Hari sebelumnya</string>
+    <string name="error_required">Wajib diisi</string>
+    <string name="error_amount">Masukkan jumlah, misalnya 9,99</string>
+    <string name="error_whole_number">Masukkan bilangan bulat</string>
+    <string name="error_positive">Masukkan 1 atau lebih</string>
+    <string name="error_too_large">Maksimal %1$d</string>
+    <string name="error_start_for_term">Diperlukan untuk menghitung akhir durasi</string>
+    <string name="error_charge_or_start">Isi tagihan berikutnya atau, di bagian Kontrak, tanggal mulai</string>
+    <string name="error_form">Periksa kolom yang ditandai.</string>
+    <string name="discard_title">Buang perubahan?</string>
+    <string name="discard">Buang</string>
+    <string name="keep_editing">Lanjut mengedit</string>
+    <string name="export_failed_title">Ekspor gagal</string>
+    <string name="save_failed">Gagal menyimpan. Coba lagi.</string>
+    <string name="permission_title">Izinkan notifikasi</string>
+    <string name="permission_text">clearsubs mengingatkanmu sebelum hari pembatalan terakhir, tagihan, atau akhir uji coba, dan memerlukan notifikasi untuk itu.</string>
+    <string name="permission_continue">Lanjutkan</string>
+    <string name="permission_not_now">Lain kali</string>
+
+    <string name="field_unit_of">%1$s, satuan</string>
+    <string name="field_days_before_of">%1$s: hari sebelumnya</string>
+
+    <!-- Detail -->
+    <string name="price_weekly">%1$s per minggu</string>
+    <string name="price_monthly">%1$s per bulan</string>
+    <string name="price_quarterly">%1$s per tiga bulan</string>
+    <string name="price_half_yearly">%1$s per enam bulan</string>
+    <string name="price_yearly">%1$s per tahun</string>
+    <string name="price_every">%1$s setiap %2$s</string>
+    <string name="detail_share_split">Bagianmu %1$s (dibagi %2$d)</string>
+    <string name="detail_share_amount">Bagianmu %1$s</string>
+    <string name="detail_cancel_by">Batalkan sebelum</string>
+    <string name="detail_ends_then">Lalu berakhir pada</string>
+    <string name="detail_notice_unknown">Tenggat pemberitahuan tidak diketahui. Sebaiknya segera batalkan; konfirmasi atau akun pelangganmu akan menunjukkan kapan Sub berakhir.</string>
+    <string name="detail_start_unknown">Tanpa tanggal mulai, hari pembatalan terakhir tidak bisa dihitung.</string>
+    <string name="detail_enter_start">Isi tanggal mulai</string>
+    <string name="detail_trial_then_paid">lalu jadi berbayar</string>
+    <string name="detail_trial_then_ends">lalu berakhir</string>
+    <string name="detail_cancelled">Dibatalkan %1$s, aktif sampai %2$s</string>
+    <string name="detail_runs_until">Aktif sampai %1$s</string>
+    <string name="detail_confirmed_on">Konfirmasi diterima %1$s</string>
+    <string name="detail_archived">Di arsip sejak %1$s</string>
+    <string name="detail_missing">Sub ini sudah tidak ada.</string>
+    <string name="detail_missing_abo">Sub ini sudah tidak ada.</string>
+    <string name="contract_since">sejak %1$s</string>
+    <string name="contract_notice">tenggat %1$s</string>
+    <string name="contract_renews">diperpanjang %1$s</string>
+    <string name="open_link">Buka halaman penyedia</string>
+    <string name="link_no_app">Tidak ada aplikasi yang bisa membuka tautan ini.</string>
+    <string name="record_cancellation">Catat pembatalan</string>
+    <string name="field_cancelled_on">Dibatalkan pada</string>
+    <string name="field_ends_on">Berakhir pada</string>
+    <string name="ends_on_hint">Dihitung dari tenggat pemberitahuan. Ubah jika konfirmasi menyebut tanggalnya.</string>
+    <string name="ends_on_unknown_hint">Isi tanggal dari konfirmasi atau akun pelangganmu.</string>
+    <string name="error_ends_before">Tidak boleh sebelum pembatalan</string>
+    <string name="confirmation_received">Konfirmasi diterima</string>
+    <string name="undo_cancellation">Urungkan pembatalan</string>
+    <string name="move_to_archive">Pindahkan ke arsip</string>
+    <string name="restore">Pulihkan</string>
+    <string name="delete">Hapus</string>
+    <string name="delete_title">Hapus %1$s?</string>
+    <string name="delete_text">Sub dan semua harganya dihapus permanen. Tindakan ini tidak bisa diurungkan.</string>
+    <string name="delete_text_abo">Sub dan semua harganya dihapus permanen. Tindakan ini tidak bisa diurungkan.</string>
+    <string name="copy">salin</string>
+    <string name="copied">Disalin</string>
+    <string name="action_failed">Tidak berhasil. Coba lagi.</string>
+    <string name="actions_for">Tindakan untuk %1$s</string>
+
+    <!-- Archive -->
+    <string name="archive_empty">Belum ada Sub yang berakhir. Sub yang dibatalkan pindah ke sini sehari setelah berakhir.</string>
+    <string name="archive_empty_abo">Belum ada Sub yang berakhir. Sub yang dibatalkan pindah ke sini sehari setelah berakhir.</string>
+    <string name="archive_period">%1$s – %2$s</string>
+    <string name="archive_until">sampai %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_currency">Mata uang</string>
+    <string name="settings_currency_hint">Menggantinya hanya mengubah simbol; jumlah tidak dikonversi.</string>
+    <string name="search_currency">Cari mata uang</string>
+    <string name="settings_reminder_time">Waktu pengingat</string>
+    <string name="settings_backup">Cadangan Android (Google)</string>
+    <string name="settings_backup_text">Jika aktif, Android mencadangkan datamu ke akun Google, tempat data disimpan terenkripsi. Nonaktif secara default. Menonaktifkannya tidak menghapus cadangan yang sudah tersimpan di sana.</string>
+    <string name="settings_abo_wording">“Abo” sebagai ganti “Sub”</string>
+    <string name="settings_abo_wording_hint">Menampilkan “Abo” sebagai ganti “Sub” di seluruh aplikasi.</string>
+    <string name="settings_categories">Kelola kategori</string>
+    <string name="settings_files">Ekspor dan impor</string>
+    <string name="export_json">Ekspor JSON</string>
+    <string name="export_json_hint">Semuanya, untuk cadangan atau pindah ke ponsel lain</string>
+    <string name="export_csv">Ekspor CSV</string>
+    <string name="export_csv_hint">Satu baris per Sub, untuk dilihat di spreadsheet</string>
+    <string name="export_csv_hint_abo">Satu baris per Sub, untuk dilihat di spreadsheet</string>
+    <string name="import_json">Impor JSON</string>
+    <string name="import_json_hint">Mengganti semua data dengan hasil ekspor JSON</string>
+    <string-array name="csv_header">
+        <item>Nama</item>
+        <item>Kategori</item>
+        <item>Harga</item>
+        <item>Bagian sendiri</item>
+        <item>Mata uang</item>
+        <item>Siklus tagihan</item>
+        <item>Tagihan berikutnya</item>
+        <item>Hari pembatalan terakhir</item>
+        <item>Berakhir pada</item>
+        <item>Akhir uji coba</item>
+        <item>Dibatalkan pada</item>
+        <item>Diarsipkan pada</item>
+        <item>Metode pembayaran</item>
+        <item>Catatan</item>
+    </string-array>
+    <string name="export_done">Tersimpan.</string>
+    <string name="export_failed">Gagal menyimpan berkas. Coba lagi atau pilih tempat lain.</string>
+    <string name="import_title">Impor</string>
+    <plurals name="import_question">
+        <item quantity="other">Berkas berisi %d Sub. Ganti semua data yang ada dan setelannya (mata uang, waktu pengingat)?</item>
+    </plurals>
+    <plurals name="import_question_abo">
+        <item quantity="other">Berkas berisi %d Sub. Ganti semua data yang ada dan setelannya (mata uang, waktu pengingat)?</item>
+    </plurals>
+    <string name="import_replace">Ganti</string>
+    <plurals name="import_done">
+        <item quantity="other">%d Sub diimpor.</item>
+    </plurals>
+    <plurals name="import_done_abo">
+        <item quantity="other">%d Sub diimpor.</item>
+    </plurals>
+    <string name="file_problem_title">Tidak ada yang diubah</string>
+    <string name="import_unreadable">Berkas tidak bisa dibaca. Tidak ada yang diubah.</string>
+    <string name="import_too_new">Berkas ini berasal dari versi clearsubs yang lebih baru. Perbarui aplikasi lalu coba lagi. Tidak ada yang diubah.</string>
+    <string name="import_malformed">Ini bukan ekspor JSON clearsubs, atau berkasnya rusak. Tidak ada yang diubah.</string>
+
+    <!-- Categories -->
+    <string name="categories_hint">Kategori tersembunyi tidak ditawarkan untuk Sub baru. Jika kategori buatanmu dihapus, Sub di dalamnya pindah ke “Lainnya”.</string>
+    <string name="categories_hint_abo">Kategori tersembunyi tidak ditawarkan untuk Sub baru. Jika kategori buatanmu dihapus, Sub di dalamnya pindah ke “Lainnya”.</string>
+    <string name="category_add">Tambah kategori</string>
+    <string name="category_rename">Ganti nama kategori</string>
+    <string name="category_rename_of">Ganti nama %1$s</string>
+    <string name="category_delete_of">Hapus %1$s</string>
+    <string name="category_delete_title">Hapus %1$s?</string>
+    <plurals name="category_delete_text">
+        <item quantity="other">%d Sub di dalamnya pindah ke “Lainnya”.</item>
+    </plurals>
+    <plurals name="category_delete_text_abo">
+        <item quantity="other">%d Sub di dalamnya pindah ke “Lainnya”.</item>
+    </plurals>
+    <string name="category_delete_empty">Tidak ada Sub di kategori ini.</string>
+    <string name="category_delete_empty_abo">Tidak ada Sub di kategori ini.</string>
+    <string name="category_hidden">tersembunyi</string>
+    <plurals name="sub_count">
+        <item quantity="other">%d Sub</item>
+    </plurals>
+    <plurals name="sub_count_abo">
+        <item quantity="other">%d Sub</item>
+    </plurals>
+
+    <!-- About -->
+</resources>

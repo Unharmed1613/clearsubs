@@ -2,5 +2,5 @@
 <resources>
     <color name="icon_background">#FFFFFF</color>
     <!-- Window background before Compose draws: clear-design role "page". -->
-    <color name="page">#EAF2F8</color>
+    <color name="page">#F7F9FB</color>
 </resources>

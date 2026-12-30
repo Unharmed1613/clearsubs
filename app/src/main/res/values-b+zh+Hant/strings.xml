@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_streaming">串流影音</string>
+    <string name="category_music_audiobooks">音樂與有聲書</string>
+    <string name="category_software_cloud">軟體與雲端服務</string>
+    <string name="category_gaming">遊戲</string>
+    <string name="category_news_reading">新聞與閱讀</string>
+    <string name="category_mobile_internet">行動與網路</string>
+    <string name="category_energy">電費與瓦斯</string>
+    <string name="category_insurance">保險</string>
+    <string name="category_fitness_health">健身與健康</string>
+    <string name="category_membership">會員</string>
+    <string name="category_finance">金融</string>
+    <string name="category_other">其他</string>
+    <string name="template_mobile_contract">手機合約</string>
+    <string name="template_internet">網路</string>
+    <string name="template_electricity">電費</string>
+    <string name="template_gas">瓦斯</string>
+    <string name="template_liability_insurance">責任保險</string>
+    <string name="template_home_contents_insurance">居家財產保險</string>
+    <string name="template_car_insurance">汽車保險</string>
+    <string name="template_gym">健身房</string>
+    <string name="template_newspaper">報紙</string>
+    <string name="template_magazine">雜誌</string>
+    <string name="template_club">社團</string>
+    <string name="reminder_channel_name">提醒</string>
+    <plurals name="reminder_cancel_days">
+        <item quantity="other">%1$s：還有 %2$d 天可取消（至 %3$s）</item>
+    </plurals>
+    <string name="reminder_cancel_today">%1$s：今天是最後取消日</string>
+    <string name="reminder_charge">%1$s：%3$s 扣款 %2$s</string>
+    <string name="reminder_trial_end">%1$s：試用期於 %2$s 結束</string>
+    <string name="reminder_confirmation">%1$s：還沒收到取消確認嗎？</string>
+
+    <!-- Common -->
+    <string name="back">返回</string>
+    <string name="edit">編輯</string>
+    <string name="save">儲存</string>
+    <string name="ok">確定</string>
+    <string name="cancel">取消</string>
+    <string name="expanded">已展開</string>
+    <string name="collapsed">已收合</string>
+    <plurals name="days_left">
+        <item quantity="other">%d 天</item>
+    </plurals>
+    <string name="days_left_today">今天</string>
+
+    <!-- Home -->
+    <string name="menu_more">更多選項</string>
+    <string name="menu_archive">封存</string>
+    <string name="menu_categories">類別</string>
+    <string name="menu_export">匯出</string>
+    <string name="menu_import">匯入</string>
+    <string name="menu_settings">設定</string>
+    <string name="totals_month">每月（平均）</string>
+    <string name="totals_year">每年</string>
+    <string name="totals_this_month">本月</string>
+    <string name="totals_description">平均每月 %1$s，每年 %2$s，本月扣款 %3$s</string>
+    <string name="section_cancel_soon">儘快取消</string>
+    <string name="section_subs">訂閱</string>
+    <string name="section_subs_abo">訂閱</string>
+    <string name="cancel_soon_until">%1$s 前</string>
+    <string name="cancel_soon_trial">試用至 %1$s</string>
+    <string name="row_runs_until">已取消，有效至 %1$s</string>
+    <string name="row_trial_until">試用至 %1$s</string>
+    <string name="row_trial_ends">試用，%1$s 結束</string>
+    <string name="row_shared_split">分攤（%2$s 的 1/%1$d）</string>
+    <string name="row_shared_amount">你在 %1$s 中的份額</string>
+    <string name="next_charge_on">下次扣款：%1$s</string>
+    <string name="add_sub">新增訂閱</string>
+    <string name="add_sub_abo">新增訂閱</string>
+    <string name="empty_text">clearsubs 把你所有的訂閱和合約集中在一處：花多少錢、何時扣款、最晚哪天取消。</string>
+    <string name="empty_button">新增第一個訂閱</string>
+    <string name="empty_button_abo">新增第一個訂閱</string>
+    <string name="notifications_blocked">通知已關閉，無法顯示提醒。點一下即可開啟。</string>
+
+    <!-- Templates -->
+    <string name="templates_title">新訂閱</string>
+    <string name="templates_title_abo">新訂閱</string>
+    <string name="search_templates">搜尋…</string>
+    <string name="clear_search">清除搜尋</string>
+    <string name="own_sub">自訂訂閱</string>
+    <string name="templates_general">一般</string>
+    <string name="templates_no_match">找不到範本。請新增為自訂訂閱。</string>
+    <string name="templates_brand_hint">名稱僅供辨識。clearsubs 與這些業者均無任何關係。</string>
+
+    <!-- Form -->
+    <string name="edit_title_new">新訂閱</string>
+    <string name="edit_title_new_abo">新訂閱</string>
+    <string name="edit_title_edit">編輯訂閱</string>
+    <string name="edit_title_edit_abo">編輯訂閱</string>
+    <string name="field_name">名稱</string>
+    <string name="field_price">價格</string>
+    <string name="price_change_hint">新價格自下次扣款起適用，舊價格會保留。</string>
+    <string name="field_interval">扣款週期</string>
+    <string name="interval_weekly">每週</string>
+    <string name="interval_monthly">每月</string>
+    <string name="interval_quarterly">每季</string>
+    <string name="interval_half_yearly">每半年</string>
+    <string name="interval_yearly">每年</string>
+    <string name="interval_custom">自訂</string>
+    <string name="field_every">每</string>
+    <string name="field_unit">單位</string>
+    <plurals name="unit_days">
+        <item quantity="other">天</item>
+    </plurals>
+    <plurals name="unit_weeks">
+        <item quantity="other">週</item>
+    </plurals>
+    <plurals name="unit_months">
+        <item quantity="other">個月</item>
+    </plurals>
+    <plurals name="unit_years">
+        <item quantity="other">年</item>
+    </plurals>
+    <string name="field_next_charge">下次扣款</string>
+    <string name="next_charge_hint">留空則依「合約」中的開始日期計算</string>
+    <string name="next_charge_computed">計算結果：%1$s</string>
+    <string name="field_category">類別</string>
+    <string name="pick_date">選擇日期：%1$s</string>
+    <string name="clear_date">清除日期：%1$s</string>
+    <string name="section_contract">合約</string>
+    <string name="contract_hint">若每個扣款週期結束時都可取消，請將期限留空。</string>
+    <string name="field_start">開始日期</string>
+    <string name="field_term">合約期限</string>
+    <string name="field_notice">預告期</string>
+    <string name="field_renewal">續約期間</string>
+    <string name="term_summary">%1$s %2$s</string>
+    <string name="section_trial">試用期</string>
+    <string name="field_trial_end">試用結束日</string>
+    <string name="trial_summary">至 %1$s</string>
+    <string name="trial_then">之後</string>
+    <string name="trial_paid">轉為付費</string>
+    <string name="trial_ends">結束</string>
+    <string name="trial_ends_hint">到期即結束的試用不收費，也沒有扣款。</string>
+    <string name="section_details">詳細資料</string>
+    <string name="field_payment">付款方式</string>
+    <string name="field_payment_hint">例如「PayPal」或「Visa …1234」，切勿填寫完整卡號</string>
+    <string name="field_share">自付份額</string>
+    <string name="share_full">全額</string>
+    <string name="share_amount">金額</string>
+    <string name="share_split">均分</string>
+    <string name="field_share_amount">你每次支付的金額</string>
+    <string name="field_share_people">分攤人數</string>
+    <string name="field_customer_number">客戶編號</string>
+    <string name="field_contract_number">合約編號</string>
+    <string name="field_plan">方案</string>
+    <string name="field_link">連結</string>
+    <string name="field_note">備註</string>
+    <string name="section_reminders">提醒</string>
+    <string name="reminder_cancel_label">最後取消日</string>
+    <string name="reminder_charge_label">扣款</string>
+    <string name="reminder_trial_label">試用結束</string>
+    <string name="reminders_none">無</string>
+    <string name="field_days_before">提前天數</string>
+    <string name="error_required">必填</string>
+    <string name="error_amount">請輸入金額，例如 9.99</string>
+    <string name="error_whole_number">請輸入整數</string>
+    <string name="error_positive">請輸入 1 以上的數字</string>
+    <string name="error_too_large">不超過 %1$d</string>
+    <string name="error_start_for_term">計算合約到期日時需要</string>
+    <string name="error_charge_or_start">請輸入下次扣款日，或在「合約」中填寫開始日期</string>
+    <string name="error_form">請檢查標示的欄位。</string>
+    <string name="discard_title">要捨棄變更嗎？</string>
+    <string name="discard">捨棄</string>
+    <string name="keep_editing">繼續編輯</string>
+    <string name="export_failed_title">匯出失敗</string>
+    <string name="save_failed">無法儲存，請再試一次。</string>
+    <string name="permission_title">允許通知</string>
+    <string name="permission_text">clearsubs 會在最後取消日、扣款或試用結束前提醒你，因此需要通知權限。</string>
+    <string name="permission_continue">繼續</string>
+    <string name="permission_not_now">暫時不要</string>
+    <string name="field_unit_of">%1$s，單位</string>
+    <string name="field_days_before_of">%1$s：提前天數</string>
+
+    <!-- Detail -->
+    <string name="price_weekly">每週 %1$s</string>
+    <string name="price_monthly">每月 %1$s</string>
+    <string name="price_quarterly">每季 %1$s</string>
+    <string name="price_half_yearly">每半年 %1$s</string>
+    <string name="price_yearly">每年 %1$s</string>
+    <string name="price_every">每 %2$s %1$s</string>
+    <string name="detail_share_split">你的份額 %1$s（%2$d 人分攤）</string>
+    <string name="detail_share_amount">你的份額 %1$s</string>
+    <string name="detail_cancel_by">取消期限</string>
+    <string name="detail_ends_then">屆時結束於</string>
+    <string name="detail_notice_unknown">預告期不明。最好立即取消；之後可從確認信或客戶帳戶得知訂閱何時結束。</string>
+    <string name="detail_start_unknown">沒有開始日期就無法計算最後取消日。</string>
+    <string name="detail_enter_start">輸入開始日期</string>
+    <string name="detail_trial_then_paid">之後轉為付費</string>
+    <string name="detail_trial_then_ends">之後結束</string>
+    <string name="detail_cancelled">已於 %1$s 取消，有效至 %2$s</string>
+    <string name="detail_runs_until">有效至 %1$s</string>
+    <string name="detail_confirmed_on">%1$s 收到確認</string>
+    <string name="detail_archived">%1$s 起封存</string>
+    <string name="detail_missing">此訂閱已不存在。</string>
+    <string name="detail_missing_abo">此訂閱已不存在。</string>
+    <string name="contract_since">自 %1$s</string>
+    <string name="contract_notice">預告期 %1$s</string>
+    <string name="contract_renews">續約 %1$s</string>
+    <string name="open_link">開啟業者頁面</string>
+    <string name="link_no_app">沒有應用程式可以開啟此連結。</string>
+    <string name="record_cancellation">記錄取消</string>
+    <string name="field_cancelled_on">取消日期</string>
+    <string name="field_ends_on">結束日期</string>
+    <string name="ends_on_hint">依預告期計算。收到寫明日期的確認後請修改。</string>
+    <string name="ends_on_unknown_hint">請輸入確認信或客戶帳戶中的日期。</string>
+    <string name="error_ends_before">不可早於取消日期</string>
+    <string name="confirmation_received">已收到確認</string>
+    <string name="undo_cancellation">復原取消</string>
+    <string name="move_to_archive">移至封存</string>
+    <string name="restore">還原</string>
+    <string name="delete">刪除</string>
+    <string name="delete_title">要刪除 %1$s 嗎？</string>
+    <string name="delete_text">此訂閱及其所有價格將永久移除，無法復原。</string>
+    <string name="delete_text_abo">此訂閱及其所有價格將永久移除，無法復原。</string>
+    <string name="copy">複製</string>
+    <string name="copied">已複製</string>
+    <string name="action_failed">操作失敗，請再試一次。</string>
+    <string name="actions_for">%1$s 的操作</string>
+
+    <!-- Archive -->
+    <string name="archive_empty">目前沒有已結束的訂閱。已取消的訂閱會在結束隔天移到這裡。</string>
+    <string name="archive_empty_abo">目前沒有已結束的訂閱。已取消的訂閱會在結束隔天移到這裡。</string>
+    <string name="archive_period">%1$s – %2$s</string>
+    <string name="archive_until">至 %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_currency">貨幣</string>
+    <string name="settings_currency_hint">變更後只會換符號，金額不會換算。</string>
+    <string name="search_currency">搜尋貨幣</string>
+    <string name="settings_reminder_time">提醒時間</string>
+    <string name="settings_backup">Android 備份（Google）</string>
+    <string name="settings_backup_text">開啟後，Android 會將你的資料備份到你的 Google 帳戶並加密儲存。預設為關閉。關閉並不會刪除已儲存的備份。</string>
+    <string name="settings_abo_wording">以「Abo」取代「Sub」</string>
+    <string name="settings_abo_wording_hint">在應用程式中一律以「Abo」取代「Sub」。</string>
+    <string name="settings_categories">管理類別</string>
+    <string name="settings_files">匯出與匯入</string>
+    <string name="export_json">匯出 JSON</string>
+    <string name="export_json_hint">全部資料，用於備份或換手機</string>
+    <string name="export_csv">匯出 CSV</string>
+    <string name="export_csv_hint">每個訂閱一列，可在試算表中檢視</string>
+    <string name="export_csv_hint_abo">每個訂閱一列，可在試算表中檢視</string>
+    <string name="import_json">匯入 JSON</string>
+    <string name="import_json_hint">以 JSON 匯出檔取代所有資料</string>
+    <string-array name="csv_header">
+        <item>名稱</item>
+        <item>類別</item>
+        <item>價格</item>
+        <item>自付份額</item>
+        <item>貨幣</item>
+        <item>扣款週期</item>
+        <item>下次扣款</item>
+        <item>最後取消日</item>
+        <item>結束日期</item>
+        <item>試用結束</item>
+        <item>取消日期</item>
+        <item>封存日期</item>
+        <item>付款方式</item>
+        <item>備註</item>
+    </string-array>
+    <string name="export_done">已儲存。</string>
+    <string name="export_failed">無法儲存檔案。請再試一次或選擇其他位置。</string>
+    <string name="import_title">匯入</string>
+    <plurals name="import_question">
+        <item quantity="other">檔案中有 %d 個訂閱。要取代所有現有資料和設定（貨幣、提醒時間）嗎？</item>
+    </plurals>
+    <plurals name="import_question_abo">
+        <item quantity="other">檔案中有 %d 個訂閱。要取代所有現有資料和設定（貨幣、提醒時間）嗎？</item>
+    </plurals>
+    <string name="import_replace">取代</string>
+    <plurals name="import_done">
+        <item quantity="other">已匯入 %d 個訂閱。</item>
+    </plurals>
+    <plurals name="import_done_abo">
+        <item quantity="other">已匯入 %d 個訂閱。</item>
+    </plurals>
+    <string name="file_problem_title">未做任何變更</string>
+    <string name="import_unreadable">無法讀取此檔案。未做任何變更。</string>
+    <string name="import_too_new">此檔案來自較新版本的 clearsubs。請更新應用程式後再試。未做任何變更。</string>
+    <string name="import_malformed">這不是 clearsubs 的 JSON 匯出檔，或檔案已損毀。未做任何變更。</string>
+
+    <!-- Categories -->
+    <string name="categories_hint">隱藏的類別不會提供給新訂閱。刪除自訂類別後，其中的訂閱會移到「其他」。</string>
+    <string name="categories_hint_abo">隱藏的類別不會提供給新訂閱。刪除自訂類別後，其中的訂閱會移到「其他」。</string>
+    <string name="category_add">新增類別</string>
+    <string name="category_rename">重新命名類別</string>
+    <string name="category_rename_of">重新命名 %1$s</string>
+    <string name="category_delete_of">刪除 %1$s</string>
+    <string name="category_delete_title">要刪除 %1$s 嗎？</string>
+    <plurals name="category_delete_text">
+        <item quantity="other">其中的 %d 個訂閱將移到「其他」。</item>
+    </plurals>
+    <plurals name="category_delete_text_abo">
+        <item quantity="other">其中的 %d 個訂閱將移到「其他」。</item>
+    </plurals>
+    <string name="category_delete_empty">此類別中沒有訂閱。</string>
+    <string name="category_delete_empty_abo">此類別中沒有訂閱。</string>
+    <string name="category_hidden">已隱藏</string>
+    <plurals name="sub_count">
+        <item quantity="other">%d 個訂閱</item>
+    </plurals>
+    <plurals name="sub_count_abo">
+        <item quantity="other">%d 個訂閱</item>
+    </plurals>
+
+    <!-- About -->
+</resources>

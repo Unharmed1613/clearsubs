@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_streaming">Yayın akışı</string>
+    <string name="category_music_audiobooks">Müzik ve sesli kitaplar</string>
+    <string name="category_software_cloud">Yazılım ve bulut</string>
+    <string name="category_gaming">Oyun</string>
+    <string name="category_news_reading">Haber ve okuma</string>
+    <string name="category_mobile_internet">Mobil hat ve internet</string>
+    <string name="category_energy">Elektrik ve gaz</string>
+    <string name="category_insurance">Sigorta</string>
+    <string name="category_fitness_health">Spor ve sağlık</string>
+    <string name="category_membership">Üyelik</string>
+    <string name="category_finance">Finans</string>
+    <string name="category_other">Diğer</string>
+    <string name="template_mobile_contract">Cep telefonu sözleşmesi</string>
+    <string name="template_internet">İnternet</string>
+    <string name="template_electricity">Elektrik</string>
+    <string name="template_gas">Doğal gaz</string>
+    <string name="template_liability_insurance">Sorumluluk sigortası</string>
+    <string name="template_home_contents_insurance">Ev eşyası sigortası</string>
+    <string name="template_car_insurance">Araç sigortası</string>
+    <string name="template_gym">Spor salonu</string>
+    <string name="template_newspaper">Gazete</string>
+    <string name="template_magazine">Dergi</string>
+    <string name="template_club">Dernek</string>
+    <string name="reminder_channel_name">Hatırlatıcılar</string>
+    <plurals name="reminder_cancel_days">
+        <item quantity="one">%1$s: iptal için %2$d gün kaldı (son gün: %3$s)</item>
+        <item quantity="other">%1$s: iptal için %2$d gün kaldı (son gün: %3$s)</item>
+    </plurals>
+    <string name="reminder_cancel_today">%1$s: bugün iptal için son gün</string>
+    <string name="reminder_charge">%1$s: %3$s tarihinde %2$s</string>
+    <string name="reminder_trial_end">%1$s: deneme bitişi %2$s</string>
+    <string name="reminder_confirmation">%1$s: iptal onayı hâlâ gelmedi mi?</string>
+    <!-- Common -->
+    <string name="back">Geri</string>
+    <string name="edit">Düzenle</string>
+    <string name="save">Kaydet</string>
+    <string name="ok">Tamam</string>
+    <string name="cancel">Vazgeç</string>
+    <string name="expanded">genişletildi</string>
+    <string name="collapsed">daraltıldı</string>
+    <plurals name="days_left">
+        <item quantity="one">%d gün</item>
+        <item quantity="other">%d gün</item>
+    </plurals>
+    <string name="days_left_today">bugün</string>
+
+    <!-- Home -->
+    <string name="menu_more">Diğer seçenekler</string>
+    <string name="menu_archive">Arşiv</string>
+    <string name="menu_categories">Kategoriler</string>
+    <string name="menu_export">Dışa aktar</string>
+    <string name="menu_import">İçe aktar</string>
+    <string name="menu_settings">Ayarlar</string>
+    <string name="totals_month">aylık (ort.)</string>
+    <string name="totals_year">yıllık</string>
+    <string name="totals_this_month">bu ay</string>
+    <string name="totals_description">Ortalama aylık %1$s, yıllık %2$s, bu ay çekilen %3$s</string>
+    <string name="section_cancel_soon">Yakında iptal et</string>
+    <string name="section_subs">Sub\'lar</string>
+    <string name="section_subs_abo">Sub\'lar</string>
+    <string name="cancel_soon_until">son gün: %1$s</string>
+    <string name="cancel_soon_trial">deneme bitişi: %1$s</string>
+    <string name="row_runs_until">iptal edildi, bitiş: %1$s</string>
+    <string name="row_trial_until">deneme bitişi: %1$s</string>
+    <string name="row_trial_ends">deneme, bitiş: %1$s</string>
+    <string name="row_shared_split">paylaşılan (%2$s için 1/%1$d)</string>
+    <string name="row_shared_amount">%1$s içindeki payın</string>
+    <string name="next_charge_on">sonraki ödeme: %1$s</string>
+    <string name="add_sub">Sub ekle</string>
+    <string name="add_sub_abo">Sub ekle</string>
+    <string name="empty_text">clearsubs tüm aboneliklerini ve sözleşmelerini tek yerde tutar: ne kadar tuttuklarını, ne zaman ödendiklerini ve son iptal gününü.</string>
+    <string name="empty_button">İlk Sub\'u ekle</string>
+    <string name="empty_button_abo">İlk Sub\'u ekle</string>
+    <string name="notifications_blocked">Bildirimler kapalı, bu yüzden hatırlatıcılar görünemiyor. İzin vermek için dokun.</string>
+
+    <!-- Templates -->
+    <string name="templates_title">Yeni Sub</string>
+    <string name="templates_title_abo">Yeni Sub</string>
+    <string name="search_templates">Ara …</string>
+    <string name="clear_search">Aramayı temizle</string>
+    <string name="own_sub">Kendi Sub\'ım</string>
+    <string name="templates_general">Genel</string>
+    <string name="templates_no_match">Şablon bulunamadı. Kendi Sub\'ın olarak ekle.</string>
+    <string name="templates_brand_hint">Adlar yalnızca tanımak içindir. clearsubs bu sağlayıcıların hiçbiriyle bağlantılı değildir.</string>
+
+    <!-- Form -->
+    <string name="edit_title_new">Yeni Sub</string>
+    <string name="edit_title_new_abo">Yeni Sub</string>
+    <string name="edit_title_edit">Sub\'u düzenle</string>
+    <string name="edit_title_edit_abo">Sub\'u düzenle</string>
+    <string name="field_name">Ad</string>
+    <string name="field_price">Fiyat</string>
+    <string name="price_change_hint">Yeni fiyat sonraki ödemeden itibaren geçerli olur; eski fiyat saklanır.</string>
+    <string name="field_interval">Ödeme sıklığı</string>
+    <string name="interval_weekly">Haftalık</string>
+    <string name="interval_monthly">Aylık</string>
+    <string name="interval_quarterly">3 aylık</string>
+    <string name="interval_half_yearly">6 aylık</string>
+    <string name="interval_yearly">Yıllık</string>
+    <string name="interval_custom">Özel</string>
+    <string name="field_every">Her</string>
+    <string name="field_unit">Birim</string>
+    <plurals name="unit_days">
+        <item quantity="one">gün</item>
+        <item quantity="other">gün</item>
+    </plurals>
+    <plurals name="unit_weeks">
+        <item quantity="one">hafta</item>
+        <item quantity="other">hafta</item>
+    </plurals>
+    <plurals name="unit_months">
+        <item quantity="one">ay</item>
+        <item quantity="other">ay</item>
+    </plurals>
+    <plurals name="unit_years">
+        <item quantity="one">yıl</item>
+        <item quantity="other">yıl</item>
+    </plurals>
+    <string name="field_next_charge">Sonraki ödeme</string>
+    <string name="next_charge_hint">“Sözleşme” altındaki başlangıç tarihinden hesaplansın diye boş bırak</string>
+    <string name="next_charge_computed">Hesaplandı: %1$s</string>
+    <string name="field_category">Kategori</string>
+    <string name="pick_date">Tarih seç: %1$s</string>
+    <string name="clear_date">Tarihi sil: %1$s</string>
+    <string name="section_contract">Sözleşme</string>
+    <string name="contract_hint">Her ödeme döneminin sonunda iptal edebildiğin bir Sub için süreyi boş bırak.</string>
+    <string name="field_start">Başlangıç tarihi</string>
+    <string name="field_term">Sözleşme süresi</string>
+    <string name="field_notice">İhbar süresi</string>
+    <string name="field_renewal">Yenilenme süresi</string>
+    <string name="term_summary">%1$s %2$s</string>
+    <string name="section_trial">Deneme süresi</string>
+    <string name="field_trial_end">Deneme bitiş tarihi</string>
+    <string name="trial_summary">bitiş: %1$s</string>
+    <string name="trial_then">Sonrasında</string>
+    <string name="trial_paid">ücretli olur</string>
+    <string name="trial_ends">sona erer</string>
+    <string name="trial_ends_hint">Sona eren bir deneme ücretsizdir ve ödemesi yoktur.</string>
+    <string name="section_details">Ayrıntılar</string>
+    <string name="field_payment">Ödeme yöntemi</string>
+    <string name="field_payment_hint">Örneğin “PayPal” ya da “Visa …1234”, asla tam kart numarası değil</string>
+    <string name="field_share">Kendi payın</string>
+    <string name="share_full">Tam fiyat</string>
+    <string name="share_amount">Tutar</string>
+    <string name="share_split">Bölüşülen</string>
+    <string name="field_share_amount">Ödeme başına tutarın</string>
+    <string name="field_share_people">Kaç kişiye bölünüyor</string>
+    <string name="field_customer_number">Müşteri numarası</string>
+    <string name="field_contract_number">Sözleşme numarası</string>
+    <string name="field_plan">Tarife</string>
+    <string name="field_link">Bağlantı</string>
+    <string name="field_note">Not</string>
+    <string name="section_reminders">Hatırlatıcılar</string>
+    <string name="reminder_cancel_label">Son iptal günü</string>
+    <string name="reminder_charge_label">Ödeme</string>
+    <string name="reminder_trial_label">Deneme bitişi</string>
+    <string name="reminders_none">Yok</string>
+    <string name="field_days_before">Kaç gün önce</string>
+    <string name="error_required">Zorunlu</string>
+    <string name="error_amount">9,99 gibi bir tutar gir</string>
+    <string name="error_whole_number">Tam sayı gir</string>
+    <string name="error_positive">1 veya daha büyük gir</string>
+    <string name="error_too_large">En fazla %1$d</string>
+    <string name="error_start_for_term">Sürenin bitişini hesaplamak için gerekli</string>
+    <string name="error_charge_or_start">Sonraki ödemeyi ya da “Sözleşme” altında başlangıç tarihini gir</string>
+    <string name="error_form">Lütfen işaretli alanları kontrol et.</string>
+    <string name="discard_title">Değişiklikler silinsin mi?</string>
+    <string name="discard">Sil</string>
+    <string name="keep_editing">Düzenlemeye devam</string>
+    <string name="export_failed_title">Dışa aktarma başarısız</string>
+    <string name="save_failed">Kaydedilemedi. Lütfen tekrar dene.</string>
+    <string name="permission_title">Bildirimlere izin ver</string>
+    <string name="permission_text">clearsubs son iptal gününden, bir ödemeden ya da denemenin bitişinden önce seni uyarır; bunun için bildirim izni gerekir.</string>
+    <string name="permission_continue">Devam</string>
+    <string name="permission_not_now">Şimdi değil</string>
+
+    <string name="field_unit_of">%1$s, birim</string>
+    <string name="field_days_before_of">%1$s: kaç gün önce</string>
+
+    <!-- Detail -->
+    <string name="price_weekly">haftalık %1$s</string>
+    <string name="price_monthly">aylık %1$s</string>
+    <string name="price_quarterly">3 ayda bir %1$s</string>
+    <string name="price_half_yearly">6 ayda bir %1$s</string>
+    <string name="price_yearly">yıllık %1$s</string>
+    <string name="price_every">%1$s / %2$s</string>
+    <string name="detail_share_split">Senin payın %1$s (%2$d kişiye bölündü)</string>
+    <string name="detail_share_amount">Senin payın %1$s</string>
+    <string name="detail_cancel_by">Son iptal</string>
+    <string name="detail_ends_then">O zaman bitiş</string>
+    <string name="detail_notice_unknown">İhbar süresi bilinmiyor. En iyisi hemen iptal et; onay yazısı ya da müşteri hesabın Sub\'un ne zaman biteceğini gösterir.</string>
+    <string name="detail_start_unknown">Başlangıç tarihi olmadan son iptal günü hesaplanamaz.</string>
+    <string name="detail_enter_start">Başlangıç tarihini gir</string>
+    <string name="detail_trial_then_paid">sonra ücretli olur</string>
+    <string name="detail_trial_then_ends">sonra sona erer</string>
+    <string name="detail_cancelled">İptal tarihi %1$s, bitiş: %2$s</string>
+    <string name="detail_runs_until">Bitiş: %1$s</string>
+    <string name="detail_confirmed_on">Onayın alındığı tarih: %1$s</string>
+    <string name="detail_archived">Arşive alınma: %1$s</string>
+    <string name="detail_missing">Bu Sub artık yok.</string>
+    <string name="detail_missing_abo">Bu Sub artık yok.</string>
+    <string name="contract_since">başlangıç: %1$s</string>
+    <string name="contract_notice">ihbar süresi: %1$s</string>
+    <string name="contract_renews">yenilenme: %1$s</string>
+    <string name="open_link">Sağlayıcı sayfasını aç</string>
+    <string name="link_no_app">Bu bağlantıyı açabilecek uygulama yok.</string>
+    <string name="record_cancellation">İptali kaydet</string>
+    <string name="field_cancelled_on">İptal tarihi</string>
+    <string name="field_ends_on">Bitiş tarihi</string>
+    <string name="ends_on_hint">İhbar süresinden hesaplandı. Onay yazısı tarihi bildirince değiştir.</string>
+    <string name="ends_on_unknown_hint">Onay yazısındaki ya da müşteri hesabındaki tarihi gir.</string>
+    <string name="error_ends_before">İptalden önce olamaz</string>
+    <string name="confirmation_received">Onay alındı</string>
+    <string name="undo_cancellation">İptali geri al</string>
+    <string name="move_to_archive">Arşive taşı</string>
+    <string name="restore">Geri yükle</string>
+    <string name="delete">Sil</string>
+    <string name="delete_title">%1$s silinsin mi?</string>
+    <string name="delete_text">Sub ve tüm fiyatları kalıcı olarak silinir. Bu işlem geri alınamaz.</string>
+    <string name="delete_text_abo">Sub ve tüm fiyatları kalıcı olarak silinir. Bu işlem geri alınamaz.</string>
+    <string name="copy">kopyala</string>
+    <string name="copied">Kopyalandı</string>
+    <string name="action_failed">Olmadı. Lütfen tekrar dene.</string>
+    <string name="actions_for">%1$s için işlemler</string>
+
+    <!-- Archive -->
+    <string name="archive_empty">Henüz biten Sub yok. İptal edilen Sub\'lar bitişlerinin ertesi günü buraya taşınır.</string>
+    <string name="archive_empty_abo">Henüz biten Sub yok. İptal edilen Sub\'lar bitişlerinin ertesi günü buraya taşınır.</string>
+    <string name="archive_period">%1$s – %2$s</string>
+    <string name="archive_until">bitiş: %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_currency">Para birimi</string>
+    <string name="settings_currency_hint">Değiştirmek yalnızca simgeyi değiştirir; tutarlar çevrilmez.</string>
+    <string name="search_currency">Para birimi ara</string>
+    <string name="settings_reminder_time">Hatırlatma saati</string>
+    <string name="settings_backup">Android yedekleme (Google)</string>
+    <string name="settings_backup_text">Açıkken Android verilerini Google hesabına yedekler ve orada şifreli saklanır. Varsayılan olarak kapalıdır. Kapatmak, orada zaten kayıtlı yedeği silmez.</string>
+    <string name="settings_abo_wording">“Sub” yerine “Abo”</string>
+    <string name="settings_abo_wording_hint">Uygulamanın her yerinde “Sub” yerine “Abo” gösterir.</string>
+    <string name="settings_categories">Kategorileri yönet</string>
+    <string name="settings_files">Dışa ve içe aktarma</string>
+    <string name="export_json">JSON dışa aktar</string>
+    <string name="export_json_hint">Her şey; yedeklemek ya da başka telefona taşımak için</string>
+    <string name="export_csv">CSV dışa aktar</string>
+    <string name="export_csv_hint">Her Sub için bir satır, tabloda bakmak için</string>
+    <string name="export_csv_hint_abo">Her Sub için bir satır, tabloda bakmak için</string>
+    <string name="import_json">JSON içe aktar</string>
+    <string name="import_json_hint">Tüm verileri bir JSON dışa aktarımıyla değiştirir</string>
+    <string-array name="csv_header">
+        <item>Ad</item>
+        <item>Kategori</item>
+        <item>Fiyat</item>
+        <item>Kendi payın</item>
+        <item>Para birimi</item>
+        <item>Ödeme sıklığı</item>
+        <item>Sonraki ödeme</item>
+        <item>Son iptal günü</item>
+        <item>Bitiş tarihi</item>
+        <item>Deneme bitişi</item>
+        <item>İptal tarihi</item>
+        <item>Arşiv tarihi</item>
+        <item>Ödeme yöntemi</item>
+        <item>Not</item>
+    </string-array>
+    <string name="export_done">Kaydedildi.</string>
+    <string name="export_failed">Dosya kaydedilemedi. Lütfen tekrar dene ya da başka bir yer seç.</string>
+    <string name="import_title">İçe aktar</string>
+    <plurals name="import_question">
+        <item quantity="one">Dosyada %d Sub var. Mevcut tüm veriler ve ayarlar (para birimi, hatırlatma saati) değiştirilsin mi?</item>
+        <item quantity="other">Dosyada %d Sub var. Mevcut tüm veriler ve ayarlar (para birimi, hatırlatma saati) değiştirilsin mi?</item>
+    </plurals>
+    <plurals name="import_question_abo">
+        <item quantity="one">Dosyada %d Sub var. Mevcut tüm veriler ve ayarlar (para birimi, hatırlatma saati) değiştirilsin mi?</item>
+        <item quantity="other">Dosyada %d Sub var. Mevcut tüm veriler ve ayarlar (para birimi, hatırlatma saati) değiştirilsin mi?</item>
+    </plurals>
+    <string name="import_replace">Değiştir</string>
+    <plurals name="import_done">
+        <item quantity="one">%d Sub içe aktarıldı.</item>
+        <item quantity="other">%d Sub içe aktarıldı.</item>
+    </plurals>
+    <plurals name="import_done_abo">
+        <item quantity="one">%d Sub içe aktarıldı.</item>
+        <item quantity="other">%d Sub içe aktarıldı.</item>
+    </plurals>
+    <string name="file_problem_title">Hiçbir şey değişmedi</string>
+    <string name="import_unreadable">Dosya okunamadı. Hiçbir şey değiştirilmedi.</string>
+    <string name="import_too_new">Bu dosya clearsubs\'ın daha yeni bir sürümünden geliyor. Lütfen uygulamayı güncelleyip tekrar dene. Hiçbir şey değiştirilmedi.</string>
+    <string name="import_malformed">Bu bir clearsubs JSON dışa aktarımı değil ya da dosya bozuk. Hiçbir şey değiştirilmedi.</string>
+
+    <!-- Categories -->
+    <string name="categories_hint">Gizlenen kategoriler yeni Sub\'lar için sunulmaz. Kendi kategorini silersen Sub\'ları “Diğer” kategorisine taşınır.</string>
+    <string name="categories_hint_abo">Gizlenen kategoriler yeni Sub\'lar için sunulmaz. Kendi kategorini silersen Sub\'ları “Diğer” kategorisine taşınır.</string>
+    <string name="category_add">Kategori ekle</string>
+    <string name="category_rename">Kategoriyi yeniden adlandır</string>
+    <string name="category_rename_of">Yeniden adlandır: %1$s</string>
+    <string name="category_delete_of">Sil: %1$s</string>
+    <string name="category_delete_title">%1$s silinsin mi?</string>
+    <plurals name="category_delete_text">
+        <item quantity="one">İçindeki %d Sub “Diğer” kategorisine taşınır.</item>
+        <item quantity="other">İçindeki %d Sub “Diğer” kategorisine taşınır.</item>
+    </plurals>
+    <plurals name="category_delete_text_abo">
+        <item quantity="one">İçindeki %d Sub “Diğer” kategorisine taşınır.</item>
+        <item quantity="other">İçindeki %d Sub “Diğer” kategorisine taşınır.</item>
+    </plurals>
+    <string name="category_delete_empty">Bu kategoride Sub yok.</string>
+    <string name="category_delete_empty_abo">Bu kategoride Sub yok.</string>
+    <string name="category_hidden">gizli</string>
+    <plurals name="sub_count">
+        <item quantity="one">%d Sub</item>
+        <item quantity="other">%d Sub</item>
+    </plurals>
+    <plurals name="sub_count_abo">
+        <item quantity="one">%d Sub</item>
+        <item quantity="other">%d Sub</item>
+    </plurals>
+
+    <!-- About -->
+</resources>

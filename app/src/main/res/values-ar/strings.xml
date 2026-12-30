@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_streaming">البث</string>
+    <string name="category_music_audiobooks">الموسيقى والكتب الصوتية</string>
+    <string name="category_software_cloud">البرامج والسحابة</string>
+    <string name="category_gaming">الألعاب</string>
+    <string name="category_news_reading">الأخبار والقراءة</string>
+    <string name="category_mobile_internet">الهاتف المحمول والإنترنت</string>
+    <string name="category_energy">الكهرباء والغاز</string>
+    <string name="category_insurance">التأمين</string>
+    <string name="category_fitness_health">اللياقة والصحة</string>
+    <string name="category_membership">العضوية</string>
+    <string name="category_finance">المال</string>
+    <string name="category_other">أخرى</string>
+    <string name="template_mobile_contract">عقد هاتف محمول</string>
+    <string name="template_internet">الإنترنت</string>
+    <string name="template_electricity">الكهرباء</string>
+    <string name="template_gas">الغاز</string>
+    <string name="template_liability_insurance">تأمين المسؤولية</string>
+    <string name="template_home_contents_insurance">تأمين محتويات المنزل</string>
+    <string name="template_car_insurance">تأمين السيارة</string>
+    <string name="template_gym">نادي رياضي</string>
+    <string name="template_newspaper">صحيفة</string>
+    <string name="template_magazine">مجلة</string>
+    <string name="template_club">جمعية</string>
+    <string name="reminder_channel_name">التذكيرات</string>
+    <plurals name="reminder_cancel_days">
+        <item quantity="zero">%1$s: بقي %2$d يوم للإلغاء (حتى %3$s)</item>
+        <item quantity="one">%1$s: بقي يوم واحد للإلغاء (حتى %3$s)</item>
+        <item quantity="two">%1$s: بقي يومان للإلغاء (حتى %3$s)</item>
+        <item quantity="few">%1$s: بقيت %2$d أيام للإلغاء (حتى %3$s)</item>
+        <item quantity="many">%1$s: بقي %2$d يومًا للإلغاء (حتى %3$s)</item>
+        <item quantity="other">%1$s: بقي %2$d يوم للإلغاء (حتى %3$s)</item>
+    </plurals>
+    <string name="reminder_cancel_today">%1$s: اليوم آخر يوم للإلغاء</string>
+    <string name="reminder_charge">%1$s: %2$s في %3$s</string>
+    <string name="reminder_trial_end">%1$s: تنتهي الفترة التجريبية في %2$s</string>
+    <string name="reminder_confirmation">%1$s: ألم يصل تأكيد الإلغاء بعد؟</string>
+    <!-- Common -->
+    <string name="back">رجوع</string>
+    <string name="edit">تعديل</string>
+    <string name="save">حفظ</string>
+    <string name="ok">موافق</string>
+    <string name="cancel">إلغاء</string>
+    <string name="expanded">موسّع</string>
+    <string name="collapsed">مطوي</string>
+    <plurals name="days_left">
+        <item quantity="zero">%d يوم</item>
+        <item quantity="one">يوم واحد</item>
+        <item quantity="two">يومان</item>
+        <item quantity="few">%d أيام</item>
+        <item quantity="many">%d يومًا</item>
+        <item quantity="other">%d يوم</item>
+    </plurals>
+    <string name="days_left_today">اليوم</string>
+
+    <!-- Home -->
+    <string name="menu_more">خيارات أخرى</string>
+    <string name="menu_archive">الأرشيف</string>
+    <string name="menu_categories">الفئات</string>
+    <string name="menu_export">تصدير</string>
+    <string name="menu_import">استيراد</string>
+    <string name="menu_settings">الإعدادات</string>
+    <string name="totals_month">شهريًا (متوسط)</string>
+    <string name="totals_year">سنويًا</string>
+    <string name="totals_this_month">هذا الشهر</string>
+    <string name="totals_description">في المتوسط %1$s شهريًا و%2$s سنويًا، ويُخصم هذا الشهر %3$s</string>
+    <string name="section_cancel_soon">ألغِ قريبًا</string>
+    <string name="section_subs">الاشتراكات</string>
+    <string name="section_subs_abo">الاشتراكات</string>
+    <string name="cancel_soon_until">قبل %1$s</string>
+    <string name="cancel_soon_trial">تجربة حتى %1$s</string>
+    <string name="row_runs_until">ملغى، يستمر حتى %1$s</string>
+    <string name="row_trial_until">تجربة حتى %1$s</string>
+    <string name="row_trial_ends">تجربة، تنتهي في %1$s</string>
+    <string name="row_shared_split">مشترك (1/%1$d من %2$s)</string>
+    <string name="row_shared_amount">حصتك من %1$s</string>
+    <string name="next_charge_on">الخصم التالي في %1$s</string>
+    <string name="add_sub">إضافة اشتراك</string>
+    <string name="add_sub_abo">إضافة اشتراك</string>
+    <string name="empty_text">يجمع clearsubs كل اشتراكاتك وعقودك في مكان واحد: كم تكلّف، ومتى تُخصم، وآخر يوم للإلغاء.</string>
+    <string name="empty_button">أضف أول اشتراك</string>
+    <string name="empty_button_abo">أضف أول اشتراك</string>
+    <string name="notifications_blocked">الإشعارات متوقفة، لذا لا يمكن عرض التذكيرات. اضغط للسماح بها.</string>
+
+    <!-- Templates -->
+    <string name="templates_title">اشتراك جديد</string>
+    <string name="templates_title_abo">اشتراك جديد</string>
+    <string name="search_templates">بحث …</string>
+    <string name="clear_search">مسح البحث</string>
+    <string name="own_sub">اشتراك خاص</string>
+    <string name="templates_general">عام</string>
+    <string name="templates_no_match">لا يوجد قالب مطابق. أضفه كاشتراك خاص.</string>
+    <string name="templates_brand_hint">الأسماء للتعرّف فقط. لا يرتبط clearsubs بأيٍّ من هذه الجهات.</string>
+
+    <!-- Form -->
+    <string name="edit_title_new">اشتراك جديد</string>
+    <string name="edit_title_new_abo">اشتراك جديد</string>
+    <string name="edit_title_edit">تعديل الاشتراك</string>
+    <string name="edit_title_edit_abo">تعديل الاشتراك</string>
+    <string name="field_name">الاسم</string>
+    <string name="field_price">السعر</string>
+    <string name="price_change_hint">يسري السعر الجديد من الخصم التالي، ويُحتفظ بالسعر القديم.</string>
+    <string name="field_interval">دورة الدفع</string>
+    <string name="interval_weekly">أسبوعيًا</string>
+    <string name="interval_monthly">شهريًا</string>
+    <string name="interval_quarterly">كل ثلاثة أشهر</string>
+    <string name="interval_half_yearly">كل ستة أشهر</string>
+    <string name="interval_yearly">سنويًا</string>
+    <string name="interval_custom">مخصص</string>
+    <string name="field_every">كل</string>
+    <string name="field_unit">الوحدة</string>
+    <plurals name="unit_days">
+        <item quantity="zero">يوم</item>
+        <item quantity="one">يوم</item>
+        <item quantity="two">يومان</item>
+        <item quantity="few">أيام</item>
+        <item quantity="many">يومًا</item>
+        <item quantity="other">يوم</item>
+    </plurals>
+    <plurals name="unit_weeks">
+        <item quantity="zero">أسبوع</item>
+        <item quantity="one">أسبوع</item>
+        <item quantity="two">أسبوعان</item>
+        <item quantity="few">أسابيع</item>
+        <item quantity="many">أسبوعًا</item>
+        <item quantity="other">أسبوع</item>
+    </plurals>
+    <plurals name="unit_months">
+        <item quantity="zero">شهر</item>
+        <item quantity="one">شهر</item>
+        <item quantity="two">شهران</item>
+        <item quantity="few">أشهر</item>
+        <item quantity="many">شهرًا</item>
+        <item quantity="other">شهر</item>
+    </plurals>
+    <plurals name="unit_years">
+        <item quantity="zero">سنة</item>
+        <item quantity="one">سنة</item>
+        <item quantity="two">سنتان</item>
+        <item quantity="few">سنوات</item>
+        <item quantity="many">سنة</item>
+        <item quantity="other">سنة</item>
+    </plurals>
+    <string name="field_next_charge">الخصم التالي</string>
+    <string name="next_charge_hint">اتركه فارغًا ليُحسب من تاريخ البدء ضمن «العقد»</string>
+    <string name="next_charge_computed">المحسوب: %1$s</string>
+    <string name="field_category">الفئة</string>
+    <string name="pick_date">اختر التاريخ: %1$s</string>
+    <string name="clear_date">مسح التاريخ: %1$s</string>
+    <string name="section_contract">العقد</string>
+    <string name="contract_hint">اترك المدة فارغة للاشتراك الذي يمكنك إلغاؤه في نهاية كل دورة دفع.</string>
+    <string name="field_start">تاريخ البدء</string>
+    <string name="field_term">مدة العقد</string>
+    <string name="field_notice">مهلة الإشعار</string>
+    <string name="field_renewal">يتجدّد لمدة</string>
+    <string name="term_summary">%1$s %2$s</string>
+    <string name="section_trial">الفترة التجريبية</string>
+    <string name="field_trial_end">تنتهي التجربة في</string>
+    <string name="trial_summary">حتى %1$s</string>
+    <string name="trial_then">بعدها</string>
+    <string name="trial_paid">يصبح مدفوعًا</string>
+    <string name="trial_ends">ينتهي</string>
+    <string name="trial_ends_hint">التجربة التي تنتهي لا تكلّف شيئًا ولا يُخصم عنها.</string>
+    <string name="section_details">التفاصيل</string>
+    <string name="field_payment">طريقة الدفع</string>
+    <string name="field_payment_hint">مثلًا «PayPal» أو «Visa …1234»، وليس رقم البطاقة الكامل أبدًا</string>
+    <string name="field_share">حصتك</string>
+    <string name="share_full">السعر كاملًا</string>
+    <string name="share_amount">مبلغ</string>
+    <string name="share_split">تقسيم</string>
+    <string name="field_share_amount">مبلغك في كل خصم</string>
+    <string name="field_share_people">مقسوم على (أشخاص)</string>
+    <string name="field_customer_number">رقم العميل</string>
+    <string name="field_contract_number">رقم العقد</string>
+    <string name="field_plan">الباقة</string>
+    <string name="field_link">الرابط</string>
+    <string name="field_note">ملاحظة</string>
+    <string name="section_reminders">التذكيرات</string>
+    <string name="reminder_cancel_label">آخر يوم للإلغاء</string>
+    <string name="reminder_charge_label">الخصم</string>
+    <string name="reminder_trial_label">نهاية التجربة</string>
+    <string name="reminders_none">لا شيء</string>
+    <string name="field_days_before">قبلها بأيام</string>
+    <string name="error_required">مطلوب</string>
+    <string name="error_amount">أدخل مبلغًا مثل 9.99</string>
+    <string name="error_whole_number">أدخل عددًا صحيحًا</string>
+    <string name="error_positive">أدخل 1 أو أكثر</string>
+    <string name="error_too_large">%1$d كحد أقصى</string>
+    <string name="error_start_for_term">لازم لحساب نهاية المدة</string>
+    <string name="error_charge_or_start">أدخل الخصم التالي، أو تاريخ البدء ضمن «العقد»</string>
+    <string name="error_form">يرجى مراجعة الحقول المحددة.</string>
+    <string name="discard_title">تجاهل التغييرات؟</string>
+    <string name="discard">تجاهل</string>
+    <string name="keep_editing">متابعة التعديل</string>
+    <string name="export_failed_title">فشل التصدير</string>
+    <string name="save_failed">تعذّر الحفظ. حاول مرة أخرى.</string>
+    <string name="permission_title">السماح بالإشعارات</string>
+    <string name="permission_text">يذكّرك clearsubs قبل آخر يوم للإلغاء أو قبل خصم أو نهاية تجربة، ويحتاج إلى الإشعارات لذلك.</string>
+    <string name="permission_continue">متابعة</string>
+    <string name="permission_not_now">ليس الآن</string>
+
+    <string name="field_unit_of">%1$s، الوحدة</string>
+    <string name="field_days_before_of">%1$s: قبلها بأيام</string>
+
+    <!-- Detail -->
+    <string name="price_weekly">%1$s أسبوعيًا</string>
+    <string name="price_monthly">%1$s شهريًا</string>
+    <string name="price_quarterly">%1$s كل ثلاثة أشهر</string>
+    <string name="price_half_yearly">%1$s كل ستة أشهر</string>
+    <string name="price_yearly">%1$s سنويًا</string>
+    <string name="price_every">%1$s كل %2$s</string>
+    <string name="detail_share_split">حصتك %1$s (مقسوم على %2$d)</string>
+    <string name="detail_share_amount">حصتك %1$s</string>
+    <string name="detail_cancel_by">ألغِ قبل</string>
+    <string name="detail_ends_then">ثم ينتهي في</string>
+    <string name="detail_notice_unknown">مهلة الإشعار غير معروفة. الأفضل الإلغاء فورًا؛ وسيبيّن التأكيد أو حسابك لدى المزوّد متى ينتهي الاشتراك.</string>
+    <string name="detail_start_unknown">بدون تاريخ البدء لا يمكن حساب آخر يوم للإلغاء.</string>
+    <string name="detail_enter_start">أدخل تاريخ البدء</string>
+    <string name="detail_trial_then_paid">ثم يصبح مدفوعًا</string>
+    <string name="detail_trial_then_ends">ثم ينتهي</string>
+    <string name="detail_cancelled">أُلغي في %1$s، ويستمر حتى %2$s</string>
+    <string name="detail_runs_until">يستمر حتى %1$s</string>
+    <string name="detail_confirmed_on">استُلم التأكيد في %1$s</string>
+    <string name="detail_archived">في الأرشيف منذ %1$s</string>
+    <string name="detail_missing">لم يعد هذا الاشتراك موجودًا.</string>
+    <string name="detail_missing_abo">لم يعد هذا الاشتراك موجودًا.</string>
+    <string name="contract_since">منذ %1$s</string>
+    <string name="contract_notice">مهلة الإشعار %1$s</string>
+    <string name="contract_renews">يتجدّد لمدة %1$s</string>
+    <string name="open_link">فتح صفحة المزوّد</string>
+    <string name="link_no_app">لا يوجد تطبيق يمكنه فتح هذا الرابط.</string>
+    <string name="record_cancellation">تسجيل الإلغاء</string>
+    <string name="field_cancelled_on">تاريخ الإلغاء</string>
+    <string name="field_ends_on">ينتهي في</string>
+    <string name="ends_on_hint">محسوب من مهلة الإشعار. غيّره عندما يذكر التأكيد التاريخ.</string>
+    <string name="ends_on_unknown_hint">أدخل التاريخ الوارد في التأكيد أو في حسابك لدى المزوّد.</string>
+    <string name="error_ends_before">لا يمكن أن يسبق تاريخ الإلغاء</string>
+    <string name="confirmation_received">استلمت التأكيد</string>
+    <string name="undo_cancellation">التراجع عن الإلغاء</string>
+    <string name="move_to_archive">نقل إلى الأرشيف</string>
+    <string name="restore">استعادة</string>
+    <string name="delete">حذف</string>
+    <string name="delete_title">حذف %1$s؟</string>
+    <string name="delete_text">سيُحذف الاشتراك وكل أسعاره نهائيًا. لا يمكن التراجع عن ذلك.</string>
+    <string name="delete_text_abo">سيُحذف الاشتراك وكل أسعاره نهائيًا. لا يمكن التراجع عن ذلك.</string>
+    <string name="copy">نسخ</string>
+    <string name="copied">تم النسخ</string>
+    <string name="action_failed">لم ينجح ذلك. حاول مرة أخرى.</string>
+    <string name="actions_for">إجراءات %1$s</string>
+
+    <!-- Archive -->
+    <string name="archive_empty">لا توجد اشتراكات منتهية بعد. تنتقل الاشتراكات الملغاة إلى هنا في اليوم التالي لانتهائها.</string>
+    <string name="archive_empty_abo">لا توجد اشتراكات منتهية بعد. تنتقل الاشتراكات الملغاة إلى هنا في اليوم التالي لانتهائها.</string>
+    <string name="archive_period">%1$s – %2$s</string>
+    <string name="archive_until">حتى %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_currency">العملة</string>
+    <string name="settings_currency_hint">تغييرها يبدّل الرمز فقط، ولا يحوّل أي مبالغ.</string>
+    <string name="search_currency">البحث عن عملة</string>
+    <string name="settings_reminder_time">وقت التذكيرات</string>
+    <string name="settings_backup">النسخ الاحتياطي في Android (Google)</string>
+    <string name="settings_backup_text">عند تشغيله ينسخ Android بياناتك احتياطيًا إلى حسابك في Google حيث تُخزَّن مشفّرة. متوقف افتراضيًا. إيقافه لا يحذف نسخة مخزّنة هناك من قبل.</string>
+    <string name="settings_abo_wording">«Abo» بدل «Sub»</string>
+    <string name="settings_abo_wording_hint">يعرض «Abo» بدل «Sub» في كل أنحاء التطبيق.</string>
+    <string name="settings_categories">إدارة الفئات</string>
+    <string name="settings_files">التصدير والاستيراد</string>
+    <string name="export_json">تصدير JSON</string>
+    <string name="export_json_hint">كل شيء، للنسخ الاحتياطي أو للنقل إلى هاتف آخر</string>
+    <string name="export_csv">تصدير CSV</string>
+    <string name="export_csv_hint">صف لكل اشتراك، للاطلاع في جدول بيانات</string>
+    <string name="export_csv_hint_abo">صف لكل اشتراك، للاطلاع في جدول بيانات</string>
+    <string name="import_json">استيراد JSON</string>
+    <string name="import_json_hint">يستبدل كل البيانات بملف JSON مُصدَّر</string>
+    <string-array name="csv_header">
+        <item>الاسم</item>
+        <item>الفئة</item>
+        <item>السعر</item>
+        <item>حصتك</item>
+        <item>العملة</item>
+        <item>دورة الدفع</item>
+        <item>الخصم التالي</item>
+        <item>آخر يوم للإلغاء</item>
+        <item>ينتهي في</item>
+        <item>نهاية التجربة</item>
+        <item>تاريخ الإلغاء</item>
+        <item>تاريخ الأرشفة</item>
+        <item>طريقة الدفع</item>
+        <item>ملاحظة</item>
+    </string-array>
+    <string name="export_done">تم الحفظ.</string>
+    <string name="export_failed">تعذّر حفظ الملف. حاول مرة أخرى أو اختر مكانًا آخر.</string>
+    <string name="import_title">استيراد</string>
+    <plurals name="import_question">
+        <item quantity="zero">يحتوي الملف على %d اشتراك. هل تريد استبدال كل البيانات الحالية والإعدادات (العملة ووقت التذكير)؟</item>
+        <item quantity="one">يحتوي الملف على اشتراك واحد. هل تريد استبدال كل البيانات الحالية والإعدادات (العملة ووقت التذكير)؟</item>
+        <item quantity="two">يحتوي الملف على اشتراكين. هل تريد استبدال كل البيانات الحالية والإعدادات (العملة ووقت التذكير)؟</item>
+        <item quantity="few">يحتوي الملف على %d اشتراكات. هل تريد استبدال كل البيانات الحالية والإعدادات (العملة ووقت التذكير)؟</item>
+        <item quantity="many">يحتوي الملف على %d اشتراكًا. هل تريد استبدال كل البيانات الحالية والإعدادات (العملة ووقت التذكير)؟</item>
+        <item quantity="other">يحتوي الملف على %d اشتراك. هل تريد استبدال كل البيانات الحالية والإعدادات (العملة ووقت التذكير)؟</item>
+    </plurals>
+    <plurals name="import_question_abo">
+        <item quantity="zero">يحتوي الملف على %d اشتراك. هل تريد استبدال كل البيانات الحالية والإعدادات (العملة ووقت التذكير)؟</item>
+        <item quantity="one">يحتوي الملف على اشتراك واحد. هل تريد استبدال كل البيانات الحالية والإعدادات (العملة ووقت التذكير)؟</item>
+        <item quantity="two">يحتوي الملف على اشتراكين. هل تريد استبدال كل البيانات الحالية والإعدادات (العملة ووقت التذكير)؟</item>
+        <item quantity="few">يحتوي الملف على %d اشتراكات. هل تريد استبدال كل البيانات الحالية والإعدادات (العملة ووقت التذكير)؟</item>
+        <item quantity="many">يحتوي الملف على %d اشتراكًا. هل تريد استبدال كل البيانات الحالية والإعدادات (العملة ووقت التذكير)؟</item>
+        <item quantity="other">يحتوي الملف على %d اشتراك. هل تريد استبدال كل البيانات الحالية والإعدادات (العملة ووقت التذكير)؟</item>
+    </plurals>
+    <string name="import_replace">استبدال</string>
+    <plurals name="import_done">
+        <item quantity="zero">تم استيراد %d اشتراك.</item>
+        <item quantity="one">تم استيراد اشتراك واحد.</item>
+        <item quantity="two">تم استيراد اشتراكين.</item>
+        <item quantity="few">تم استيراد %d اشتراكات.</item>
+        <item quantity="many">تم استيراد %d اشتراكًا.</item>
+        <item quantity="other">تم استيراد %d اشتراك.</item>
+    </plurals>
+    <plurals name="import_done_abo">
+        <item quantity="zero">تم استيراد %d اشتراك.</item>
+        <item quantity="one">تم استيراد اشتراك واحد.</item>
+        <item quantity="two">تم استيراد اشتراكين.</item>
+        <item quantity="few">تم استيراد %d اشتراكات.</item>
+        <item quantity="many">تم استيراد %d اشتراكًا.</item>
+        <item quantity="other">تم استيراد %d اشتراك.</item>
+    </plurals>
+    <string name="file_problem_title">لم يتغير شيء</string>
+    <string name="import_unreadable">تعذّرت قراءة الملف. لم يتغير شيء.</string>
+    <string name="import_too_new">هذا الملف من إصدار أحدث من clearsubs. حدّث التطبيق وحاول مرة أخرى. لم يتغير شيء.</string>
+    <string name="import_malformed">هذا ليس ملف JSON مُصدَّرًا من clearsubs، أو أن الملف تالف. لم يتغير شيء.</string>
+
+    <!-- Categories -->
+    <string name="categories_hint">الفئات المخفية لا تُعرض للاشتراكات الجديدة. عند حذف فئة خاصة بك تنتقل اشتراكاتها إلى «أخرى».</string>
+    <string name="categories_hint_abo">الفئات المخفية لا تُعرض للاشتراكات الجديدة. عند حذف فئة خاصة بك تنتقل اشتراكاتها إلى «أخرى».</string>
+    <string name="category_add">إضافة فئة</string>
+    <string name="category_rename">إعادة تسمية الفئة</string>
+    <string name="category_rename_of">إعادة تسمية %1$s</string>
+    <string name="category_delete_of">حذف %1$s</string>
+    <string name="category_delete_title">حذف %1$s؟</string>
+    <plurals name="category_delete_text">
+        <item quantity="zero">ينتقل %d اشتراك إلى «أخرى».</item>
+        <item quantity="one">ينتقل اشتراكها الوحيد إلى «أخرى».</item>
+        <item quantity="two">ينتقل اشتراكاها إلى «أخرى».</item>
+        <item quantity="few">تنتقل %d اشتراكات إلى «أخرى».</item>
+        <item quantity="many">ينتقل %d اشتراكًا إلى «أخرى».</item>
+        <item quantity="other">ينتقل %d اشتراك إلى «أخرى».</item>
+    </plurals>
+    <plurals name="category_delete_text_abo">
+        <item quantity="zero">ينتقل %d اشتراك إلى «أخرى».</item>
+        <item quantity="one">ينتقل اشتراكها الوحيد إلى «أخرى».</item>
+        <item quantity="two">ينتقل اشتراكاها إلى «أخرى».</item>
+        <item quantity="few">تنتقل %d اشتراكات إلى «أخرى».</item>
+        <item quantity="many">ينتقل %d اشتراكًا إلى «أخرى».</item>
+        <item quantity="other">ينتقل %d اشتراك إلى «أخرى».</item>
+    </plurals>
+    <string name="category_delete_empty">لا يوجد اشتراك في هذه الفئة.</string>
+    <string name="category_delete_empty_abo">لا يوجد اشتراك في هذه الفئة.</string>
+    <string name="category_hidden">مخفية</string>
+    <plurals name="sub_count">
+        <item quantity="zero">%d اشتراك</item>
+        <item quantity="one">اشتراك واحد</item>
+        <item quantity="two">اشتراكان</item>
+        <item quantity="few">%d اشتراكات</item>
+        <item quantity="many">%d اشتراكًا</item>
+        <item quantity="other">%d اشتراك</item>
+    </plurals>
+    <plurals name="sub_count_abo">
+        <item quantity="zero">%d اشتراك</item>
+        <item quantity="one">اشتراك واحد</item>
+        <item quantity="two">اشتراكان</item>
+        <item quantity="few">%d اشتراكات</item>
+        <item quantity="many">%d اشتراكًا</item>
+        <item quantity="other">%d اشتراك</item>
+    </plurals>
+
+    <!-- About -->
+</resources>

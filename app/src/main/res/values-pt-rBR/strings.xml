@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>    <string name="category_streaming">Streaming</string>
+    <string name="category_music_audiobooks">Música e audiolivros</string>
+    <string name="category_software_cloud">Software e nuvem</string>
+    <string name="category_gaming">Jogos</string>
+    <string name="category_news_reading">Notícias e leitura</string>
+    <string name="category_mobile_internet">Celular e internet</string>
+    <string name="category_energy">Luz e gás</string>
+    <string name="category_insurance">Seguro</string>
+    <string name="category_fitness_health">Academia e saúde</string>
+    <string name="category_membership">Associação</string>
+    <string name="category_finance">Finanças</string>
+    <string name="category_other">Outros</string>
+    <string name="template_mobile_contract">Plano de celular</string>
+    <string name="template_internet">Internet</string>
+    <string name="template_electricity">Luz</string>
+    <string name="template_gas">Gás</string>
+    <string name="template_liability_insurance">Seguro de responsabilidade civil</string>
+    <string name="template_home_contents_insurance">Seguro residencial</string>
+    <string name="template_car_insurance">Seguro do carro</string>
+    <string name="template_gym">Academia</string>
+    <string name="template_newspaper">Jornal</string>
+    <string name="template_magazine">Revista</string>
+    <string name="template_club">Clube</string>
+    <string name="reminder_channel_name">Lembretes</string>
+    <plurals name="reminder_cancel_days">
+        <item quantity="one">%1$s: %2$d dia para cancelar (até %3$s)</item>
+        <item quantity="many">%1$s: %2$d dias para cancelar (até %3$s)</item>
+        <item quantity="other">%1$s: %2$d dias para cancelar (até %3$s)</item>
+    </plurals>
+    <string name="reminder_cancel_today">%1$s: hoje é o último dia para cancelar</string>
+    <string name="reminder_charge">%1$s: %2$s em %3$s</string>
+    <string name="reminder_trial_end">%1$s: o teste termina em %2$s</string>
+    <string name="reminder_confirmation">%1$s: a confirmação do cancelamento ainda não chegou?</string>
+    <!-- Common -->
+    <string name="back">Voltar</string>
+    <string name="edit">Editar</string>
+    <string name="save">Salvar</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancelar</string>
+    <string name="expanded">expandido</string>
+    <string name="collapsed">recolhido</string>
+    <plurals name="days_left">
+        <item quantity="one">%d dia</item>
+        <item quantity="many">%d dias</item>
+        <item quantity="other">%d dias</item>
+    </plurals>
+    <string name="days_left_today">hoje</string>
+
+    <!-- Home -->
+    <string name="menu_more">Mais opções</string>
+    <string name="menu_archive">Arquivo</string>
+    <string name="menu_categories">Categorias</string>
+    <string name="menu_export">Exportar</string>
+    <string name="menu_import">Importar</string>
+    <string name="menu_settings">Configurações</string>
+    <string name="totals_month">por mês (média)</string>
+    <string name="totals_year">por ano</string>
+    <string name="totals_this_month">neste mês</string>
+    <string name="totals_description">Em média %1$s por mês, %2$s por ano, %3$s cobrados neste mês</string>
+    <string name="section_cancel_soon">Cancelar em breve</string>
+    <string name="section_subs">Subs</string>
+    <string name="section_subs_abo">Subs</string>
+    <string name="cancel_soon_until">até %1$s</string>
+    <string name="cancel_soon_trial">teste até %1$s</string>
+    <string name="row_runs_until">cancelado, vale até %1$s</string>
+    <string name="row_trial_until">teste até %1$s</string>
+    <string name="row_trial_ends">teste, termina em %1$s</string>
+    <string name="row_shared_split">dividido (1/%1$d de %2$s)</string>
+    <string name="row_shared_amount">sua parte de %1$s</string>
+    <string name="next_charge_on">próxima cobrança em %1$s</string>
+    <string name="add_sub">Adicionar Sub</string>
+    <string name="add_sub_abo">Adicionar Sub</string>
+    <string name="empty_text">O clearsubs reúne todas as suas assinaturas e contratos: quanto custam, quando são cobrados e o último dia para cancelar.</string>
+    <string name="empty_button">Adicionar primeiro Sub</string>
+    <string name="empty_button_abo">Adicionar primeiro Sub</string>
+    <string name="notifications_blocked">As notificações estão desativadas, então os lembretes não aparecem. Toque para permitir.</string>
+
+    <!-- Templates -->
+    <string name="templates_title">Novo Sub</string>
+    <string name="templates_title_abo">Novo Sub</string>
+    <string name="search_templates">Buscar …</string>
+    <string name="clear_search">Limpar busca</string>
+    <string name="own_sub">Sub próprio</string>
+    <string name="templates_general">Geral</string>
+    <string name="templates_no_match">Nenhum modelo encontrado. Adicione como Sub próprio.</string>
+    <string name="templates_brand_hint">Os nomes servem apenas para identificação. O clearsubs não tem vínculo com nenhum desses fornecedores.</string>
+
+    <!-- Form -->
+    <string name="edit_title_new">Novo Sub</string>
+    <string name="edit_title_new_abo">Novo Sub</string>
+    <string name="edit_title_edit">Editar Sub</string>
+    <string name="edit_title_edit_abo">Editar Sub</string>
+    <string name="field_name">Nome</string>
+    <string name="field_price">Preço</string>
+    <string name="price_change_hint">O novo preço vale a partir da próxima cobrança; o preço antigo é mantido.</string>
+    <string name="field_interval">Ciclo de cobrança</string>
+    <string name="interval_weekly">Semanal</string>
+    <string name="interval_monthly">Mensal</string>
+    <string name="interval_quarterly">Trimestral</string>
+    <string name="interval_half_yearly">Semestral</string>
+    <string name="interval_yearly">Anual</string>
+    <string name="interval_custom">Personalizado</string>
+    <string name="field_every">A cada</string>
+    <string name="field_unit">Unidade</string>
+    <plurals name="unit_days">
+        <item quantity="one">dia</item>
+        <item quantity="many">dias</item>
+        <item quantity="other">dias</item>
+    </plurals>
+    <plurals name="unit_weeks">
+        <item quantity="one">semana</item>
+        <item quantity="many">semanas</item>
+        <item quantity="other">semanas</item>
+    </plurals>
+    <plurals name="unit_months">
+        <item quantity="one">mês</item>
+        <item quantity="many">meses</item>
+        <item quantity="other">meses</item>
+    </plurals>
+    <plurals name="unit_years">
+        <item quantity="one">ano</item>
+        <item quantity="many">anos</item>
+        <item quantity="other">anos</item>
+    </plurals>
+    <string name="field_next_charge">Próxima cobrança</string>
+    <string name="next_charge_hint">Deixe vazio para calcular pela data de início em Contrato</string>
+    <string name="next_charge_computed">Calculada: %1$s</string>
+    <string name="field_category">Categoria</string>
+    <string name="pick_date">Escolher data: %1$s</string>
+    <string name="clear_date">Apagar data: %1$s</string>
+    <string name="section_contract">Contrato</string>
+    <string name="contract_hint">Deixe a duração vazia para um Sub que você pode cancelar no fim de cada ciclo de cobrança.</string>
+    <string name="field_start">Data de início</string>
+    <string name="field_term">Duração</string>
+    <string name="field_notice">Aviso prévio</string>
+    <string name="field_renewal">Renova por</string>
+    <string name="term_summary">%1$s %2$s</string>
+    <string name="section_trial">Período de teste</string>
+    <string name="field_trial_end">O teste termina em</string>
+    <string name="trial_summary">até %1$s</string>
+    <string name="trial_then">Depois disso</string>
+    <string name="trial_paid">passa a ser pago</string>
+    <string name="trial_ends">termina</string>
+    <string name="trial_ends_hint">Um teste que simplesmente termina não custa nada e não tem cobrança.</string>
+    <string name="section_details">Detalhes</string>
+    <string name="field_payment">Forma de pagamento</string>
+    <string name="field_payment_hint">Por exemplo “PayPal” ou “Visa …1234”, nunca o número completo do cartão</string>
+    <string name="field_share">Sua parte</string>
+    <string name="share_full">Preço total</string>
+    <string name="share_amount">Valor</string>
+    <string name="share_split">Dividir</string>
+    <string name="field_share_amount">Seu valor por cobrança</string>
+    <string name="field_share_people">Dividido por (pessoas)</string>
+    <string name="field_customer_number">Número do cliente</string>
+    <string name="field_contract_number">Número do contrato</string>
+    <string name="field_plan">Plano</string>
+    <string name="field_link">Link</string>
+    <string name="field_note">Nota</string>
+    <string name="section_reminders">Lembretes</string>
+    <string name="reminder_cancel_label">Último dia para cancelar</string>
+    <string name="reminder_charge_label">Cobrança</string>
+    <string name="reminder_trial_label">Fim do teste</string>
+    <string name="reminders_none">Nenhum</string>
+    <string name="field_days_before">Dias antes</string>
+    <string name="error_required">Obrigatório</string>
+    <string name="error_amount">Digite um valor como 9,99</string>
+    <string name="error_whole_number">Digite um número inteiro</string>
+    <string name="error_positive">Digite 1 ou mais</string>
+    <string name="error_too_large">No máximo %1$d</string>
+    <string name="error_start_for_term">Necessária para calcular o fim da duração</string>
+    <string name="error_charge_or_start">Informe a próxima cobrança ou, em Contrato, a data de início</string>
+    <string name="error_form">Verifique os campos marcados.</string>
+    <string name="discard_title">Descartar alterações?</string>
+    <string name="discard">Descartar</string>
+    <string name="keep_editing">Continuar editando</string>
+    <string name="export_failed_title">Falha na exportação</string>
+    <string name="save_failed">Não foi possível salvar. Tente de novo.</string>
+    <string name="permission_title">Permitir notificações</string>
+    <string name="permission_text">O clearsubs lembra você antes do último dia para cancelar, de uma cobrança ou do fim de um teste, e precisa de notificações para isso.</string>
+    <string name="permission_continue">Continuar</string>
+    <string name="permission_not_now">Agora não</string>
+
+    <string name="field_unit_of">%1$s, unidade</string>
+    <string name="field_days_before_of">%1$s: dias antes</string>
+
+    <!-- Detail -->
+    <string name="price_weekly">%1$s por semana</string>
+    <string name="price_monthly">%1$s por mês</string>
+    <string name="price_quarterly">%1$s por trimestre</string>
+    <string name="price_half_yearly">%1$s por semestre</string>
+    <string name="price_yearly">%1$s por ano</string>
+    <string name="price_every">%1$s a cada %2$s</string>
+    <string name="detail_share_split">Sua parte %1$s (dividido por %2$d)</string>
+    <string name="detail_share_amount">Sua parte %1$s</string>
+    <string name="detail_cancel_by">Cancelar até</string>
+    <string name="detail_ends_then">Termina então em</string>
+    <string name="detail_notice_unknown">Aviso prévio desconhecido. Melhor cancelar já; a confirmação ou sua conta de cliente vai mostrar quando o Sub termina.</string>
+    <string name="detail_start_unknown">Sem a data de início não dá para calcular o último dia para cancelar.</string>
+    <string name="detail_enter_start">Informar data de início</string>
+    <string name="detail_trial_then_paid">depois passa a ser pago</string>
+    <string name="detail_trial_then_ends">depois termina</string>
+    <string name="detail_cancelled">Cancelado em %1$s, vale até %2$s</string>
+    <string name="detail_runs_until">Vale até %1$s</string>
+    <string name="detail_confirmed_on">Confirmação recebida em %1$s</string>
+    <string name="detail_archived">No arquivo desde %1$s</string>
+    <string name="detail_missing">Este Sub não existe mais.</string>
+    <string name="detail_missing_abo">Este Sub não existe mais.</string>
+    <string name="contract_since">desde %1$s</string>
+    <string name="contract_notice">aviso prévio de %1$s</string>
+    <string name="contract_renews">renova por %1$s</string>
+    <string name="open_link">Abrir página do fornecedor</string>
+    <string name="link_no_app">Nenhum app consegue abrir este link.</string>
+    <string name="record_cancellation">Registrar cancelamento</string>
+    <string name="field_cancelled_on">Cancelado em</string>
+    <string name="field_ends_on">Termina em</string>
+    <string name="ends_on_hint">Calculada pelo aviso prévio. Altere quando a confirmação informar a data.</string>
+    <string name="ends_on_unknown_hint">Informe a data da confirmação ou da sua conta de cliente.</string>
+    <string name="error_ends_before">Não pode ser antes do cancelamento</string>
+    <string name="confirmation_received">Confirmação recebida</string>
+    <string name="undo_cancellation">Desfazer cancelamento</string>
+    <string name="move_to_archive">Mover para o arquivo</string>
+    <string name="restore">Restaurar</string>
+    <string name="delete">Excluir</string>
+    <string name="delete_title">Excluir %1$s?</string>
+    <string name="delete_text">O Sub e todos os seus preços serão removidos definitivamente. Não dá para desfazer.</string>
+    <string name="delete_text_abo">O Sub e todos os seus preços serão removidos definitivamente. Não dá para desfazer.</string>
+    <string name="copy">copiar</string>
+    <string name="copied">Copiado</string>
+    <string name="action_failed">Não deu certo. Tente de novo.</string>
+    <string name="actions_for">Ações para %1$s</string>
+
+    <!-- Archive -->
+    <string name="archive_empty">Ainda não há Subs encerrados. Subs cancelados vêm para cá no dia seguinte ao término.</string>
+    <string name="archive_empty_abo">Ainda não há Subs encerrados. Subs cancelados vêm para cá no dia seguinte ao término.</string>
+    <string name="archive_period">%1$s – %2$s</string>
+    <string name="archive_until">até %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_currency">Moeda</string>
+    <string name="settings_currency_hint">Mudar a moeda só troca o símbolo; nenhum valor é convertido.</string>
+    <string name="search_currency">Buscar moeda</string>
+    <string name="settings_reminder_time">Horário dos lembretes</string>
+    <string name="settings_backup">Backup do Android (Google)</string>
+    <string name="settings_backup_text">Quando ativado, o Android faz backup dos seus dados na sua conta do Google, onde ficam criptografados. Desativado por padrão. Desativar não apaga um backup já salvo lá.</string>
+    <string name="settings_abo_wording">“Abo” em vez de “Sub”</string>
+    <string name="settings_abo_wording_hint">Mostra “Abo” em vez de “Sub” em todo o app.</string>
+    <string name="settings_categories">Gerenciar categorias</string>
+    <string name="settings_files">Exportar e importar</string>
+    <string name="export_json">Exportar JSON</string>
+    <string name="export_json_hint">Tudo, para backup ou para levar a outro celular</string>
+    <string name="export_csv">Exportar CSV</string>
+    <string name="export_csv_hint">Uma linha por Sub, para ver em uma planilha</string>
+    <string name="export_csv_hint_abo">Uma linha por Sub, para ver em uma planilha</string>
+    <string name="import_json">Importar JSON</string>
+    <string name="import_json_hint">Substitui todos os dados por uma exportação JSON</string>
+    <string-array name="csv_header">
+        <item>Nome</item>
+        <item>Categoria</item>
+        <item>Preço</item>
+        <item>Sua parte</item>
+        <item>Moeda</item>
+        <item>Ciclo de cobrança</item>
+        <item>Próxima cobrança</item>
+        <item>Último dia para cancelar</item>
+        <item>Termina em</item>
+        <item>Fim do teste</item>
+        <item>Cancelado em</item>
+        <item>Arquivado em</item>
+        <item>Forma de pagamento</item>
+        <item>Nota</item>
+    </string-array>
+    <string name="export_done">Salvo.</string>
+    <string name="export_failed">Não foi possível salvar o arquivo. Tente de novo ou escolha outro local.</string>
+    <string name="import_title">Importar</string>
+    <plurals name="import_question">
+        <item quantity="one">O arquivo contém %d Sub. Substituir todos os dados e as configurações (moeda, horário dos lembretes)?</item>
+        <item quantity="many">O arquivo contém %d Subs. Substituir todos os dados e as configurações (moeda, horário dos lembretes)?</item>
+        <item quantity="other">O arquivo contém %d Subs. Substituir todos os dados e as configurações (moeda, horário dos lembretes)?</item>
+    </plurals>
+    <plurals name="import_question_abo">
+        <item quantity="one">O arquivo contém %d Sub. Substituir todos os dados e as configurações (moeda, horário dos lembretes)?</item>
+        <item quantity="many">O arquivo contém %d Subs. Substituir todos os dados e as configurações (moeda, horário dos lembretes)?</item>
+        <item quantity="other">O arquivo contém %d Subs. Substituir todos os dados e as configurações (moeda, horário dos lembretes)?</item>
+    </plurals>
+    <string name="import_replace">Substituir</string>
+    <plurals name="import_done">
+        <item quantity="one">%d Sub importado.</item>
+        <item quantity="many">%d Subs importados.</item>
+        <item quantity="other">%d Subs importados.</item>
+    </plurals>
+    <plurals name="import_done_abo">
+        <item quantity="one">%d Sub importado.</item>
+        <item quantity="many">%d Subs importados.</item>
+        <item quantity="other">%d Subs importados.</item>
+    </plurals>
+    <string name="file_problem_title">Nada mudou</string>
+    <string name="import_unreadable">Não foi possível ler o arquivo. Nada foi alterado.</string>
+    <string name="import_too_new">Este arquivo vem de uma versão mais nova do clearsubs. Atualize o app e tente de novo. Nada foi alterado.</string>
+    <string name="import_malformed">Isto não é uma exportação JSON do clearsubs, ou o arquivo está danificado. Nada foi alterado.</string>
+
+    <!-- Categories -->
+    <string name="categories_hint">Categorias ocultas não aparecem para novos Subs. Ao excluir uma categoria sua, os Subs dela vão para “Outros”.</string>
+    <string name="categories_hint_abo">Categorias ocultas não aparecem para novos Subs. Ao excluir uma categoria sua, os Subs dela vão para “Outros”.</string>
+    <string name="category_add">Adicionar categoria</string>
+    <string name="category_rename">Renomear categoria</string>
+    <string name="category_rename_of">Renomear %1$s</string>
+    <string name="category_delete_of">Excluir %1$s</string>
+    <string name="category_delete_title">Excluir %1$s?</string>
+    <plurals name="category_delete_text">
+        <item quantity="one">%d Sub vai para “Outros”.</item>
+        <item quantity="many">%d Subs vão para “Outros”.</item>
+        <item quantity="other">%d Subs vão para “Outros”.</item>
+    </plurals>
+    <plurals name="category_delete_text_abo">
+        <item quantity="one">%d Sub vai para “Outros”.</item>
+        <item quantity="many">%d Subs vão para “Outros”.</item>
+        <item quantity="other">%d Subs vão para “Outros”.</item>
+    </plurals>
+    <string name="category_delete_empty">Nenhum Sub está nesta categoria.</string>
+    <string name="category_delete_empty_abo">Nenhum Sub está nesta categoria.</string>
+    <string name="category_hidden">oculta</string>
+    <plurals name="sub_count">
+        <item quantity="one">%d Sub</item>
+        <item quantity="many">%d Subs</item>
+        <item quantity="other">%d Subs</item>
+    </plurals>
+    <plurals name="sub_count_abo">
+        <item quantity="one">%d Sub</item>
+        <item quantity="many">%d Subs</item>
+        <item quantity="other">%d Subs</item>
+    </plurals>
+
+    <!-- About -->
+</resources>

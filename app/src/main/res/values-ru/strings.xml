@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_streaming">Стриминг</string>
+    <string name="category_music_audiobooks">Музыка и аудиокниги</string>
+    <string name="category_software_cloud">Программы и облако</string>
+    <string name="category_gaming">Игры</string>
+    <string name="category_news_reading">Новости и чтение</string>
+    <string name="category_mobile_internet">Связь и интернет</string>
+    <string name="category_energy">Электричество и газ</string>
+    <string name="category_insurance">Страхование</string>
+    <string name="category_fitness_health">Фитнес и здоровье</string>
+    <string name="category_membership">Членство</string>
+    <string name="category_finance">Финансы</string>
+    <string name="category_other">Другое</string>
+    <string name="template_mobile_contract">Мобильная связь</string>
+    <string name="template_internet">Интернет</string>
+    <string name="template_electricity">Электричество</string>
+    <string name="template_gas">Газ</string>
+    <string name="template_liability_insurance">Страхование ответственности</string>
+    <string name="template_home_contents_insurance">Страхование имущества</string>
+    <string name="template_car_insurance">Автострахование</string>
+    <string name="template_gym">Спортзал</string>
+    <string name="template_newspaper">Газета</string>
+    <string name="template_magazine">Журнал</string>
+    <string name="template_club">Клуб</string>
+    <string name="reminder_channel_name">Напоминания</string>
+    <plurals name="reminder_cancel_days">
+        <item quantity="one">%1$s: остался %2$d день на отмену (до %3$s)</item>
+        <item quantity="few">%1$s: осталось %2$d дня на отмену (до %3$s)</item>
+        <item quantity="many">%1$s: осталось %2$d дней на отмену (до %3$s)</item>
+        <item quantity="other">%1$s: осталось %2$d дня на отмену (до %3$s)</item>
+    </plurals>
+    <string name="reminder_cancel_today">%1$s: сегодня последний день для отмены</string>
+    <string name="reminder_charge">%1$s: %2$s — %3$s</string>
+    <string name="reminder_trial_end">%1$s: пробный период заканчивается %2$s</string>
+    <string name="reminder_confirmation">%1$s: подтверждение отмены ещё не пришло?</string>
+    <!-- Common -->
+    <string name="back">Назад</string>
+    <string name="edit">Изменить</string>
+    <string name="save">Сохранить</string>
+    <string name="ok">ОК</string>
+    <string name="cancel">Отмена</string>
+    <string name="expanded">развёрнуто</string>
+    <string name="collapsed">свёрнуто</string>
+    <plurals name="days_left">
+        <item quantity="one">%d день</item>
+        <item quantity="few">%d дня</item>
+        <item quantity="many">%d дней</item>
+        <item quantity="other">%d дня</item>
+    </plurals>
+    <string name="days_left_today">сегодня</string>
+
+    <!-- Home -->
+    <string name="menu_more">Ещё</string>
+    <string name="menu_archive">Архив</string>
+    <string name="menu_categories">Категории</string>
+    <string name="menu_export">Экспорт</string>
+    <string name="menu_import">Импорт</string>
+    <string name="menu_settings">Настройки</string>
+    <string name="totals_month">в месяц (сред.)</string>
+    <string name="totals_year">в год</string>
+    <string name="totals_this_month">в этом месяце</string>
+    <string name="totals_description">В среднем %1$s в месяц, %2$s в год, в этом месяце списывается %3$s</string>
+    <string name="section_cancel_soon">Скоро отменять</string>
+    <string name="section_subs">Подписки</string>
+    <string name="section_subs_abo">Подписки</string>
+    <string name="cancel_soon_until">до %1$s</string>
+    <string name="cancel_soon_trial">пробный до %1$s</string>
+    <string name="row_runs_until">отменено, действует до %1$s</string>
+    <string name="row_trial_until">пробный до %1$s</string>
+    <string name="row_trial_ends">пробный, конец %1$s</string>
+    <string name="row_shared_split">общая (1/%1$d от %2$s)</string>
+    <string name="row_shared_amount">ваша доля из %1$s</string>
+    <string name="next_charge_on">следующее списание %1$s</string>
+    <string name="add_sub">Добавить подписку</string>
+    <string name="add_sub_abo">Добавить подписку</string>
+    <string name="empty_text">clearsubs собирает все подписки и договоры в одном месте: сколько они стоят, когда списываются деньги и последний день для отмены.</string>
+    <string name="empty_button">Добавить первую</string>
+    <string name="empty_button_abo">Добавить первую</string>
+    <string name="notifications_blocked">Уведомления выключены, напоминания не появятся. Нажмите, чтобы разрешить.</string>
+
+    <!-- Templates -->
+    <string name="templates_title">Новая подписка</string>
+    <string name="templates_title_abo">Новая подписка</string>
+    <string name="search_templates">Поиск …</string>
+    <string name="clear_search">Очистить поиск</string>
+    <string name="own_sub">Своя подписка</string>
+    <string name="templates_general">Общие</string>
+    <string name="templates_no_match">Шаблон не найден. Добавьте свою подписку.</string>
+    <string name="templates_brand_hint">Названия нужны только для узнавания. clearsubs не связано ни с одним из этих поставщиков.</string>
+
+    <!-- Form -->
+    <string name="edit_title_new">Новая подписка</string>
+    <string name="edit_title_new_abo">Новая подписка</string>
+    <string name="edit_title_edit">Изменить подписку</string>
+    <string name="edit_title_edit_abo">Изменить подписку</string>
+    <string name="field_name">Название</string>
+    <string name="field_price">Цена</string>
+    <string name="price_change_hint">Новая цена действует со следующего списания; старая сохраняется.</string>
+    <string name="field_interval">Период оплаты</string>
+    <string name="interval_weekly">Еженедельно</string>
+    <string name="interval_monthly">Ежемесячно</string>
+    <string name="interval_quarterly">Раз в квартал</string>
+    <string name="interval_half_yearly">Раз в полгода</string>
+    <string name="interval_yearly">Ежегодно</string>
+    <string name="interval_custom">Свой</string>
+    <string name="field_every">Каждые</string>
+    <string name="field_unit">Единица</string>
+    <plurals name="unit_days">
+        <item quantity="one">день</item>
+        <item quantity="few">дня</item>
+        <item quantity="many">дней</item>
+        <item quantity="other">дня</item>
+    </plurals>
+    <plurals name="unit_weeks">
+        <item quantity="one">неделя</item>
+        <item quantity="few">недели</item>
+        <item quantity="many">недель</item>
+        <item quantity="other">недели</item>
+    </plurals>
+    <plurals name="unit_months">
+        <item quantity="one">месяц</item>
+        <item quantity="few">месяца</item>
+        <item quantity="many">месяцев</item>
+        <item quantity="other">месяца</item>
+    </plurals>
+    <plurals name="unit_years">
+        <item quantity="one">год</item>
+        <item quantity="few">года</item>
+        <item quantity="many">лет</item>
+        <item quantity="other">года</item>
+    </plurals>
+    <string name="field_next_charge">Следующее списание</string>
+    <string name="next_charge_hint">Оставьте пустым, чтобы рассчитать по дате начала в разделе «Договор»</string>
+    <string name="next_charge_computed">Рассчитано: %1$s</string>
+    <string name="field_category">Категория</string>
+    <string name="pick_date">Выбрать дату: %1$s</string>
+    <string name="clear_date">Очистить дату: %1$s</string>
+    <string name="section_contract">Договор</string>
+    <string name="contract_hint">Оставьте срок пустым, если отменить можно в конце любого периода оплаты.</string>
+    <string name="field_start">Дата начала</string>
+    <string name="field_term">Срок</string>
+    <string name="field_notice">Срок уведомления</string>
+    <string name="field_renewal">Продление на</string>
+    <string name="term_summary">%1$s %2$s</string>
+    <string name="section_trial">Пробный период</string>
+    <string name="field_trial_end">Пробный период до</string>
+    <string name="trial_summary">до %1$s</string>
+    <string name="trial_then">После этого</string>
+    <string name="trial_paid">станет платным</string>
+    <string name="trial_ends">закончится</string>
+    <string name="trial_ends_hint">Пробный период, который просто заканчивается, ничего не стоит и не списывает деньги.</string>
+    <string name="section_details">Подробности</string>
+    <string name="field_payment">Способ оплаты</string>
+    <string name="field_payment_hint">Например, «PayPal» или «Visa …1234», но никогда не полный номер карты</string>
+    <string name="field_share">Своя доля</string>
+    <string name="share_full">Вся цена</string>
+    <string name="share_amount">Сумма</string>
+    <string name="share_split">Делить</string>
+    <string name="field_share_amount">Ваша сумма за списание</string>
+    <string name="field_share_people">Делить на (чел.)</string>
+    <string name="field_customer_number">Номер клиента</string>
+    <string name="field_contract_number">Номер договора</string>
+    <string name="field_plan">Тариф</string>
+    <string name="field_link">Ссылка</string>
+    <string name="field_note">Заметка</string>
+    <string name="section_reminders">Напоминания</string>
+    <string name="reminder_cancel_label">Отмена</string>
+    <string name="reminder_charge_label">Списание</string>
+    <string name="reminder_trial_label">Конец пробного</string>
+    <string name="reminders_none">Нет</string>
+    <string name="field_days_before">За сколько дней</string>
+    <string name="error_required">Обязательно</string>
+    <string name="error_amount">Введите сумму, например 9,99</string>
+    <string name="error_whole_number">Введите целое число</string>
+    <string name="error_positive">Введите 1 или больше</string>
+    <string name="error_too_large">Не больше %1$d</string>
+    <string name="error_start_for_term">Нужно, чтобы рассчитать конец срока</string>
+    <string name="error_charge_or_start">Укажите следующее списание или дату начала в разделе «Договор»</string>
+    <string name="error_form">Проверьте отмеченные поля.</string>
+    <string name="discard_title">Отменить изменения?</string>
+    <string name="discard">Не сохранять</string>
+    <string name="keep_editing">Продолжить</string>
+    <string name="export_failed_title">Ошибка экспорта</string>
+    <string name="save_failed">Не удалось сохранить. Попробуйте ещё раз.</string>
+    <string name="permission_title">Разрешите уведомления</string>
+    <string name="permission_text">clearsubs напоминает перед последним днём отмены, списанием или концом пробного периода, и для этого нужны уведомления.</string>
+    <string name="permission_continue">Далее</string>
+    <string name="permission_not_now">Не сейчас</string>
+
+    <string name="field_unit_of">%1$s, единица</string>
+    <string name="field_days_before_of">%1$s: за сколько дней</string>
+
+    <!-- Detail -->
+    <string name="price_weekly">%1$s в неделю</string>
+    <string name="price_monthly">%1$s в месяц</string>
+    <string name="price_quarterly">%1$s в квартал</string>
+    <string name="price_half_yearly">%1$s раз в полгода</string>
+    <string name="price_yearly">%1$s в год</string>
+    <string name="price_every">%1$s раз в %2$s</string>
+    <string name="detail_share_split">Ваша доля %1$s (делится на %2$d)</string>
+    <string name="detail_share_amount">Ваша доля %1$s</string>
+    <string name="detail_cancel_by">Отменить до</string>
+    <string name="detail_ends_then">Тогда закончится</string>
+    <string name="detail_notice_unknown">Срок уведомления неизвестен. Лучше отмените сразу: подтверждение или личный кабинет покажут, когда подписка закончится.</string>
+    <string name="detail_start_unknown">Без даты начала нельзя рассчитать последний день отмены.</string>
+    <string name="detail_enter_start">Указать дату начала</string>
+    <string name="detail_trial_then_paid">потом платно</string>
+    <string name="detail_trial_then_ends">потом закончится</string>
+    <string name="detail_cancelled">Отменено %1$s, действует до %2$s</string>
+    <string name="detail_runs_until">Действует до %1$s</string>
+    <string name="detail_confirmed_on">Подтверждение получено %1$s</string>
+    <string name="detail_archived">В архиве с %1$s</string>
+    <string name="detail_missing">Этой подписки больше нет.</string>
+    <string name="detail_missing_abo">Этой подписки больше нет.</string>
+    <string name="contract_since">с %1$s</string>
+    <string name="contract_notice">уведомление: %1$s</string>
+    <string name="contract_renews">продление: %1$s</string>
+    <string name="open_link">Открыть сайт поставщика</string>
+    <string name="link_no_app">Нет приложения, чтобы открыть эту ссылку.</string>
+    <string name="record_cancellation">Отметить отмену</string>
+    <string name="field_cancelled_on">Дата отмены</string>
+    <string name="field_ends_on">Дата окончания</string>
+    <string name="ends_on_hint">Рассчитано по сроку уведомления. Измените, когда в подтверждении будет дата.</string>
+    <string name="ends_on_unknown_hint">Введите дату из подтверждения или личного кабинета.</string>
+    <string name="error_ends_before">Не может быть раньше отмены</string>
+    <string name="confirmation_received">Подтверждение получено</string>
+    <string name="undo_cancellation">Отозвать отмену</string>
+    <string name="move_to_archive">В архив</string>
+    <string name="restore">Восстановить</string>
+    <string name="delete">Удалить</string>
+    <string name="delete_title">Удалить %1$s?</string>
+    <string name="delete_text">Подписка и все её цены будут удалены навсегда. Это нельзя отменить.</string>
+    <string name="delete_text_abo">Подписка и все её цены будут удалены навсегда. Это нельзя отменить.</string>
+    <string name="copy">копировать</string>
+    <string name="copied">Скопировано</string>
+    <string name="action_failed">Не получилось. Попробуйте ещё раз.</string>
+    <string name="actions_for">Действия: %1$s</string>
+
+    <!-- Archive -->
+    <string name="archive_empty">Завершённых подписок пока нет. Отменённые попадают сюда на следующий день после окончания.</string>
+    <string name="archive_empty_abo">Завершённых подписок пока нет. Отменённые попадают сюда на следующий день после окончания.</string>
+    <string name="archive_period">%1$s – %2$s</string>
+    <string name="archive_until">до %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_currency">Валюта</string>
+    <string name="settings_currency_hint">Меняется только значок; суммы не пересчитываются.</string>
+    <string name="search_currency">Поиск валюты</string>
+    <string name="settings_reminder_time">Время напоминаний</string>
+    <string name="settings_backup">Копия Android (Google)</string>
+    <string name="settings_backup_text">Если включено, Android сохраняет копию данных в вашем аккаунте Google в зашифрованном виде. По умолчанию выключено. Выключение не удаляет уже сохранённую там копию.</string>
+    <string name="settings_abo_wording">«Abo» вместо «Sub»</string>
+    <string name="settings_abo_wording_hint">Показывает в приложении «Abo» вместо «Sub».</string>
+    <string name="settings_categories">Управление категориями</string>
+    <string name="settings_files">Экспорт и импорт</string>
+    <string name="export_json">Экспорт JSON</string>
+    <string name="export_json_hint">Всё, для копии или переноса на другой телефон</string>
+    <string name="export_csv">Экспорт CSV</string>
+    <string name="export_csv_hint">Строка на подписку, для просмотра в таблице</string>
+    <string name="export_csv_hint_abo">Строка на подписку, для просмотра в таблице</string>
+    <string name="import_json">Импорт JSON</string>
+    <string name="import_json_hint">Заменяет все данные экспортом JSON</string>
+    <string-array name="csv_header">
+        <item>Название</item>
+        <item>Категория</item>
+        <item>Цена</item>
+        <item>Своя доля</item>
+        <item>Валюта</item>
+        <item>Период оплаты</item>
+        <item>Следующее списание</item>
+        <item>Последний день отмены</item>
+        <item>Дата окончания</item>
+        <item>Конец пробного периода</item>
+        <item>Дата отмены</item>
+        <item>Дата архивации</item>
+        <item>Способ оплаты</item>
+        <item>Заметка</item>
+    </string-array>
+    <string name="export_done">Сохранено.</string>
+    <string name="export_failed">Не удалось сохранить файл. Попробуйте ещё раз или выберите другое место.</string>
+    <string name="import_title">Импорт</string>
+    <plurals name="import_question">
+        <item quantity="one">В файле %d подписка. Заменить все данные и настройки (валюта, время напоминаний)?</item>
+        <item quantity="few">В файле %d подписки. Заменить все данные и настройки (валюта, время напоминаний)?</item>
+        <item quantity="many">В файле %d подписок. Заменить все данные и настройки (валюта, время напоминаний)?</item>
+        <item quantity="other">В файле %d подписки. Заменить все данные и настройки (валюта, время напоминаний)?</item>
+    </plurals>
+    <plurals name="import_question_abo">
+        <item quantity="one">В файле %d подписка. Заменить все данные и настройки (валюта, время напоминаний)?</item>
+        <item quantity="few">В файле %d подписки. Заменить все данные и настройки (валюта, время напоминаний)?</item>
+        <item quantity="many">В файле %d подписок. Заменить все данные и настройки (валюта, время напоминаний)?</item>
+        <item quantity="other">В файле %d подписки. Заменить все данные и настройки (валюта, время напоминаний)?</item>
+    </plurals>
+    <string name="import_replace">Заменить</string>
+    <plurals name="import_done">
+        <item quantity="one">Импортирована %d подписка.</item>
+        <item quantity="few">Импортировано %d подписки.</item>
+        <item quantity="many">Импортировано %d подписок.</item>
+        <item quantity="other">Импортировано %d подписки.</item>
+    </plurals>
+    <plurals name="import_done_abo">
+        <item quantity="one">Импортирована %d подписка.</item>
+        <item quantity="few">Импортировано %d подписки.</item>
+        <item quantity="many">Импортировано %d подписок.</item>
+        <item quantity="other">Импортировано %d подписки.</item>
+    </plurals>
+    <string name="file_problem_title">Ничего не изменено</string>
+    <string name="import_unreadable">Не удалось прочитать файл. Ничего не изменено.</string>
+    <string name="import_too_new">Этот файл из более новой версии clearsubs. Обновите приложение и попробуйте снова. Ничего не изменено.</string>
+    <string name="import_malformed">Это не экспорт JSON из clearsubs, или файл повреждён. Ничего не изменено.</string>
+
+    <!-- Categories -->
+    <string name="categories_hint">Скрытые категории не предлагаются для новых подписок. Если удалить свою категорию, её подписки перейдут в «Другое».</string>
+    <string name="categories_hint_abo">Скрытые категории не предлагаются для новых подписок. Если удалить свою категорию, её подписки перейдут в «Другое».</string>
+    <string name="category_add">Добавить категорию</string>
+    <string name="category_rename">Переименовать категорию</string>
+    <string name="category_rename_of">Переименовать %1$s</string>
+    <string name="category_delete_of">Удалить %1$s</string>
+    <string name="category_delete_title">Удалить %1$s?</string>
+    <plurals name="category_delete_text">
+        <item quantity="one">%d подписка перейдёт в «Другое».</item>
+        <item quantity="few">%d подписки перейдут в «Другое».</item>
+        <item quantity="many">%d подписок перейдут в «Другое».</item>
+        <item quantity="other">%d подписки перейдут в «Другое».</item>
+    </plurals>
+    <plurals name="category_delete_text_abo">
+        <item quantity="one">%d подписка перейдёт в «Другое».</item>
+        <item quantity="few">%d подписки перейдут в «Другое».</item>
+        <item quantity="many">%d подписок перейдут в «Другое».</item>
+        <item quantity="other">%d подписки перейдут в «Другое».</item>
+    </plurals>
+    <string name="category_delete_empty">В этой категории нет подписок.</string>
+    <string name="category_delete_empty_abo">В этой категории нет подписок.</string>
+    <string name="category_hidden">скрыта</string>
+    <plurals name="sub_count">
+        <item quantity="one">%d подписка</item>
+        <item quantity="few">%d подписки</item>
+        <item quantity="many">%d подписок</item>
+        <item quantity="other">%d подписки</item>
+    </plurals>
+    <plurals name="sub_count_abo">
+        <item quantity="one">%d подписка</item>
+        <item quantity="few">%d подписки</item>
+        <item quantity="many">%d подписок</item>
+        <item quantity="other">%d подписки</item>
+    </plurals>
+
+    <!-- About -->
+</resources>

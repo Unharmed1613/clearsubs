@@ -23,8 +23,8 @@ android {
         applicationId = "eu.clearsubs.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.0.1"
     }
 
     signingConfigs {
@@ -84,6 +84,8 @@ android {
     }
 
     androidResources { generateLocaleConfig = true }
+    // Unit labels stand next to the number field, so forms without %d ("21 день") are intended.
+    lint { disable += "ImpliedQuantity" }
 }
 
 ksp {

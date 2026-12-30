@@ -85,7 +85,6 @@ fun SettingsScreen(
     initialAction: SettingsAction?,
     onBack: () -> Unit,
     onCategories: () -> Unit,
-    onInfo: () -> Unit,
     viewModel: SettingsViewModel = viewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -188,9 +187,6 @@ fun SettingsScreen(
                 NavRow(title = stringResource(R.string.export_json), value = stringResource(R.string.export_json_hint), onClick = startExport, enabled = !busy)
                 NavRow(title = stringResource(R.string.export_csv), value = subString(R.string.export_csv_hint), onClick = { exportCsv.launch(csvFileName()) }, enabled = !busy)
                 NavRow(title = stringResource(R.string.import_json), value = stringResource(R.string.import_json_hint), onClick = startImport, enabled = !busy)
-            }
-            Group {
-                NavRow(title = stringResource(R.string.menu_info), value = null, onClick = onInfo)
             }
         }
     }

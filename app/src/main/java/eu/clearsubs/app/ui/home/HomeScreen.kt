@@ -77,7 +77,7 @@ enum class HomeMenuItem(val label: Int) {
     EXPORT(R.string.menu_export),
     IMPORT(R.string.menu_import),
     SETTINGS(R.string.menu_settings),
-    INFO(R.string.menu_info),
+    INFO(R.string.info_page_title),
 }
 
 @Composable

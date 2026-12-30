@@ -9,13 +9,14 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import eu.clearsubs.app.core.Span
 import eu.clearsubs.app.core.SpanUnit
+import eu.clearsubs.app.info.InfoScreen
+import eu.clearsubs.app.info.ThisApp
 import eu.clearsubs.app.ui.archive.ArchiveScreen
 import eu.clearsubs.app.ui.detail.DetailScreen
 import eu.clearsubs.app.ui.edit.EditScreen
 import eu.clearsubs.app.ui.home.HomeMenuItem
 import eu.clearsubs.app.ui.home.HomeScreen
 import eu.clearsubs.app.ui.settings.CategoriesScreen
-import eu.clearsubs.app.ui.settings.InfoScreen
 import eu.clearsubs.app.ui.settings.SettingsAction
 import eu.clearsubs.app.ui.settings.SettingsScreen
 import eu.clearsubs.app.ui.templates.TemplatesScreen
@@ -147,10 +148,9 @@ fun ClearSubsNavHost(
                 initialAction = entry.toRoute<Route.Settings>().settingsAction(),
                 onBack = back,
                 onCategories = { navController.navigate(Route.Categories) },
-                onInfo = { navController.navigate(Route.Info) },
             )
         }
         composable<Route.Categories> { CategoriesScreen(onBack = back) }
-        composable<Route.Info> { InfoScreen(onBack = back) }
+        composable<Route.Info> { InfoScreen(ThisApp, onBack = back) }
     }
 }
