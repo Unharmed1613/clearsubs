@@ -1,6 +1,6 @@
 # Automatic cloud backup from version 1.1, one encrypted file per backup
 
-Status: accepted, not built yet. Version 1.0 ships without it.
+Status: accepted, built for version 1.1. Versions 1.0 and 1.0.1 ship without it. A JobScheduler job does the background backup, without a further library.
 
 From version 1.1 the user can connect one cloud service (Koofr, Google Drive or Dropbox), and clearsubs then backs up on its own after changes. It is off until the user connects a service. A manual export through the Android file dialog would need no INTERNET permission, but depends on the user remembering it.
 

@@ -14,8 +14,8 @@ val ThisApp = InfoApp(
         InfoLibrary("Jetpack Compose, Material 3", Apache2),
         InfoLibrary(
             "AndroidX Activity, Annotation, Arch Core, Autofill, Collection, Concurrent, Core, CustomView, " +
-                "DataStore, Emoji2, Graphics, Interpolator, Lifecycle, Navigation, NavigationEvent, " +
-                "ProfileInstaller, Room, SavedState, SQLite, Startup, Tracing, VersionedParcelable, Window",
+                "DataStore, Emoji2, Fragment, Graphics, Interpolator, Lifecycle, Loader, Navigation, NavigationEvent, " +
+                "ProfileInstaller, Room, SavedState, SQLite, Startup, Tracing, VersionedParcelable, ViewPager, Window",
             Apache2,
         ),
         InfoLibrary("Kotlin Standard Library", Apache2),
@@ -25,5 +25,6 @@ val ThisApp = InfoApp(
         InfoLibrary("JSpecify", Apache2),
         InfoLibrary("Okio", Apache2),
         InfoLibrary("Protocol Buffers (AndroidX DataStore)", Protobuf),
+        InfoLibrary("Google Play services (sign-in for Google Drive)", InfoLicense("Android Software Development Kit License", null)),
     ),
 )
