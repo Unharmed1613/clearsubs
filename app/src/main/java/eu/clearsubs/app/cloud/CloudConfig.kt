@@ -26,6 +26,13 @@ data class CloudConfig(
         }
 
     companion object {
-        val REGISTERED = CloudConfig()
+        /**
+         * Koofr stays out until its two values are entered here (koofrClientId, koofrClientSecret,
+         * from app.koofr.net/developers/apps). The Dropbox app key is public by design.
+         */
+        val REGISTERED = CloudConfig(
+            dropboxAppKey = "rbv6pjfx7h5mlph",
+            googleRegistered = true,
+        )
     }
 }
