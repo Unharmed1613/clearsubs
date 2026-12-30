@@ -25,7 +25,9 @@ private val ITERATIONS = 100_000..2_000_000
 
 /** salt and key in Base64. */
 @Serializable
-data class BackupKey(val salt: String, val iterations: Int, val key: String)
+data class BackupKey(val salt: String, val iterations: Int, val key: String) {
+    override fun toString() = "BackupKey($iterations)"
+}
 
 @Serializable
 data class EncryptedFile(

@@ -3,11 +3,14 @@ package eu.clearsubs.app.cloud
 import java.security.MessageDigest
 import java.security.SecureRandom
 import java.util.Base64
+import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.Serializable
 
 /** A sign-in that is waiting for the browser to come back. */
 @Serializable
-data class SignIn(val service: CloudService, val state: String, val verifier: String, val startedAt: Long)
+data class SignIn(val service: CloudService, val state: String, val verifier: String, val startedAt: Long) {
+    override fun toString() = "SignIn($service)"
+}
 
 class Tokens(val access: String, val refresh: String?, val expiresAt: Long)
 
@@ -88,6 +91,29 @@ class OAuth(
             // A minute early, so that it does not run out on the way.
             expiresAt = now() + (seconds - 60).coerceAtLeast(0) * 1000,
         )
+    }
+}
+
+/** Tokens of [link], renewed when they run out. */
+class OAuthAccess(
+    private val link: CloudLink,
+    private val store: LinkStore,
+    private val oauth: OAuth,
+    private val now: () -> Long,
+) : Access {
+    override suspend fun token(refused: String?): String = store.renewing.withLock {
+        val current = store.link.value?.takeIf { it.id == link.id } ?: throw SignInNeededException()
+        val usable = if (refused == null) now() < current.expiresAt else current.accessToken != refused
+        if (usable) return current.accessToken
+        val tokens = oauth.renew(link.service, current.refreshToken)
+        store.update(link.id) {
+            it.copy(
+                accessToken = tokens.access,
+                refreshToken = tokens.refresh ?: it.refreshToken,
+                expiresAt = tokens.expiresAt,
+            )
+        }
+        return tokens.access
     }
 }
 
