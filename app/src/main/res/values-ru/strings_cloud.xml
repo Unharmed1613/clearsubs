@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cloud_title">Резервная копия в облаке</string>
+    <string name="cloud_intro">clearsubs сохраняет копию после каждого изменения, зашифрованную вашим паролем. Сервис не может прочитать ваши данные.</string>
+    <string name="cloud_recommended">Рекомендуется, серверы в Германии</string>
+    <string name="cloud_connect">Подключить</string>
+    <string name="cloud_koofr_access">Koofr не позволяет ограничить доступ одной папкой, поэтому вход распространяется на все ваши файлы. clearsubs использует только папку «clearsubs».</string>
+    <string name="cloud_found_title">Найдены копии</string>
+    <string name="cloud_found_text">Пока вы не выберете, ничего не загружается.</string>
+    <string name="cloud_restore">Восстановить копию</string>
+    <string name="cloud_continue">Продолжить с данными на этом телефоне</string>
+    <string name="cloud_password">Пароль резервной копии</string>
+    <string name="cloud_password_repeat">Повторите пароль</string>
+    <string name="cloud_password_warning">Без этого пароля копию нельзя восстановить. Мы не можем его сбросить.</string>
+    <string name="cloud_password_short">Не менее 8 символов</string>
+    <string name="cloud_password_differs">Пароли не совпадают</string>
+    <string name="cloud_password_show">Показать пароль</string>
+    <string name="cloud_password_hide">Скрыть пароль</string>
+    <string name="cloud_set_password">Задать пароль копии</string>
+    <string name="cloud_last">Последняя копия: %1$s</string>
+    <string name="cloud_never">Копий пока нет</string>
+    <string name="cloud_save_now">Сохранить сейчас</string>
+    <string name="cloud_saved">Копия сохранена.</string>
+    <string name="cloud_change_password">Изменить пароль копии</string>
+    <string name="cloud_change_password_text">Действует для новых копий. Старые сохраняют прежний пароль.</string>
+    <string name="cloud_disconnect">Отключить</string>
+    <string name="cloud_disconnect_text">Этот телефон забудет вход и пароль. Копии в облаке останутся.</string>
+    <string name="cloud_this_phone">Этот телефон</string>
+    <string name="cloud_other_phone">Другой телефон</string>
+    <string name="cloud_delete">Удалить копию</string>
+    <string name="cloud_delete_text">Удалить эту копию от %1$s? Это действие нельзя отменить.</string>
+    <string name="cloud_no_backups">Копий ещё нет.</string>
+    <string name="cloud_wrong_password">Неверный пароль или файл повреждён.</string>
+    <string name="cloud_no_answer">%1$s не отвечает. clearsubs повторит попытку позже.</string>
+    <string name="cloud_sign_in_again">Копирование приостановлено: войдите в %1$s снова</string>
+    <string name="cloud_full">Копирование приостановлено: в %1$s нет места</string>
+    <string name="cloud_overdue">Последние изменения не сохранены уже несколько дней</string>
+    <string name="cloud_unfinished">Резервное копирование настроено не полностью</string>
+    <string name="cloud_not_connected">Не удалось подключиться. Повторите попытку.</string>
+</resources>

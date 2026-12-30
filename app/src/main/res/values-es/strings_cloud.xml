@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cloud_title">Copia en la nube</string>
+    <string name="cloud_intro">clearsubs hace una copia tras cada cambio, cifrada con tu contraseña. El servicio no puede leer tus datos.</string>
+    <string name="cloud_recommended">Recomendado, servidores en Alemania</string>
+    <string name="cloud_connect">Conectar</string>
+    <string name="cloud_koofr_access">Koofr no permite limitar el acceso a una carpeta, así que el inicio de sesión abarca todos tus archivos. clearsubs solo usa la carpeta «clearsubs».</string>
+    <string name="cloud_found_title">Se han encontrado copias</string>
+    <string name="cloud_found_text">No se sube nada hasta que elijas.</string>
+    <string name="cloud_restore">Restaurar una copia</string>
+    <string name="cloud_continue">Seguir con los datos de este teléfono</string>
+    <string name="cloud_password">Contraseña de la copia</string>
+    <string name="cloud_password_repeat">Repite la contraseña</string>
+    <string name="cloud_password_warning">Sin esta contraseña no se puede restaurar tu copia. No podemos restablecerla.</string>
+    <string name="cloud_password_short">Al menos 8 caracteres</string>
+    <string name="cloud_password_differs">Las contraseñas no coinciden</string>
+    <string name="cloud_password_show">Mostrar contraseña</string>
+    <string name="cloud_password_hide">Ocultar contraseña</string>
+    <string name="cloud_set_password">Crear contraseña de la copia</string>
+    <string name="cloud_last">Última copia: %1$s</string>
+    <string name="cloud_never">Aún no hay copia</string>
+    <string name="cloud_save_now">Copiar ahora</string>
+    <string name="cloud_saved">Copia guardada.</string>
+    <string name="cloud_change_password">Cambiar la contraseña de la copia</string>
+    <string name="cloud_change_password_text">Se aplica a las copias nuevas. Las anteriores conservan su contraseña.</string>
+    <string name="cloud_disconnect">Desconectar</string>
+    <string name="cloud_disconnect_text">Este teléfono olvida el inicio de sesión y la contraseña. Las copias en la nube se conservan.</string>
+    <string name="cloud_this_phone">Este teléfono</string>
+    <string name="cloud_other_phone">Otro teléfono</string>
+    <string name="cloud_delete">Eliminar copia</string>
+    <string name="cloud_delete_text">¿Eliminar esta copia del %1$s? No se puede deshacer.</string>
+    <string name="cloud_no_backups">Todavía no hay ninguna copia.</string>
+    <string name="cloud_wrong_password">Contraseña incorrecta, o el archivo está dañado.</string>
+    <string name="cloud_no_answer">%1$s no responde. clearsubs lo volverá a intentar más tarde.</string>
+    <string name="cloud_sign_in_again">Copia en pausa: vuelve a iniciar sesión en %1$s</string>
+    <string name="cloud_full">Copia en pausa: %1$s está lleno</string>
+    <string name="cloud_overdue">Tus últimos cambios llevan días sin copia</string>
+    <string name="cloud_unfinished">La copia en la nube no está configurada del todo</string>
+    <string name="cloud_not_connected">No se ha podido conectar. Inténtalo de nuevo.</string>
+</resources>

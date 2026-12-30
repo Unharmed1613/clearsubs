@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cloud_title">Backup na nuvem</string>
+    <string name="cloud_intro">O clearsubs faz backup após cada alteração, criptografado com sua senha. O serviço não consegue ler seus dados.</string>
+    <string name="cloud_recommended">Recomendado, servidores na Alemanha</string>
+    <string name="cloud_connect">Conectar</string>
+    <string name="cloud_koofr_access">O Koofr não permite limitar o acesso a uma pasta, por isso o login vale para todos os seus arquivos. O clearsubs usa apenas a pasta “clearsubs”.</string>
+    <string name="cloud_found_title">Backups encontrados</string>
+    <string name="cloud_found_text">Nada é enviado até você escolher.</string>
+    <string name="cloud_restore">Restaurar um backup</string>
+    <string name="cloud_continue">Continuar com os dados deste telefone</string>
+    <string name="cloud_password">Senha do backup</string>
+    <string name="cloud_password_repeat">Repita a senha</string>
+    <string name="cloud_password_warning">Sem esta senha não é possível restaurar o backup. Não podemos redefini-la.</string>
+    <string name="cloud_password_short">Pelo menos 8 caracteres</string>
+    <string name="cloud_password_differs">As senhas não são iguais</string>
+    <string name="cloud_password_show">Mostrar senha</string>
+    <string name="cloud_password_hide">Ocultar senha</string>
+    <string name="cloud_set_password">Definir senha do backup</string>
+    <string name="cloud_last">Último backup: %1$s</string>
+    <string name="cloud_never">Ainda sem backup</string>
+    <string name="cloud_save_now">Fazer backup agora</string>
+    <string name="cloud_saved">Backup feito.</string>
+    <string name="cloud_change_password">Alterar senha do backup</string>
+    <string name="cloud_change_password_text">Vale para novos backups. Os antigos mantêm a senha antiga.</string>
+    <string name="cloud_disconnect">Desconectar</string>
+    <string name="cloud_disconnect_text">Este telefone esquece o login e a senha. Os backups na nuvem permanecem.</string>
+    <string name="cloud_this_phone">Este telefone</string>
+    <string name="cloud_other_phone">Outro telefone</string>
+    <string name="cloud_delete">Excluir backup</string>
+    <string name="cloud_delete_text">Excluir este backup de %1$s? Não é possível desfazer.</string>
+    <string name="cloud_no_backups">Ainda não há backup.</string>
+    <string name="cloud_wrong_password">Senha errada ou arquivo danificado.</string>
+    <string name="cloud_no_answer">%1$s não responde. O clearsubs tentará de novo mais tarde.</string>
+    <string name="cloud_sign_in_again">Backup pausado: faça login novamente no %1$s</string>
+    <string name="cloud_full">Backup pausado: o %1$s está cheio</string>
+    <string name="cloud_overdue">Suas últimas alterações estão há dias sem backup</string>
+    <string name="cloud_unfinished">O backup na nuvem não foi configurado por completo</string>
+    <string name="cloud_not_connected">Não foi possível conectar. Tente novamente.</string>
+</resources>

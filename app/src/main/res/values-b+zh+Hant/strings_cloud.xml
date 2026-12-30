@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cloud_title">雲端備份</string>
+    <string name="cloud_intro">clearsubs 會在每次變更後備份，並以你的密碼加密。服務商無法讀取你的資料。</string>
+    <string name="cloud_recommended">建議使用，伺服器位於德國</string>
+    <string name="cloud_connect">連結</string>
+    <string name="cloud_koofr_access">Koofr 無法將存取權限限制在單一資料夾，因此登入授權涵蓋你的所有檔案。clearsubs 只使用「clearsubs」資料夾。</string>
+    <string name="cloud_found_title">找到備份</string>
+    <string name="cloud_found_text">在你選擇之前，不會上傳任何內容。</string>
+    <string name="cloud_restore">還原備份</string>
+    <string name="cloud_continue">繼續使用這支手機上的資料</string>
+    <string name="cloud_password">備份密碼</string>
+    <string name="cloud_password_repeat">再次輸入密碼</string>
+    <string name="cloud_password_warning">沒有這組密碼就無法還原備份，我們也無法重設。</string>
+    <string name="cloud_password_short">至少 8 個字元</string>
+    <string name="cloud_password_differs">兩次輸入的密碼不一致</string>
+    <string name="cloud_password_show">顯示密碼</string>
+    <string name="cloud_password_hide">隱藏密碼</string>
+    <string name="cloud_set_password">設定備份密碼</string>
+    <string name="cloud_last">上次備份：%1$s</string>
+    <string name="cloud_never">尚無備份</string>
+    <string name="cloud_save_now">立即備份</string>
+    <string name="cloud_saved">已備份。</string>
+    <string name="cloud_change_password">變更備份密碼</string>
+    <string name="cloud_change_password_text">僅適用於新的備份。舊備份仍使用原密碼。</string>
+    <string name="cloud_disconnect">中斷連結</string>
+    <string name="cloud_disconnect_text">這支手機會清除登入資訊和密碼。雲端的備份會保留。</string>
+    <string name="cloud_this_phone">這支手機</string>
+    <string name="cloud_other_phone">其他手機</string>
+    <string name="cloud_delete">刪除備份</string>
+    <string name="cloud_delete_text">要刪除 %1$s 的這份備份嗎？此動作無法復原。</string>
+    <string name="cloud_no_backups">目前還沒有備份。</string>
+    <string name="cloud_wrong_password">密碼錯誤，或檔案已損毀。</string>
+    <string name="cloud_no_answer">%1$s 沒有回應。clearsubs 稍後會再試一次。</string>
+    <string name="cloud_sign_in_again">雲端備份已暫停：請重新登入 %1$s</string>
+    <string name="cloud_full">雲端備份已暫停：%1$s 空間已滿</string>
+    <string name="cloud_overdue">最近的變更已好幾天沒有備份</string>
+    <string name="cloud_unfinished">雲端備份尚未設定完成</string>
+    <string name="cloud_not_connected">連結失敗，請再試一次。</string>
+</resources>

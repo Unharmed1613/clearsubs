@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cloud_title">النسخ الاحتياطي السحابي</string>
+    <string name="cloud_intro">ينشئ clearsubs نسخة احتياطية بعد كل تغيير، مشفّرة بكلمة مرورك. لا تستطيع الخدمة قراءة بياناتك.</string>
+    <string name="cloud_recommended">موصى به، الخوادم في ألمانيا</string>
+    <string name="cloud_connect">ربط</string>
+    <string name="cloud_koofr_access">لا يمكن لـ Koofr حصر الوصول في مجلد واحد، لذلك يشمل تسجيل الدخول كل ملفاتك. لا يستخدم clearsubs إلا المجلد “clearsubs”.</string>
+    <string name="cloud_found_title">تم العثور على نسخ احتياطية</string>
+    <string name="cloud_found_text">لن يُرفع أي شيء حتى تختار.</string>
+    <string name="cloud_restore">استعادة نسخة احتياطية</string>
+    <string name="cloud_continue">المتابعة بالبيانات الموجودة على هذا الهاتف</string>
+    <string name="cloud_password">كلمة مرور النسخ الاحتياطي</string>
+    <string name="cloud_password_repeat">أعد كتابة كلمة المرور</string>
+    <string name="cloud_password_warning">بدون كلمة المرور هذه لا يمكن استعادة نسختك الاحتياطية. ولا يمكننا إعادة تعيينها.</string>
+    <string name="cloud_password_short">8 أحرف على الأقل</string>
+    <string name="cloud_password_differs">كلمتا المرور غير متطابقتين</string>
+    <string name="cloud_password_show">إظهار كلمة المرور</string>
+    <string name="cloud_password_hide">إخفاء كلمة المرور</string>
+    <string name="cloud_set_password">تعيين كلمة مرور النسخ الاحتياطي</string>
+    <string name="cloud_last">آخر نسخة احتياطية: %1$s</string>
+    <string name="cloud_never">لا توجد نسخة احتياطية بعد</string>
+    <string name="cloud_save_now">إنشاء نسخة الآن</string>
+    <string name="cloud_saved">تم إنشاء النسخة الاحتياطية.</string>
+    <string name="cloud_change_password">تغيير كلمة مرور النسخ الاحتياطي</string>
+    <string name="cloud_change_password_text">تسري على النسخ الجديدة. تحتفظ النسخ الأقدم بكلمة مرورها القديمة.</string>
+    <string name="cloud_disconnect">قطع الربط</string>
+    <string name="cloud_disconnect_text">ينسى هذا الهاتف تسجيل الدخول وكلمة المرور. تبقى النسخ الاحتياطية في السحابة.</string>
+    <string name="cloud_this_phone">هذا الهاتف</string>
+    <string name="cloud_other_phone">هاتف آخر</string>
+    <string name="cloud_delete">حذف النسخة الاحتياطية</string>
+    <string name="cloud_delete_text">أتريد حذف النسخة الاحتياطية بتاريخ %1$s؟ لا يمكن التراجع عن ذلك.</string>
+    <string name="cloud_no_backups">لا توجد نسخة احتياطية بعد.</string>
+    <string name="cloud_wrong_password">كلمة المرور خاطئة، أو الملف تالف.</string>
+    <string name="cloud_no_answer">%1$s لا يستجيب. سيحاول clearsubs مرة أخرى لاحقًا.</string>
+    <string name="cloud_sign_in_again">توقف النسخ الاحتياطي: يرجى تسجيل الدخول إلى %1$s من جديد</string>
+    <string name="cloud_full">توقف النسخ الاحتياطي: %1$s ممتلئ</string>
+    <string name="cloud_overdue">لم تُحفظ نسخة من تغييراتك الأخيرة منذ أيام</string>
+    <string name="cloud_unfinished">لم يكتمل إعداد النسخ الاحتياطي السحابي</string>
+    <string name="cloud_not_connected">تعذّر الربط. يرجى المحاولة مرة أخرى.</string>
+</resources>

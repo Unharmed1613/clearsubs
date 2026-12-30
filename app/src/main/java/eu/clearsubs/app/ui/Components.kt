@@ -19,6 +19,20 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.Role
 import eu.clearsubs.app.R
 import eu.clearsubs.app.ui.theme.clearColors
 
@@ -71,4 +85,50 @@ fun groupShape(index: Int, size: Int): Shape {
 fun Modifier.aboveNavigationBar(padding: PaddingValues): Modifier {
     val bottom = PaddingValues(bottom = padding.calculateBottomPadding())
     return padding(bottom).consumeWindowInsets(bottom)
+}
+
+@Composable
+internal fun SectionTitle(text: String) {
+    Text(
+        text.uppercase(),
+        style = MaterialTheme.typography.labelLarge,
+        color = clearColors.body,
+        modifier = Modifier
+            .padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 4.dp)
+            .semantics { heading() },
+    )
+}
+
+/** A raised card of setting rows. */
+@Composable
+internal fun Group(content: @Composable ColumnScope.() -> Unit) {
+    Column(
+        Modifier
+            .padding(horizontal = 16.dp, vertical = 6.dp)
+            .fillMaxWidth()
+            .background(clearColors.raised, RoundedCornerShape(16.dp))
+            .padding(vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+        content = content,
+    )
+}
+
+@Composable
+internal fun NavRow(title: String, value: String?, onClick: () -> Unit, enabled: Boolean = true) {
+    val c = clearColors
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .heightIn(min = 56.dp)
+            .padding(horizontal = 16.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.bodyLarge, color = if (enabled) c.heading else c.body)
+            value?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = c.body) }
+        }
+        Spacer(Modifier.width(8.dp))
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = c.body)
+    }
 }

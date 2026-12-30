@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cloud_title">Резервна копія в хмарі</string>
+    <string name="cloud_intro">clearsubs зберігає копію після кожної зміни, зашифровану вашим паролем. Сервіс не може прочитати ваші дані.</string>
+    <string name="cloud_recommended">Рекомендовано, сервери в Німеччині</string>
+    <string name="cloud_connect">Підключити</string>
+    <string name="cloud_koofr_access">Koofr не дає обмежити доступ однією папкою, тому вхід поширюється на всі ваші файли. clearsubs використовує лише папку «clearsubs».</string>
+    <string name="cloud_found_title">Знайдено копії</string>
+    <string name="cloud_found_text">Доки ви не виберете, нічого не завантажується.</string>
+    <string name="cloud_restore">Відновити копію</string>
+    <string name="cloud_continue">Продовжити з даними на цьому телефоні</string>
+    <string name="cloud_password">Пароль резервної копії</string>
+    <string name="cloud_password_repeat">Повторіть пароль</string>
+    <string name="cloud_password_warning">Без цього пароля копію не можна відновити. Ми не можемо його скинути.</string>
+    <string name="cloud_password_short">Щонайменше 8 символів</string>
+    <string name="cloud_password_differs">Паролі не збігаються</string>
+    <string name="cloud_password_show">Показати пароль</string>
+    <string name="cloud_password_hide">Сховати пароль</string>
+    <string name="cloud_set_password">Задати пароль копії</string>
+    <string name="cloud_last">Остання копія: %1$s</string>
+    <string name="cloud_never">Копій ще немає</string>
+    <string name="cloud_save_now">Зберегти зараз</string>
+    <string name="cloud_saved">Копію збережено.</string>
+    <string name="cloud_change_password">Змінити пароль копії</string>
+    <string name="cloud_change_password_text">Діє для нових копій. Старіші зберігають свій пароль.</string>
+    <string name="cloud_disconnect">Відключити</string>
+    <string name="cloud_disconnect_text">Цей телефон забуде вхід і пароль. Копії в хмарі залишаться.</string>
+    <string name="cloud_this_phone">Цей телефон</string>
+    <string name="cloud_other_phone">Інший телефон</string>
+    <string name="cloud_delete">Видалити копію</string>
+    <string name="cloud_delete_text">Видалити цю копію від %1$s? Цю дію не можна скасувати.</string>
+    <string name="cloud_no_backups">Копій ще немає.</string>
+    <string name="cloud_wrong_password">Неправильний пароль або файл пошкоджено.</string>
+    <string name="cloud_no_answer">%1$s не відповідає. clearsubs спробує пізніше.</string>
+    <string name="cloud_sign_in_again">Копіювання призупинено: увійдіть у %1$s знову</string>
+    <string name="cloud_full">Копіювання призупинено: у %1$s немає місця</string>
+    <string name="cloud_overdue">Останні зміни не збережені вже кілька днів</string>
+    <string name="cloud_unfinished">Резервне копіювання налаштовано не повністю</string>
+    <string name="cloud_not_connected">Не вдалося підключитися. Спробуйте ще раз.</string>
+</resources>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cloud_title">Sauvegarde cloud</string>
+    <string name="cloud_intro">clearsubs sauvegarde après chaque modification, chiffré avec votre mot de passe. Le service ne peut pas lire vos données.</string>
+    <string name="cloud_recommended">Recommandé, serveurs en Allemagne</string>
+    <string name="cloud_connect">Connecter</string>
+    <string name="cloud_koofr_access">Koofr ne permet pas de limiter l’accès à un dossier. La connexion porte donc sur tous vos fichiers. clearsubs n’utilise que le dossier « clearsubs ».</string>
+    <string name="cloud_found_title">Sauvegardes trouvées</string>
+    <string name="cloud_found_text">Rien n’est envoyé tant que vous n’avez pas choisi.</string>
+    <string name="cloud_restore">Restaurer une sauvegarde</string>
+    <string name="cloud_continue">Continuer avec les données de ce téléphone</string>
+    <string name="cloud_password">Mot de passe de sauvegarde</string>
+    <string name="cloud_password_repeat">Répéter le mot de passe</string>
+    <string name="cloud_password_warning">Sans ce mot de passe, votre sauvegarde ne peut pas être restaurée. Nous ne pouvons pas le réinitialiser.</string>
+    <string name="cloud_password_short">Au moins 8 caractères</string>
+    <string name="cloud_password_differs">Les mots de passe ne correspondent pas</string>
+    <string name="cloud_password_show">Afficher le mot de passe</string>
+    <string name="cloud_password_hide">Masquer le mot de passe</string>
+    <string name="cloud_set_password">Définir le mot de passe de sauvegarde</string>
+    <string name="cloud_last">Dernière sauvegarde : %1$s</string>
+    <string name="cloud_never">Aucune sauvegarde pour l’instant</string>
+    <string name="cloud_save_now">Sauvegarder maintenant</string>
+    <string name="cloud_saved">Sauvegardé.</string>
+    <string name="cloud_change_password">Changer le mot de passe de sauvegarde</string>
+    <string name="cloud_change_password_text">S’applique aux nouvelles sauvegardes. Les anciennes gardent leur mot de passe.</string>
+    <string name="cloud_disconnect">Déconnecter</string>
+    <string name="cloud_disconnect_text">Ce téléphone oublie la connexion et le mot de passe. Les sauvegardes dans le cloud restent.</string>
+    <string name="cloud_this_phone">Ce téléphone</string>
+    <string name="cloud_other_phone">Autre téléphone</string>
+    <string name="cloud_delete">Supprimer la sauvegarde</string>
+    <string name="cloud_delete_text">Supprimer cette sauvegarde du %1$s ? Cette action est irréversible.</string>
+    <string name="cloud_no_backups">Il n’y a pas encore de sauvegarde.</string>
+    <string name="cloud_wrong_password">Mot de passe incorrect, ou fichier endommagé.</string>
+    <string name="cloud_no_answer">%1$s ne répond pas. clearsubs réessaiera plus tard.</string>
+    <string name="cloud_sign_in_again">Sauvegarde en pause : reconnectez-vous à %1$s</string>
+    <string name="cloud_full">Sauvegarde en pause : %1$s est plein</string>
+    <string name="cloud_overdue">Vos dernières modifications ne sont pas sauvegardées depuis des jours</string>
+    <string name="cloud_unfinished">La sauvegarde cloud n’est pas entièrement configurée</string>
+    <string name="cloud_not_connected">La connexion a échoué. Veuillez réessayer.</string>
+</resources>

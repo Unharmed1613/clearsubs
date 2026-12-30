@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cloud_title">Varnostna kopija v oblaku</string>
+    <string name="cloud_intro">clearsubs po vsaki spremembi naredi kopijo, šifrirano z vašim geslom. Storitev ne more brati vaših podatkov.</string>
+    <string name="cloud_recommended">Priporočeno, strežniki v Nemčiji</string>
+    <string name="cloud_connect">Poveži</string>
+    <string name="cloud_koofr_access">Koofr dostopa ne more omejiti na eno mapo, zato prijava velja za vse vaše datoteke. clearsubs uporablja samo mapo »clearsubs«.</string>
+    <string name="cloud_found_title">Najdene so kopije</string>
+    <string name="cloud_found_text">Dokler ne izberete, se nič ne naloži.</string>
+    <string name="cloud_restore">Obnovi kopijo</string>
+    <string name="cloud_continue">Nadaljuj s podatki na tem telefonu</string>
+    <string name="cloud_password">Geslo kopije</string>
+    <string name="cloud_password_repeat">Ponovite geslo</string>
+    <string name="cloud_password_warning">Brez tega gesla kopije ni mogoče obnoviti. Ne moremo ga ponastaviti.</string>
+    <string name="cloud_password_short">Vsaj 8 znakov</string>
+    <string name="cloud_password_differs">Gesli se ne ujemata</string>
+    <string name="cloud_password_show">Pokaži geslo</string>
+    <string name="cloud_password_hide">Skrij geslo</string>
+    <string name="cloud_set_password">Nastavi geslo kopije</string>
+    <string name="cloud_last">Zadnja kopija: %1$s</string>
+    <string name="cloud_never">Kopije še ni</string>
+    <string name="cloud_save_now">Naredi kopijo zdaj</string>
+    <string name="cloud_saved">Kopija je narejena.</string>
+    <string name="cloud_change_password">Spremeni geslo kopije</string>
+    <string name="cloud_change_password_text">Velja za nove kopije. Starejše obdržijo staro geslo.</string>
+    <string name="cloud_disconnect">Prekini povezavo</string>
+    <string name="cloud_disconnect_text">Ta telefon pozabi prijavo in geslo. Kopije v oblaku ostanejo.</string>
+    <string name="cloud_this_phone">Ta telefon</string>
+    <string name="cloud_other_phone">Drug telefon</string>
+    <string name="cloud_delete">Izbriši kopijo</string>
+    <string name="cloud_delete_text">Izbrišem kopijo z dne %1$s? Tega ni mogoče razveljaviti.</string>
+    <string name="cloud_no_backups">Kopije še ni.</string>
+    <string name="cloud_wrong_password">Napačno geslo ali poškodovana datoteka.</string>
+    <string name="cloud_no_answer">%1$s se ne odziva. clearsubs bo poskusil pozneje.</string>
+    <string name="cloud_sign_in_again">Kopiranje je ustavljeno: znova se prijavite v %1$s</string>
+    <string name="cloud_full">Kopiranje je ustavljeno: %1$s je poln</string>
+    <string name="cloud_overdue">Zadnje spremembe že več dni nimajo kopije</string>
+    <string name="cloud_unfinished">Varnostna kopija v oblaku ni povsem nastavljena</string>
+    <string name="cloud_not_connected">Povezave ni bilo mogoče vzpostaviti. Poskusite znova.</string>
+</resources>

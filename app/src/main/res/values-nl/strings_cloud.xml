@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cloud_title">Cloudback-up</string>
+    <string name="cloud_intro">clearsubs maakt na elke wijziging een back-up, versleuteld met je wachtwoord. De dienst kan je gegevens niet lezen.</string>
+    <string name="cloud_recommended">Aanbevolen, servers in Duitsland</string>
+    <string name="cloud_connect">Verbinden</string>
+    <string name="cloud_koofr_access">Koofr kan de toegang niet tot één map beperken. De aanmelding geldt daarom voor al je bestanden. clearsubs gebruikt alleen de map “clearsubs”.</string>
+    <string name="cloud_found_title">Back-ups gevonden</string>
+    <string name="cloud_found_text">Er wordt niets geüpload voordat je kiest.</string>
+    <string name="cloud_restore">Back-up terugzetten</string>
+    <string name="cloud_continue">Doorgaan met de gegevens op deze telefoon</string>
+    <string name="cloud_password">Back-upwachtwoord</string>
+    <string name="cloud_password_repeat">Wachtwoord herhalen</string>
+    <string name="cloud_password_warning">Zonder dit wachtwoord kan je back-up niet worden teruggezet. Wij kunnen het niet herstellen.</string>
+    <string name="cloud_password_short">Minstens 8 tekens</string>
+    <string name="cloud_password_differs">De wachtwoorden komen niet overeen</string>
+    <string name="cloud_password_show">Wachtwoord tonen</string>
+    <string name="cloud_password_hide">Wachtwoord verbergen</string>
+    <string name="cloud_set_password">Back-upwachtwoord instellen</string>
+    <string name="cloud_last">Laatste back-up: %1$s</string>
+    <string name="cloud_never">Nog geen back-up</string>
+    <string name="cloud_save_now">Nu back-up maken</string>
+    <string name="cloud_saved">Back-up gemaakt.</string>
+    <string name="cloud_change_password">Back-upwachtwoord wijzigen</string>
+    <string name="cloud_change_password_text">Geldt voor nieuwe back-ups. Oudere houden hun oude wachtwoord.</string>
+    <string name="cloud_disconnect">Ontkoppelen</string>
+    <string name="cloud_disconnect_text">Deze telefoon vergeet de aanmelding en het wachtwoord. De back-ups in de cloud blijven staan.</string>
+    <string name="cloud_this_phone">Deze telefoon</string>
+    <string name="cloud_other_phone">Andere telefoon</string>
+    <string name="cloud_delete">Back-up verwijderen</string>
+    <string name="cloud_delete_text">Deze back-up van %1$s verwijderen? Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="cloud_no_backups">Er is nog geen back-up.</string>
+    <string name="cloud_wrong_password">Verkeerd wachtwoord, of het bestand is beschadigd.</string>
+    <string name="cloud_no_answer">%1$s antwoordt niet. clearsubs probeert het later opnieuw.</string>
+    <string name="cloud_sign_in_again">Back-up gepauzeerd: meld je opnieuw aan bij %1$s</string>
+    <string name="cloud_full">Back-up gepauzeerd: %1$s is vol</string>
+    <string name="cloud_overdue">Je laatste wijzigingen zijn al dagen niet geback-upt</string>
+    <string name="cloud_unfinished">De cloudback-up is nog niet volledig ingesteld</string>
+    <string name="cloud_not_connected">Verbinden is niet gelukt. Probeer het opnieuw.</string>
+</resources>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cloud_title">云备份</string>
+    <string name="cloud_intro">clearsubs 会在每次更改后备份，并用你的密码加密。服务商无法读取你的数据。</string>
+    <string name="cloud_recommended">推荐，服务器位于德国</string>
+    <string name="cloud_connect">连接</string>
+    <string name="cloud_koofr_access">Koofr 无法将访问权限限定在一个文件夹内，因此登录授权涵盖你的所有文件。clearsubs 只使用“clearsubs”文件夹。</string>
+    <string name="cloud_found_title">找到了备份</string>
+    <string name="cloud_found_text">在你做出选择之前，不会上传任何内容。</string>
+    <string name="cloud_restore">恢复备份</string>
+    <string name="cloud_continue">继续使用本机上的数据</string>
+    <string name="cloud_password">备份密码</string>
+    <string name="cloud_password_repeat">再次输入密码</string>
+    <string name="cloud_password_warning">没有此密码就无法恢复备份，我们也无法重置。</string>
+    <string name="cloud_password_short">至少 8 个字符</string>
+    <string name="cloud_password_differs">两次输入的密码不一致</string>
+    <string name="cloud_password_show">显示密码</string>
+    <string name="cloud_password_hide">隐藏密码</string>
+    <string name="cloud_set_password">设置备份密码</string>
+    <string name="cloud_last">上次备份：%1$s</string>
+    <string name="cloud_never">尚无备份</string>
+    <string name="cloud_save_now">立即备份</string>
+    <string name="cloud_saved">已备份。</string>
+    <string name="cloud_change_password">更改备份密码</string>
+    <string name="cloud_change_password_text">仅适用于新备份。旧备份仍使用原密码。</string>
+    <string name="cloud_disconnect">断开连接</string>
+    <string name="cloud_disconnect_text">本机将清除登录信息和密码。云端的备份会保留。</string>
+    <string name="cloud_this_phone">本机</string>
+    <string name="cloud_other_phone">其他手机</string>
+    <string name="cloud_delete">删除备份</string>
+    <string name="cloud_delete_text">要删除 %1$s 的这份备份吗？此操作无法撤销。</string>
+    <string name="cloud_no_backups">还没有备份。</string>
+    <string name="cloud_wrong_password">密码错误，或文件已损坏。</string>
+    <string name="cloud_no_answer">%1$s 没有响应。clearsubs 稍后会重试。</string>
+    <string name="cloud_sign_in_again">云备份已暂停：请重新登录 %1$s</string>
+    <string name="cloud_full">云备份已暂停：%1$s 空间已满</string>
+    <string name="cloud_overdue">最近的更改已有数天未备份</string>
+    <string name="cloud_unfinished">云备份尚未设置完成</string>
+    <string name="cloud_not_connected">连接失败，请重试。</string>
+</resources>

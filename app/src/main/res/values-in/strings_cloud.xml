@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cloud_title">Cadangan cloud</string>
+    <string name="cloud_intro">clearsubs mencadangkan setelah setiap perubahan, dienkripsi dengan sandi Anda. Layanan tidak dapat membaca data Anda.</string>
+    <string name="cloud_recommended">Disarankan, server di Jerman</string>
+    <string name="cloud_connect">Hubungkan</string>
+    <string name="cloud_koofr_access">Koofr tidak dapat membatasi akses ke satu folder, jadi login berlaku untuk semua file Anda. clearsubs hanya memakai folder “clearsubs”.</string>
+    <string name="cloud_found_title">Cadangan ditemukan</string>
+    <string name="cloud_found_text">Tidak ada yang diunggah sebelum Anda memilih.</string>
+    <string name="cloud_restore">Pulihkan cadangan</string>
+    <string name="cloud_continue">Lanjutkan dengan data di ponsel ini</string>
+    <string name="cloud_password">Sandi cadangan</string>
+    <string name="cloud_password_repeat">Ulangi sandi</string>
+    <string name="cloud_password_warning">Tanpa sandi ini cadangan Anda tidak dapat dipulihkan. Kami tidak dapat meresetnya.</string>
+    <string name="cloud_password_short">Minimal 8 karakter</string>
+    <string name="cloud_password_differs">Sandi tidak sama</string>
+    <string name="cloud_password_show">Tampilkan sandi</string>
+    <string name="cloud_password_hide">Sembunyikan sandi</string>
+    <string name="cloud_set_password">Buat sandi cadangan</string>
+    <string name="cloud_last">Cadangan terakhir: %1$s</string>
+    <string name="cloud_never">Belum ada cadangan</string>
+    <string name="cloud_save_now">Cadangkan sekarang</string>
+    <string name="cloud_saved">Sudah dicadangkan.</string>
+    <string name="cloud_change_password">Ubah sandi cadangan</string>
+    <string name="cloud_change_password_text">Berlaku untuk cadangan baru. Cadangan lama tetap memakai sandi lama.</string>
+    <string name="cloud_disconnect">Putuskan</string>
+    <string name="cloud_disconnect_text">Ponsel ini melupakan login dan sandi. Cadangan di cloud tetap ada.</string>
+    <string name="cloud_this_phone">Ponsel ini</string>
+    <string name="cloud_other_phone">Ponsel lain</string>
+    <string name="cloud_delete">Hapus cadangan</string>
+    <string name="cloud_delete_text">Hapus cadangan dari %1$s ini? Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="cloud_no_backups">Belum ada cadangan.</string>
+    <string name="cloud_wrong_password">Sandi salah, atau file rusak.</string>
+    <string name="cloud_no_answer">%1$s tidak menjawab. clearsubs akan mencoba lagi nanti.</string>
+    <string name="cloud_sign_in_again">Cadangan dijeda: silakan login ulang ke %1$s</string>
+    <string name="cloud_full">Cadangan dijeda: %1$s penuh</string>
+    <string name="cloud_overdue">Perubahan terbaru Anda belum dicadangkan selama berhari-hari</string>
+    <string name="cloud_unfinished">Cadangan cloud belum selesai disiapkan</string>
+    <string name="cloud_not_connected">Tidak dapat menghubungkan. Silakan coba lagi.</string>
+</resources>

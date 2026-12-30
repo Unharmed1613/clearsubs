@@ -70,6 +70,9 @@ import eu.clearsubs.app.data.backupFileName
 import eu.clearsubs.app.data.csvFileName
 import eu.clearsubs.app.ui.BackButton
 import eu.clearsubs.app.ui.ClearTopBar
+import eu.clearsubs.app.ui.Group
+import eu.clearsubs.app.ui.NavRow
+import eu.clearsubs.app.ui.SectionTitle
 import eu.clearsubs.app.ui.currencyFor
 import eu.clearsubs.app.ui.currentLocale
 import eu.clearsubs.app.ui.theme.clearColors
@@ -88,6 +91,8 @@ fun SettingsScreen(
     initialAction: SettingsAction?,
     onBack: () -> Unit,
     onCategories: () -> Unit,
+    /** Null when no cloud service is registered. */
+    onCloudBackup: (() -> Unit)?,
     viewModel: SettingsViewModel = viewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -171,6 +176,9 @@ fun SettingsScreen(
                     onChange = viewModel::setBackupEnabled,
                 )
                 Text(stringResource(R.string.settings_backup_text), style = MaterialTheme.typography.bodySmall, color = c.body, modifier = Modifier.padding(horizontal = 16.dp))
+            }
+            onCloudBackup?.let { open ->
+                Group { NavRow(title = stringResource(R.string.cloud_title), value = null, onClick = open) }
             }
             // Only offered in German: English always says "Sub".
             if (currentLocale().language == "de") {
@@ -273,52 +281,6 @@ private fun dateTimeText(instant: Instant): String {
         DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT)
             .withLocale(locale)
             .format(instant.atZone(ZoneId.systemDefault()))
-    }
-}
-
-@Composable
-private fun SectionTitle(text: String) {
-    Text(
-        text.uppercase(),
-        style = MaterialTheme.typography.labelLarge,
-        color = clearColors.body,
-        modifier = Modifier
-            .padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 4.dp)
-            .semantics { heading() },
-    )
-}
-
-/** A raised card of setting rows. */
-@Composable
-private fun Group(content: @Composable ColumnScope.() -> Unit) {
-    Column(
-        Modifier
-            .padding(horizontal = 16.dp, vertical = 6.dp)
-            .fillMaxWidth()
-            .background(clearColors.raised, RoundedCornerShape(16.dp))
-            .padding(vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
-        content = content,
-    )
-}
-
-@Composable
-private fun NavRow(title: String, value: String?, onClick: () -> Unit, enabled: Boolean = true) {
-    val c = clearColors
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-            .heightIn(min = 56.dp)
-            .padding(horizontal = 16.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.bodyLarge, color = if (enabled) c.heading else c.body)
-            value?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = c.body) }
-        }
-        Spacer(Modifier.width(8.dp))
-        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = c.body)
     }
 }
 

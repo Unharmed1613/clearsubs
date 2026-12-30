@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cloud_title">Cloud-Backup</string>
+    <string name="cloud_intro">clearsubs sichert nach jeder Änderung, verschlüsselt mit deinem Passwort. Der Dienst kann deine Daten nicht lesen.</string>
+    <string name="cloud_recommended">Empfohlen, Server in Deutschland</string>
+    <string name="cloud_connect">Verbinden</string>
+    <string name="cloud_koofr_access">Koofr kann den Zugriff nicht auf einen Ordner begrenzen. Die Anmeldung gilt deshalb für alle deine Dateien. clearsubs nutzt nur den Ordner „clearsubs“.</string>
+    <string name="cloud_found_title">Backups gefunden</string>
+    <string name="cloud_found_text">Bis du dich entscheidest, wird nichts hochgeladen.</string>
+    <string name="cloud_restore">Backup wiederherstellen</string>
+    <string name="cloud_continue">Mit den Daten auf diesem Handy weitermachen</string>
+    <string name="cloud_password">Backup-Passwort</string>
+    <string name="cloud_password_repeat">Passwort wiederholen</string>
+    <string name="cloud_password_warning">Ohne dieses Passwort lässt sich dein Backup nicht wiederherstellen. Wir können es nicht zurücksetzen.</string>
+    <string name="cloud_password_short">Mindestens 8 Zeichen</string>
+    <string name="cloud_password_differs">Die Passwörter stimmen nicht überein</string>
+    <string name="cloud_password_show">Passwort anzeigen</string>
+    <string name="cloud_password_hide">Passwort verbergen</string>
+    <string name="cloud_set_password">Backup-Passwort festlegen</string>
+    <string name="cloud_last">Letztes Backup: %1$s</string>
+    <string name="cloud_never">Noch kein Backup</string>
+    <string name="cloud_save_now">Jetzt sichern</string>
+    <string name="cloud_saved">Gesichert.</string>
+    <string name="cloud_change_password">Backup-Passwort ändern</string>
+    <string name="cloud_change_password_text">Gilt für neue Backups. Ältere Backups behalten ihr altes Passwort.</string>
+    <string name="cloud_disconnect">Trennen</string>
+    <string name="cloud_disconnect_text">Dieses Handy vergisst Anmeldung und Passwort. Die Backups in der Cloud bleiben.</string>
+    <string name="cloud_this_phone">Dieses Handy</string>
+    <string name="cloud_other_phone">Anderes Handy</string>
+    <string name="cloud_delete">Backup löschen</string>
+    <string name="cloud_delete_text">Dieses Backup vom %1$s löschen? Das lässt sich nicht rückgängig machen.</string>
+    <string name="cloud_no_backups">Es gibt noch kein Backup.</string>
+    <string name="cloud_wrong_password">Falsches Passwort, oder die Datei ist beschädigt.</string>
+    <string name="cloud_no_answer">%1$s antwortet nicht. clearsubs versucht es später noch einmal.</string>
+    <string name="cloud_sign_in_again">Cloud-Backup angehalten: bitte bei %1$s neu anmelden</string>
+    <string name="cloud_full">Cloud-Backup angehalten: %1$s ist voll</string>
+    <string name="cloud_overdue">Deine letzten Änderungen sind seit Tagen nicht gesichert</string>
+    <string name="cloud_unfinished">Cloud-Backup ist nicht fertig eingerichtet</string>
+    <string name="cloud_not_connected">Verbinden hat nicht geklappt. Bitte versuch es noch einmal.</string>
+</resources>

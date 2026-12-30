@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cloud_title">Bulut yedeği</string>
+    <string name="cloud_intro">clearsubs her değişiklikten sonra parolanızla şifreleyerek yedek alır. Hizmet verilerinizi okuyamaz.</string>
+    <string name="cloud_recommended">Önerilir, sunucular Almanya’da</string>
+    <string name="cloud_connect">Bağlan</string>
+    <string name="cloud_koofr_access">Koofr erişimi tek bir klasörle sınırlayamaz, bu yüzden oturum açma tüm dosyalarınızı kapsar. clearsubs yalnızca “clearsubs” klasörünü kullanır.</string>
+    <string name="cloud_found_title">Yedek bulundu</string>
+    <string name="cloud_found_text">Siz seçene kadar hiçbir şey yüklenmez.</string>
+    <string name="cloud_restore">Yedeği geri yükle</string>
+    <string name="cloud_continue">Bu telefondaki verilerle devam et</string>
+    <string name="cloud_password">Yedek parolası</string>
+    <string name="cloud_password_repeat">Parolayı tekrarlayın</string>
+    <string name="cloud_password_warning">Bu parola olmadan yedeğiniz geri yüklenemez. Parolayı sıfırlayamayız.</string>
+    <string name="cloud_password_short">En az 8 karakter</string>
+    <string name="cloud_password_differs">Parolalar eşleşmiyor</string>
+    <string name="cloud_password_show">Parolayı göster</string>
+    <string name="cloud_password_hide">Parolayı gizle</string>
+    <string name="cloud_set_password">Yedek parolası belirle</string>
+    <string name="cloud_last">Son yedek: %1$s</string>
+    <string name="cloud_never">Henüz yedek yok</string>
+    <string name="cloud_save_now">Şimdi yedekle</string>
+    <string name="cloud_saved">Yedeklendi.</string>
+    <string name="cloud_change_password">Yedek parolasını değiştir</string>
+    <string name="cloud_change_password_text">Yeni yedekler için geçerlidir. Eski yedekler eski parolasını korur.</string>
+    <string name="cloud_disconnect">Bağlantıyı kes</string>
+    <string name="cloud_disconnect_text">Bu telefon oturumu ve parolayı unutur. Buluttaki yedekler kalır.</string>
+    <string name="cloud_this_phone">Bu telefon</string>
+    <string name="cloud_other_phone">Başka telefon</string>
+    <string name="cloud_delete">Yedeği sil</string>
+    <string name="cloud_delete_text">%1$s tarihli bu yedek silinsin mi? Bu işlem geri alınamaz.</string>
+    <string name="cloud_no_backups">Henüz yedek yok.</string>
+    <string name="cloud_wrong_password">Parola yanlış ya da dosya bozuk.</string>
+    <string name="cloud_no_answer">%1$s yanıt vermiyor. clearsubs daha sonra yeniden deneyecek.</string>
+    <string name="cloud_sign_in_again">Yedekleme durdu: lütfen %1$s hesabında yeniden oturum açın</string>
+    <string name="cloud_full">Yedekleme durdu: %1$s dolu</string>
+    <string name="cloud_overdue">Son değişiklikleriniz günlerdir yedeklenmedi</string>
+    <string name="cloud_unfinished">Bulut yedeği kurulumu tamamlanmadı</string>
+    <string name="cloud_not_connected">Bağlanılamadı. Lütfen yeniden deneyin.</string>
+</resources>

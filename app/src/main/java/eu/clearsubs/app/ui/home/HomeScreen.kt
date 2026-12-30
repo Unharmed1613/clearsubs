@@ -22,6 +22,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.NotificationsOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -57,6 +58,7 @@ import eu.clearsubs.app.ui.aboveNavigationBar
 import eu.clearsubs.app.ui.subString
 import eu.clearsubs.app.R
 import eu.clearsubs.app.core.Share
+import eu.clearsubs.app.cloud.CloudHint
 import eu.clearsubs.app.core.Totals
 import eu.clearsubs.app.data.Category
 import eu.clearsubs.app.ui.ClearTopBar
@@ -85,6 +87,7 @@ fun HomeScreen(
     onAdd: () -> Unit,
     onOpenSub: (Long) -> Unit,
     onMenu: (HomeMenuItem) -> Unit,
+    onCloudBackup: () -> Unit,
     viewModel: HomeViewModel = viewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -108,8 +111,11 @@ fun HomeScreen(
     ) { padding ->
         when {
             !state.loaded -> Box(Modifier.fillMaxSize().padding(padding))
-            state.empty -> EmptyState(onAdd, Modifier.padding(padding))
-            else -> HomeList(state, onOpenSub, padding)
+            state.empty -> Column(Modifier.padding(padding)) {
+                CloudHintRow(state, onCloudBackup)
+                EmptyState(onAdd, Modifier)
+            }
+            else -> HomeList(state, onOpenSub, onCloudBackup, padding)
         }
     }
 }
@@ -163,7 +169,7 @@ private fun EmptyState(onAdd: () -> Unit, modifier: Modifier) {
 }
 
 @Composable
-private fun HomeList(state: HomeState, onOpenSub: (Long) -> Unit, padding: PaddingValues) {
+private fun HomeList(state: HomeState, onOpenSub: (Long) -> Unit, onCloudBackup: () -> Unit, padding: PaddingValues) {
     val money = rememberMoneyFormat(state.currencyCode)
     val dates = rememberDateFormats()
     LazyColumn(
@@ -174,6 +180,7 @@ private fun HomeList(state: HomeState, onOpenSub: (Long) -> Unit, padding: Paddi
         ),
     ) {
         if (state.notificationsBlocked) item(key = "hint") { NotificationsHint() }
+        if (state.cloudHint != null) item(key = "cloud-hint") { CloudHintRow(state, onCloudBackup) }
         state.totals?.let { totals -> item(key = "totals") { TotalsBlock(totals, money) } }
         if (state.cancelSoon.isNotEmpty()) {
             item(key = "soon-header") { SectionHeader(stringResource(R.string.section_cancel_soon)) }
@@ -207,6 +214,29 @@ private fun NotificationsHint() {
         Icon(Icons.Outlined.NotificationsOff, contentDescription = null, tint = c.body, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(8.dp))
         Text(stringResource(R.string.notifications_blocked), style = MaterialTheme.typography.bodySmall, color = c.body)
+    }
+}
+
+@Composable
+private fun CloudHintRow(state: HomeState, onClick: () -> Unit) {
+    val text = when (state.cloudHint ?: return) {
+        CloudHint.UNFINISHED -> stringResource(R.string.cloud_unfinished)
+        CloudHint.SIGN_IN_AGAIN -> stringResource(R.string.cloud_sign_in_again, state.cloudService)
+        CloudHint.STORAGE_FULL -> stringResource(R.string.cloud_full, state.cloudService)
+        CloudHint.OVERDUE -> stringResource(R.string.cloud_overdue)
+    }
+    val c = clearColors
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .heightIn(min = 48.dp)
+            .padding(horizontal = 20.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(Icons.Outlined.CloudOff, contentDescription = null, tint = c.body, modifier = Modifier.size(18.dp))
+        Spacer(Modifier.width(8.dp))
+        Text(text, style = MaterialTheme.typography.bodySmall, color = c.body)
     }
 }
 

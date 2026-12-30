@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cloud_title">Kopia w chmurze</string>
+    <string name="cloud_intro">clearsubs tworzy kopię po każdej zmianie, szyfrowaną Twoim hasłem. Usługa nie może odczytać Twoich danych.</string>
+    <string name="cloud_recommended">Polecane, serwery w Niemczech</string>
+    <string name="cloud_connect">Połącz</string>
+    <string name="cloud_koofr_access">Koofr nie pozwala ograniczyć dostępu do jednego folderu, więc logowanie obejmuje wszystkie Twoje pliki. clearsubs używa tylko folderu „clearsubs”.</string>
+    <string name="cloud_found_title">Znaleziono kopie</string>
+    <string name="cloud_found_text">Nic nie zostanie wysłane, dopóki nie wybierzesz.</string>
+    <string name="cloud_restore">Przywróć kopię</string>
+    <string name="cloud_continue">Kontynuuj z danymi z tego telefonu</string>
+    <string name="cloud_password">Hasło kopii</string>
+    <string name="cloud_password_repeat">Powtórz hasło</string>
+    <string name="cloud_password_warning">Bez tego hasła nie da się przywrócić kopii. Nie możemy go zresetować.</string>
+    <string name="cloud_password_short">Co najmniej 8 znaków</string>
+    <string name="cloud_password_differs">Hasła nie są takie same</string>
+    <string name="cloud_password_show">Pokaż hasło</string>
+    <string name="cloud_password_hide">Ukryj hasło</string>
+    <string name="cloud_set_password">Ustaw hasło kopii</string>
+    <string name="cloud_last">Ostatnia kopia: %1$s</string>
+    <string name="cloud_never">Brak kopii</string>
+    <string name="cloud_save_now">Utwórz kopię teraz</string>
+    <string name="cloud_saved">Kopia utworzona.</string>
+    <string name="cloud_change_password">Zmień hasło kopii</string>
+    <string name="cloud_change_password_text">Dotyczy nowych kopii. Starsze zachowują stare hasło.</string>
+    <string name="cloud_disconnect">Odłącz</string>
+    <string name="cloud_disconnect_text">Ten telefon zapomni logowanie i hasło. Kopie w chmurze pozostaną.</string>
+    <string name="cloud_this_phone">Ten telefon</string>
+    <string name="cloud_other_phone">Inny telefon</string>
+    <string name="cloud_delete">Usuń kopię</string>
+    <string name="cloud_delete_text">Usunąć kopię z %1$s? Tego nie można cofnąć.</string>
+    <string name="cloud_no_backups">Nie ma jeszcze żadnej kopii.</string>
+    <string name="cloud_wrong_password">Błędne hasło lub uszkodzony plik.</string>
+    <string name="cloud_no_answer">%1$s nie odpowiada. clearsubs spróbuje później.</string>
+    <string name="cloud_sign_in_again">Kopie wstrzymane: zaloguj się ponownie w %1$s</string>
+    <string name="cloud_full">Kopie wstrzymane: brak miejsca w %1$s</string>
+    <string name="cloud_overdue">Ostatnie zmiany od kilku dni nie mają kopii</string>
+    <string name="cloud_unfinished">Kopia w chmurze nie jest w pełni skonfigurowana</string>
+    <string name="cloud_not_connected">Nie udało się połączyć. Spróbuj ponownie.</string>
+</resources>

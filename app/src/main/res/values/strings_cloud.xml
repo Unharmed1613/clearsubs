@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cloud_title">Cloud backup</string>
+    <string name="cloud_intro">clearsubs backs up after every change, encrypted with your password. The service cannot read your data.</string>
+    <string name="cloud_recommended">Recommended, servers in Germany</string>
+    <string name="cloud_connect">Connect</string>
+    <string name="cloud_koofr_access">Koofr cannot limit access to one folder. The sign-in therefore covers all your files. clearsubs only uses the folder “clearsubs”.</string>
+    <string name="cloud_found_title">Backups found</string>
+    <string name="cloud_found_text">Nothing is uploaded until you choose.</string>
+    <string name="cloud_restore">Restore a backup</string>
+    <string name="cloud_continue">Continue with the data on this phone</string>
+    <string name="cloud_password">Backup password</string>
+    <string name="cloud_password_repeat">Repeat password</string>
+    <string name="cloud_password_warning">Without this password your backup cannot be restored. We cannot reset it.</string>
+    <string name="cloud_password_short">At least 8 characters</string>
+    <string name="cloud_password_differs">The passwords do not match</string>
+    <string name="cloud_password_show">Show password</string>
+    <string name="cloud_password_hide">Hide password</string>
+    <string name="cloud_set_password">Set backup password</string>
+    <string name="cloud_last">Last backup: %1$s</string>
+    <string name="cloud_never">No backup yet</string>
+    <string name="cloud_save_now">Back up now</string>
+    <string name="cloud_saved">Backed up.</string>
+    <string name="cloud_change_password">Change backup password</string>
+    <string name="cloud_change_password_text">Applies to new backups. Older backups keep their old password.</string>
+    <string name="cloud_disconnect">Disconnect</string>
+    <string name="cloud_disconnect_text">This phone forgets the sign-in and the password. The backups in the cloud stay.</string>
+    <string name="cloud_this_phone">This phone</string>
+    <string name="cloud_other_phone">Another phone</string>
+    <string name="cloud_delete">Delete backup</string>
+    <string name="cloud_delete_text">Delete this backup from %1$s? This cannot be undone.</string>
+    <string name="cloud_no_backups">There is no backup yet.</string>
+    <string name="cloud_wrong_password">Wrong password, or the file is damaged.</string>
+    <string name="cloud_no_answer">%1$s does not answer. clearsubs tries again later.</string>
+    <string name="cloud_sign_in_again">Cloud backup paused: please sign in to %1$s again</string>
+    <string name="cloud_full">Cloud backup paused: %1$s is full</string>
+    <string name="cloud_overdue">Your latest changes have not been backed up for days</string>
+    <string name="cloud_unfinished">Cloud backup is not set up completely</string>
+    <string name="cloud_not_connected">Could not connect. Please try again.</string>
+</resources>

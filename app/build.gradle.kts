@@ -25,6 +25,7 @@ android {
         targetSdk = 36
         versionCode = 2
         versionName = "1.0.1"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     signingConfigs {
@@ -49,6 +50,12 @@ android {
                 keyPassword = p.getProperty("keyPassword")
             }
         }
+    }
+
+    // The fake cloud serves unit tests and screen tests.
+    sourceSets {
+        getByName("test").kotlin.srcDir("src/sharedTest/java")
+        getByName("androidTest").kotlin.srcDir("src/sharedTest/java")
     }
 
     buildTypes {
@@ -114,6 +121,12 @@ dependencies {
     implementation(libs.play.services.auth)
 
     testImplementation(libs.junit)
+
+    // Screen tests on a device: assembleDebugAndroidTest, then am instrument.
+    androidTestImplementation(platform(libs.compose.bom))
+    androidTestImplementation(libs.compose.ui.test.junit4)
+    androidTestImplementation(libs.androidx.test.runner)
+    debugImplementation(libs.compose.ui.test.manifest)
 }
 
 // Copy the Play Store app bundle to playStore.bundleDir from local.properties, else to apk/,

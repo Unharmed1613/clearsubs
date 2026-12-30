@@ -2,16 +2,22 @@ package eu.clearsubs.app.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import eu.clearsubs.app.cloud.CloudBackup
+import eu.clearsubs.app.cloud.CloudConfig
+import eu.clearsubs.app.cloud.signInOutcome
 import eu.clearsubs.app.core.Span
 import eu.clearsubs.app.core.SpanUnit
 import eu.clearsubs.app.info.InfoScreen
 import eu.clearsubs.app.info.ThisApp
 import eu.clearsubs.app.ui.archive.ArchiveScreen
+import eu.clearsubs.app.ui.cloud.CloudScreen
 import eu.clearsubs.app.ui.detail.DetailScreen
 import eu.clearsubs.app.ui.edit.EditScreen
 import eu.clearsubs.app.ui.home.HomeMenuItem
@@ -68,6 +74,8 @@ sealed interface Route {
 
     @Serializable data object Categories : Route
 
+    @Serializable data object CloudBackup : Route
+
     /** Version and license. */
     @Serializable data object Info : Route
 }
@@ -92,12 +100,19 @@ fun ClearSubsNavHost(
             onOpenSubHandled()
         }
     }
+    // Back from the browser: the screen shows how the sign-in ended.
+    val signedIn by signInOutcome.collectAsStateWithLifecycle()
+    LaunchedEffect(signedIn) {
+        if (signedIn != null) navController.navigate(Route.CloudBackup) { launchSingleTop = true }
+    }
+    val openCloudBackup: () -> Unit = { navController.navigate(Route.CloudBackup) { launchSingleTop = true } }
     val back: () -> Unit = { navController.popBackStack() }
     NavHost(navController = navController, startDestination = Route.Home) {
         composable<Route.Home> {
             HomeScreen(
                 onAdd = { navController.navigate(Route.Templates) },
                 onOpenSub = { navController.navigate(Route.Detail(it)) },
+                onCloudBackup = openCloudBackup,
                 onMenu = { item ->
                     navController.navigate(
                         when (item) {
@@ -148,8 +163,10 @@ fun ClearSubsNavHost(
                 initialAction = entry.toRoute<Route.Settings>().settingsAction(),
                 onBack = back,
                 onCategories = { navController.navigate(Route.Categories) },
+                onCloudBackup = openCloudBackup.takeIf { CloudConfig.REGISTERED.services.isNotEmpty() || CloudBackup.instance != null },
             )
         }
+        composable<Route.CloudBackup> { CloudScreen(onBack = back) }
         composable<Route.Categories> { CategoriesScreen(onBack = back) }
         composable<Route.Info> { InfoScreen(ThisApp, onBack = back) }
     }
