@@ -242,6 +242,8 @@
     <string name="export_csv_hint_abo">Satu baris per Sub, untuk dilihat di spreadsheet</string>
     <string name="import_json">Impor JSON</string>
     <string name="import_json_hint">Mengganti semua data dengan hasil ekspor JSON</string>
+    <string name="restore_previous">Kembalikan data sebelumnya</string>
+    <string name="restore_previous_hint">Seperti sebelum impor terakhir, %1$s</string>
     <string-array name="csv_header">
         <item>Nama</item>
         <item>Kategori</item>

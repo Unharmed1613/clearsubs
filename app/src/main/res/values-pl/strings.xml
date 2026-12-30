@@ -261,6 +261,8 @@
     <string name="export_csv_hint_abo">Jeden wiersz na Sub, do przeglądania w arkuszu</string>
     <string name="import_json">Import JSON</string>
     <string name="import_json_hint">Zastępuje wszystkie dane eksportem JSON</string>
+    <string name="restore_previous">Przywróć poprzednie dane</string>
+    <string name="restore_previous_hint">Stan sprzed ostatniego importu, %1$s</string>
     <string-array name="csv_header">
         <item>Nazwa</item>
         <item>Kategoria</item>

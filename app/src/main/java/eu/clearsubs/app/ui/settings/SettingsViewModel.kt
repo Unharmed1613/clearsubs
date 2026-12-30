@@ -10,14 +10,17 @@ import eu.clearsubs.app.R
 import eu.clearsubs.app.core.DecodeResult
 import eu.clearsubs.app.core.Span
 import eu.clearsubs.app.core.SpanUnit
+import eu.clearsubs.app.core.decodeExport
 import eu.clearsubs.app.data.Backup
 import eu.clearsubs.app.data.ImportResult
 import eu.clearsubs.app.data.RoomBackupSink
 import eu.clearsubs.app.data.Settings
 import eu.clearsubs.app.data.SubsDb
 import eu.clearsubs.app.data.SubsRepository
+import eu.clearsubs.app.data.safetyCopy
 import eu.clearsubs.app.reminders.Reminders
 import eu.clearsubs.app.ui.categoryNameRes
+import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
 import java.util.Currency
@@ -43,7 +46,7 @@ data class SettingsState(
 )
 
 /** A file the user picked for import, checked but not imported yet. */
-data class PendingImport(val uri: Uri, val subCount: Int)
+data class PendingImport(val text: String, val subCount: Int)
 
 /** Results of export and import, shown once. */
 sealed interface FileMessage {
@@ -70,7 +73,8 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     private val db = SubsDb.shared(application)
     private val repository = SubsRepository(db)
     private val settings = Settings(application)
-    private val backup = Backup(application.contentResolver, repository, settings, RoomBackupSink(db, settings))
+    private val safetyCopy = safetyCopy(application)
+    private val backup = Backup(application.contentResolver, repository, settings, RoomBackupSink(db, settings), safetyCopy)
 
     val state: StateFlow<SettingsState> = combine(
         settings.chosenCurrencyCode,
@@ -91,6 +95,14 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
 
     private val _message = MutableStateFlow<FileMessage?>(null)
     val message: StateFlow<FileMessage?> = _message.asStateFlow()
+
+    private val _previousSavedAt = MutableStateFlow<Instant?>(null)
+    /** When the data from before the last import was kept; null if there is none. */
+    val previousSavedAt: StateFlow<Instant?> = _previousSavedAt.asStateFlow()
+
+    init {
+        refreshPrevious()
+    }
 
     private val app get() = getApplication<Application>()
     private val locale get() = app.resources.configuration.locales[0]
@@ -147,15 +159,20 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     }
 
     /** Reads the picked file without changing anything, then asks before replacing (spec). */
-    fun pickedImport(uri: Uri) {
+    fun pickedImport(uri: Uri) = offer { backup.read(uri) }
+
+    /** The same question as for a picked file, for the data kept before the last import. */
+    fun restorePrevious() = offer { withContext(Dispatchers.IO) { checkNotNull(safetyCopy.read()) } }
+
+    private fun offer(read: suspend () -> String) {
         if (_busy.value) return
         _busy.value = true
         viewModelScope.launch {
-            val result = runCatching { backup.peek(uri) }
+            val result = runCatching { read().let { it to decodeExport(it) } }
             _busy.value = false
-            result.onSuccess { decoded ->
+            result.onSuccess { (text, decoded) ->
                 when (decoded) {
-                    is DecodeResult.Ok -> _pendingImport.value = PendingImport(uri, decoded.file.subs.size)
+                    is DecodeResult.Ok -> _pendingImport.value = PendingImport(text, decoded.file.subs.size)
                     is DecodeResult.UnsupportedVersion -> _message.value = FileMessage.TooNew(decoded.found)
                     is DecodeResult.Malformed -> _message.value = FileMessage.NotABackup
                 }
@@ -168,7 +185,8 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         _pendingImport.value = null
         _busy.value = true
         viewModelScope.launch {
-            val result = runCatching { backup.import(pending.uri) }
+            val result = runCatching { backup.importText(pending.text) }
+            refreshPrevious()
             _busy.value = false
             _message.value = result.fold(
                 onSuccess = { imported ->
@@ -193,6 +211,10 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
 
     fun messageShown() {
         _message.update { null }
+    }
+
+    private fun refreshPrevious() {
+        viewModelScope.launch { _previousSavedAt.value = withContext(Dispatchers.IO) { safetyCopy.savedAt() } }
     }
 
     private fun file(block: suspend () -> Unit) {

@@ -9,13 +9,17 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.lifecycleScope
 import eu.clearsubs.app.data.Settings
+import eu.clearsubs.app.data.safetyCopy
 import eu.clearsubs.app.reminders.Reminders
 import eu.clearsubs.app.ui.LocalUseAbo
 import eu.clearsubs.app.ui.Wording
 import eu.clearsubs.app.ui.ClearSubsNavHost
 import eu.clearsubs.app.ui.theme.ClearSubsTheme
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     /** A Sub to open because its Reminder was tapped; null once shown. */
@@ -27,6 +31,8 @@ class MainActivity : ComponentActivity() {
         // After a configuration change the screens are restored; the extra was handled already.
         if (savedInstanceState == null) handleIntent(intent)
         Reminders.onAppStart(this)
+        val previous = safetyCopy(applicationContext)
+        lifecycleScope.launch(Dispatchers.IO) { previous.dropIfOld() }
         val useAboSetting = Settings(this).useAbo
         setContent {
             val subId by openSubId.collectAsStateWithLifecycle()

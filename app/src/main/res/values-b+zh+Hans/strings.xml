@@ -243,6 +243,8 @@
     <string name="export_csv_hint_abo">每个订阅一行，可在电子表格中查看</string>
     <string name="import_json">导入 JSON</string>
     <string name="import_json_hint">用 JSON 导出文件替换所有数据</string>
+    <string name="restore_previous">恢复之前的数据</string>
+    <string name="restore_previous_hint">上次导入之前的状态，%1$s</string>
     <string-array name="csv_header">
         <item>名称</item>
         <item>分类</item>

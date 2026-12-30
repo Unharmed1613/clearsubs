@@ -249,6 +249,8 @@
     <string name="export_csv_hint_abo">हर सब्सक्रिप्शन की एक पंक्ति, स्प्रेडशीट में देखने के लिए</string>
     <string name="import_json">JSON आयात करें</string>
     <string name="import_json_hint">सारे डेटा को JSON निर्यात से बदल देता है</string>
+    <string name="restore_previous">पिछला डेटा वापस लाएँ</string>
+    <string name="restore_previous_hint">पिछले इम्पोर्ट से पहले जैसा था, %1$s</string>
     <string-array name="csv_header">
         <item>नाम</item>
         <item>श्रेणी</item>

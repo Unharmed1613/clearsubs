@@ -261,6 +261,8 @@
     <string name="export_csv_hint_abo">Ena vrstica na Sub, za ogled v preglednici</string>
     <string name="import_json">Uvozi JSON</string>
     <string name="import_json_hint">Vse podatke zamenja z izvozom JSON</string>
+    <string name="restore_previous">Povrni prejšnje podatke</string>
+    <string name="restore_previous_hint">Kot pred zadnjim uvozom, %1$s</string>
     <string-array name="csv_header">
         <item>Ime</item>
         <item>Kategorija</item>

@@ -255,6 +255,8 @@
     <string name="export_csv_hint_abo">Una fila por Sub, para verla en una hoja de cálculo</string>
     <string name="import_json">Importar JSON</string>
     <string name="import_json_hint">Sustituye todos los datos por una exportación JSON</string>
+    <string name="restore_previous">Recuperar los datos anteriores</string>
+    <string name="restore_previous_hint">Como estaban antes de la última importación, %1$s</string>
     <string-array name="csv_header">
         <item>Nombre</item>
         <item>Categoría</item>

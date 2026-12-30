@@ -10,12 +10,18 @@ import eu.clearsubs.app.core.SpanUnit
 import eu.clearsubs.app.core.TrialOutcome
 import eu.clearsubs.app.core.decodeExport
 import eu.clearsubs.app.core.encodeExport
+import java.io.File
+import java.io.IOException
 import java.math.BigDecimal
+import java.time.Instant
 import java.time.LocalDate
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
+import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.TemporaryFolder
 
 class BackupTest {
     private val d = LocalDate.of(2027, 1, 15)
@@ -100,5 +106,37 @@ class BackupTest {
     @Test fun `file names carry the date`() {
         assertEquals("clearsubs-2026-12-21.json", backupFileName(LocalDate.of(2026, 12, 21)))
         assertEquals("clearsubs-2026-12-21.csv", csvFileName(LocalDate.of(2026, 12, 21)))
+    }
+
+    @get:Rule val folder = TemporaryFolder()
+
+    private fun safetyCopy(file: File = File(folder.root, "before-import.json")) =
+        SafetyCopy(file) { Instant.parse("2027-01-15T10:00:00Z") }
+
+    private fun goodText() = encodeExport(buildExport(listOf(minimal), categories, settings))
+
+    @Test fun `the current data is copied before an import replaces it`() = runBlocking {
+        val copy = safetyCopy()
+        val sink = FakeSink()
+        assertEquals(ImportResult.Imported(1), importSafely(goodText(), { "current" }, copy, sink, d))
+        assertEquals("current", copy.read())
+        assertEquals(1, sink.calls)
+    }
+
+    @Test fun `without a copy nothing is replaced`() {
+        // The folder the copy would go into is a file, so it cannot be written.
+        val unwritable = safetyCopy(File(folder.newFile("taken"), "before-import.json"))
+        val sink = FakeSink()
+        assertThrows(IOException::class.java) {
+            runBlocking { importSafely(goodText(), { "current" }, unwritable, sink, d) }
+        }
+        assertEquals(0, sink.calls)
+    }
+
+    @Test fun `a broken file leaves the earlier copy alone`() = runBlocking {
+        val copy = safetyCopy()
+        copy.save("earlier")
+        assertTrue(importSafely("{ nope", { "current" }, copy, FakeSink(), d) is ImportResult.Malformed)
+        assertEquals("earlier", copy.read())
     }
 }

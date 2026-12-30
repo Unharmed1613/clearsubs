@@ -273,6 +273,8 @@
     <string name="export_csv_hint_abo">صف لكل اشتراك، للاطلاع في جدول بيانات</string>
     <string name="import_json">استيراد JSON</string>
     <string name="import_json_hint">يستبدل كل البيانات بملف JSON مُصدَّر</string>
+    <string name="restore_previous">استرجاع البيانات السابقة</string>
+    <string name="restore_previous_hint">كما كانت قبل آخر استيراد، %1$s</string>
     <string-array name="csv_header">
         <item>الاسم</item>
         <item>الفئة</item>

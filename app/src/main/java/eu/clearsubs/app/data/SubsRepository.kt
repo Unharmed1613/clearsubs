@@ -27,6 +27,11 @@ class SubsRepository(private val db: SubsDb) {
 
     suspend fun allSubs(): List<Sub> = assemble(dao.allSubs(), dao.allPrices())
 
+    /** Subs and categories of one moment: no save can slip in between the two reads. */
+    suspend fun snapshot(): Pair<List<Sub>, List<Category>> = db.withTransaction {
+        allSubs() to dao.allCategories().map { it.toDomain() }
+    }
+
     suspend fun sub(id: Long): Sub? = dao.sub(id)?.let { it.toDomain(dao.pricesOf(id)) }
 
     /**

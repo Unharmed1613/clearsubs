@@ -248,6 +248,8 @@
     <string name="export_csv_hint_abo">Eén regel per Sub, om in een spreadsheet te bekijken</string>
     <string name="import_json">JSON importeren</string>
     <string name="import_json_hint">Vervangt alle gegevens door een JSON-export</string>
+    <string name="restore_previous">Vorige gegevens terughalen</string>
+    <string name="restore_previous_hint">Zoals vóór de laatste import, %1$s</string>
     <string-array name="csv_header">
         <item>Naam</item>
         <item>Categorie</item>

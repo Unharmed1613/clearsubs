@@ -249,6 +249,8 @@
     <string name="export_csv_hint_abo">Her Sub için bir satır, tabloda bakmak için</string>
     <string name="import_json">JSON içe aktar</string>
     <string name="import_json_hint">Tüm verileri bir JSON dışa aktarımıyla değiştirir</string>
+    <string name="restore_previous">Önceki verileri geri getir</string>
+    <string name="restore_previous_hint">Son içe aktarmadan önceki hâli, %1$s</string>
     <string-array name="csv_header">
         <item>Ad</item>
         <item>Kategori</item>

@@ -250,6 +250,8 @@
     <string name="export_csv_hint_abo">One row per Sub, to look at in a spreadsheet</string>
     <string name="import_json">Import JSON</string>
     <string name="import_json_hint">Replaces all data with a JSON export</string>
+    <string name="restore_previous">Bring back the previous data</string>
+    <string name="restore_previous_hint">As it was before the last import, %1$s</string>
     <string-array name="csv_header">
         <item>Name</item>
         <item>Category</item>

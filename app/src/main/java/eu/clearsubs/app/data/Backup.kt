@@ -14,6 +14,8 @@ import java.time.LocalDate
 import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 /** Suggested file names for the Android file dialog. */
@@ -49,6 +51,21 @@ suspend fun importBackup(text: String, sink: BackupSink, today: LocalDate): Impo
     is DecodeResult.Malformed -> ImportResult.Malformed(result.message)
 }
 
+/**
+ * Like [importBackup], but first keeps [current] in [copy]. If that fails nothing is replaced; a file
+ * that cannot be imported leaves the earlier copy alone.
+ */
+suspend fun importSafely(
+    text: String,
+    current: suspend () -> String,
+    copy: SafetyCopy,
+    sink: BackupSink,
+    today: LocalDate,
+): ImportResult {
+    if (decodeExport(text) is DecodeResult.Ok) copy.save(current())
+    return importBackup(text, sink, today)
+}
+
 /** Writes the imported file into Room in one transaction, then the settings. */
 class RoomBackupSink(private val db: SubsDb, private val settings: Settings) : BackupSink {
     override suspend fun replaceAll(file: ExportFile) {
@@ -77,10 +94,22 @@ class Backup(
     private val repository: SubsRepository,
     private val settings: Settings,
     private val sink: BackupSink,
+    private val safetyCopy: SafetyCopy,
 ) {
-    suspend fun exportJson(uri: Uri) {
-        val text = encodeExport(buildExport(repository.allSubs(), repository.categories.first(), currentSettings()))
-        write(uri, text)
+    suspend fun exportJson(uri: Uri) = write(uri, exportText())
+
+    /** Everything as the text of an export file. */
+    suspend fun exportText(): String = lock.withLock { currentText() }
+
+    /** Replaces all data with [text], keeping what was there before in the safety copy. */
+    suspend fun importText(text: String): ImportResult = lock.withLock {
+        withContext(Dispatchers.IO) { importSafely(text, { currentText() }, safetyCopy, sink, LocalDate.now()) }
+    }
+
+    /** Only with [lock] held: a [Mutex] cannot be locked twice. */
+    private suspend fun currentText(): String {
+        val (subs, categories) = repository.snapshot()
+        return encodeExport(buildExport(subs, categories, currentSettings()))
     }
 
     /**
@@ -109,11 +138,6 @@ class Backup(
         write(uri, text)
     }
 
-    /** Reads the file without changing anything, to show how many Subs it holds before asking to replace. */
-    suspend fun peek(uri: Uri): DecodeResult = decodeExport(read(uri))
-
-    suspend fun import(uri: Uri): ImportResult = importBackup(read(uri), sink, LocalDate.now())
-
     private suspend fun currentSettings() = ExportSettings(
         currency = settings.currencyCode.first(),
         reminderTime = settings.reminderTime.first().toString(),
@@ -126,8 +150,14 @@ class Backup(
         stream.use { it.write(text.toByteArray(Charsets.UTF_8)) }
     }
 
-    private suspend fun read(uri: Uri): String = withContext(Dispatchers.IO) {
+    /** Reads a picked file without changing anything. */
+    suspend fun read(uri: Uri): String = withContext(Dispatchers.IO) {
         val stream = resolver.openInputStream(uri) ?: error("Cannot open $uri for reading")
         stream.use { String(it.readBytes(), Charsets.UTF_8) }
+    }
+
+    private companion object {
+        /** Shared by every [Backup]: an export must not read halfway through an import. */
+        val lock = Mutex()
     }
 }

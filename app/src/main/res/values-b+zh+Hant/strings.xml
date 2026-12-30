@@ -243,6 +243,8 @@
     <string name="export_csv_hint_abo">每個訂閱一列，可在試算表中檢視</string>
     <string name="import_json">匯入 JSON</string>
     <string name="import_json_hint">以 JSON 匯出檔取代所有資料</string>
+    <string name="restore_previous">還原先前的資料</string>
+    <string name="restore_previous_hint">上次匯入之前的狀態，%1$s</string>
     <string-array name="csv_header">
         <item>名稱</item>
         <item>類別</item>

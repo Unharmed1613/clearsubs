@@ -249,6 +249,8 @@
     <string name="export_csv_hint_abo">Eine Zeile je Abo, zum Anschauen in einer Tabelle</string>
     <string name="import_json">Import JSON</string>
     <string name="import_json_hint">Ersetzt alle Daten durch einen JSON-Export</string>
+    <string name="restore_previous">Vorherigen Stand zurückholen</string>
+    <string name="restore_previous_hint">Wie vor dem letzten Import, %1$s</string>
     <string-array name="csv_header">
         <item>Name</item>
         <item>Kategorie</item>

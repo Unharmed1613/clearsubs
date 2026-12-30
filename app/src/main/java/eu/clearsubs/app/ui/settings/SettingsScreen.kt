@@ -73,8 +73,11 @@ import eu.clearsubs.app.ui.ClearTopBar
 import eu.clearsubs.app.ui.currencyFor
 import eu.clearsubs.app.ui.currentLocale
 import eu.clearsubs.app.ui.theme.clearColors
+import java.time.Instant
 import java.time.LocalTime
+import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 
 /** What the screen does right after opening, when reached from Export or Import in the home menu. */
 enum class SettingsAction { EXPORT, IMPORT }
@@ -91,6 +94,7 @@ fun SettingsScreen(
     val busy by viewModel.busy.collectAsStateWithLifecycle()
     val pending by viewModel.pendingImport.collectAsStateWithLifecycle()
     val message by viewModel.message.collectAsStateWithLifecycle()
+    val previousSavedAt by viewModel.previousSavedAt.collectAsStateWithLifecycle()
     val c = clearColors
     val snackbar = remember { SnackbarHostState() }
 
@@ -187,6 +191,14 @@ fun SettingsScreen(
                 NavRow(title = stringResource(R.string.export_json), value = stringResource(R.string.export_json_hint), onClick = startExport, enabled = !busy)
                 NavRow(title = stringResource(R.string.export_csv), value = subString(R.string.export_csv_hint), onClick = { exportCsv.launch(csvFileName()) }, enabled = !busy)
                 NavRow(title = stringResource(R.string.import_json), value = stringResource(R.string.import_json_hint), onClick = startImport, enabled = !busy)
+                previousSavedAt?.let { savedAt ->
+                    NavRow(
+                        title = stringResource(R.string.restore_previous),
+                        value = stringResource(R.string.restore_previous_hint, dateTimeText(savedAt)),
+                        onClick = viewModel::restorePrevious,
+                        enabled = !busy,
+                    )
+                }
             }
         }
     }
@@ -252,6 +264,16 @@ private fun timeText(time: LocalTime): String {
     val context = LocalContext.current
     val pattern = DateFormat.getBestDateTimePattern(locale, if (DateFormat.is24HourFormat(context)) "Hm" else "hm")
     return remember(time, pattern) { DateTimeFormatter.ofPattern(pattern, locale).format(time) }
+}
+
+@Composable
+private fun dateTimeText(instant: Instant): String {
+    val locale = currentLocale()
+    return remember(instant, locale) {
+        DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT)
+            .withLocale(locale)
+            .format(instant.atZone(ZoneId.systemDefault()))
+    }
 }
 
 @Composable

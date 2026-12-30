@@ -261,6 +261,8 @@
     <string name="export_csv_hint_abo">Строка на подписку, для просмотра в таблице</string>
     <string name="import_json">Импорт JSON</string>
     <string name="import_json_hint">Заменяет все данные экспортом JSON</string>
+    <string name="restore_previous">Вернуть прежние данные</string>
+    <string name="restore_previous_hint">Как было до последнего импорта, %1$s</string>
     <string-array name="csv_header">
         <item>Название</item>
         <item>Категория</item>
