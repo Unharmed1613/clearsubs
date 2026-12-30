@@ -10,6 +10,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
+import eu.clearsubs.app.cloud.finishSignIn
+import eu.clearsubs.app.cloud.watchForChanges
 import eu.clearsubs.app.data.Settings
 import eu.clearsubs.app.data.safetyCopy
 import eu.clearsubs.app.reminders.Reminders
@@ -31,6 +33,7 @@ class MainActivity : ComponentActivity() {
         // After a configuration change the screens are restored; the extra was handled already.
         if (savedInstanceState == null) handleIntent(intent)
         Reminders.onAppStart(this)
+        watchForChanges(this)
         val previous = safetyCopy(applicationContext)
         lifecycleScope.launch(Dispatchers.IO) { previous.dropIfOld() }
         val useAboSetting = Settings(this).useAbo
@@ -59,6 +62,12 @@ class MainActivity : ComponentActivity() {
     private fun handleIntent(intent: Intent?) {
         if (intent == null) return
         val fromHistory = intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
+        // Back from signing in to a cloud service; the address counts once.
+        intent.data?.takeIf { it.scheme == packageName && it.host == "oauth" }?.let { address ->
+            intent.data = null
+            if (!fromHistory) finishSignIn(this, address.toString())
+            return
+        }
         val id = intent.getLongExtra(EXTRA_SUB_ID, 0L)
         intent.removeExtra(EXTRA_SUB_ID)
         if (id > 0L && !fromHistory) openSubId.value = id

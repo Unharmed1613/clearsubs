@@ -1,5 +1,7 @@
 package eu.clearsubs.app.cloud
 
+import android.content.Context
+import androidx.annotation.VisibleForTesting
 import eu.clearsubs.app.core.DecodeResult
 import eu.clearsubs.app.core.decodeExport
 import eu.clearsubs.app.data.ImportResult
@@ -328,4 +330,15 @@ class CloudBackup(
 
     private fun printOf(text: String): String =
         Base64.getEncoder().encodeToString(MessageDigest.getInstance("SHA-256").digest(text.toByteArray(Charsets.UTF_8)))
+
+    companion object {
+        /** Tests put one without a network here. */
+        @VisibleForTesting
+        @Volatile internal var instance: CloudBackup? = null
+
+        /** The one of the process, so that every screen and the job see the same connection. */
+        fun shared(context: Context): CloudBackup = instance ?: synchronized(this) {
+            instance ?: createCloudBackup(context.applicationContext).also { instance = it }
+        }
+    }
 }
