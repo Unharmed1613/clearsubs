@@ -75,11 +75,11 @@ private fun HttpResponse.orFail(): HttpResponse {
 private val JSON = mapOf("Content-Type" to "application/json")
 private const val BYTES = "application/octet-stream"
 
-private fun jsonOf(text: String): JsonObject? = runCatching { Json.parseToJsonElement(text) as? JsonObject }.getOrNull()
+internal fun jsonOf(text: String): JsonObject? = runCatching { Json.parseToJsonElement(text) as? JsonObject }.getOrNull()
 
-private fun JsonElement?.field(name: String): JsonPrimitive? = (this as? JsonObject)?.get(name) as? JsonPrimitive
+internal fun JsonElement?.field(name: String): JsonPrimitive? = (this as? JsonObject)?.get(name) as? JsonPrimitive
 
-private fun JsonElement?.text(name: String): String? = field(name)?.contentOrNull
+internal fun JsonElement?.text(name: String): String? = field(name)?.contentOrNull
 
 private fun JsonElement?.flag(name: String): Boolean = field(name)?.booleanOrNull == true
 

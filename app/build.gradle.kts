@@ -110,6 +110,8 @@ dependencies {
     ksp(libs.room.compiler)
     implementation(libs.datastore.preferences)
     implementation(libs.kotlinx.serialization.json)
+    // Only for Google Drive: the grant for the hidden app folder.
+    implementation(libs.play.services.auth)
 
     testImplementation(libs.junit)
 }
