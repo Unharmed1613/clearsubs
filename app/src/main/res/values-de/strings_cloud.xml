@@ -37,4 +37,5 @@
     <string name="cloud_overdue">Deine letzten Änderungen sind seit Tagen nicht gesichert</string>
     <string name="cloud_unfinished">Cloud-Backup ist nicht fertig eingerichtet</string>
     <string name="cloud_not_connected">Verbinden hat nicht geklappt. Bitte versuch es noch einmal.</string>
+    <string name="cloud_retry">Noch einmal versuchen</string>
 </resources>

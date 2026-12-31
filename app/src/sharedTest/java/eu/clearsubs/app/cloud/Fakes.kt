@@ -26,6 +26,8 @@ class FakeCloud : Transport {
     var failUpload: Int? = null
     var loseAnswer = false
     var failDelete = false
+    @Volatile var failList = false
+    @Volatile var slowList = 0L
     var slow = 0L
     var onUpload: () -> Unit = {}
     private val running = AtomicInteger()
@@ -44,6 +46,8 @@ class FakeCloud : Transport {
         synchronized(this) { log += operation }
         return when (operation) {
             "list_folder" -> {
+                Thread.sleep(slowList)
+                if (failList) return HttpResponse(500)
                 val entries = files.keys.joinToString(",") { """{".tag":"file","name":"$it"}""" }
                 HttpResponse(200, """{"entries":[$entries],"has_more":false}""")
             }
@@ -74,8 +78,12 @@ class FakeCloud : Transport {
 
 class MemoryBlob : Blob {
     var bytes: ByteArray? = null
+    var full = false
     override fun read() = bytes
-    override fun write(bytes: ByteArray) { this.bytes = bytes }
+    override fun write(bytes: ByteArray) {
+        if (full) throw java.io.IOException("full")
+        this.bytes = bytes
+    }
 }
 
 object PlainSealer : Sealer {

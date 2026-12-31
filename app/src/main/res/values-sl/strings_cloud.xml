@@ -37,4 +37,5 @@
     <string name="cloud_overdue">Zadnje spremembe že več dni nimajo kopije</string>
     <string name="cloud_unfinished">Varnostna kopija v oblaku ni povsem nastavljena</string>
     <string name="cloud_not_connected">Povezave ni bilo mogoče vzpostaviti. Poskusite znova.</string>
+    <string name="cloud_retry">Poskusi znova</string>
 </resources>

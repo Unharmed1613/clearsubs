@@ -143,6 +143,27 @@ class CloudScreenTest {
         rule.onNodeWithTag("confirm").assertIsNotEnabled()
     }
 
+    @Test fun aListThatCannotBeReadOffersNoNewPassword() {
+        backupFromBefore()
+        cloud.failList = true
+        show()
+        await(text(R.string.cloud_retry))
+        rule.onNodeWithText(text(R.string.cloud_set_password)).assertDoesNotExist()
+        rule.onNodeWithText(text(R.string.cloud_disconnect)).assertIsDisplayed()
+        cloud.failList = false
+        rule.onNodeWithText(text(R.string.cloud_retry)).performClick()
+        await(text(R.string.cloud_found_title))
+    }
+
+    @Test fun whileStillLookingTheConnectionCanBeDropped() {
+        connect()
+        cloud.slowList = 6_000
+        show()
+        rule.onNodeWithText(text(R.string.cloud_disconnect)).performClick()
+        rule.onNodeWithTag("confirm").performClick()
+        rule.waitUntil(3_000) { backup.link.value == null }
+    }
+
     @Test fun aServiceWithoutRegistrationAndGoogleWithoutPlayServicesAreNotShown() {
         show()
         rule.onNodeWithText("Dropbox").assertIsDisplayed()

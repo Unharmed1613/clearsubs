@@ -37,4 +37,5 @@
     <string name="cloud_overdue">لم تُحفظ نسخة من تغييراتك الأخيرة منذ أيام</string>
     <string name="cloud_unfinished">لم يكتمل إعداد النسخ الاحتياطي السحابي</string>
     <string name="cloud_not_connected">تعذّر الربط. يرجى المحاولة مرة أخرى.</string>
+    <string name="cloud_retry">أعد المحاولة</string>
 </resources>

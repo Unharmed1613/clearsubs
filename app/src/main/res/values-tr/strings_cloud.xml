@@ -37,4 +37,5 @@
     <string name="cloud_overdue">Son değişiklikleriniz günlerdir yedeklenmedi</string>
     <string name="cloud_unfinished">Bulut yedeği kurulumu tamamlanmadı</string>
     <string name="cloud_not_connected">Bağlanılamadı. Lütfen yeniden deneyin.</string>
+    <string name="cloud_retry">Yeniden dene</string>
 </resources>

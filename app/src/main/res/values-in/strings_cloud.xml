@@ -37,4 +37,5 @@
     <string name="cloud_overdue">Perubahan terbaru Anda belum dicadangkan selama berhari-hari</string>
     <string name="cloud_unfinished">Cadangan cloud belum selesai disiapkan</string>
     <string name="cloud_not_connected">Tidak dapat menghubungkan. Silakan coba lagi.</string>
+    <string name="cloud_retry">Coba lagi</string>
 </resources>

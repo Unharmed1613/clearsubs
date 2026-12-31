@@ -37,4 +37,5 @@
     <string name="cloud_overdue">Le ultime modifiche non hanno un backup da giorni</string>
     <string name="cloud_unfinished">Il backup nel cloud non è configurato del tutto</string>
     <string name="cloud_not_connected">Collegamento non riuscito. Riprova.</string>
+    <string name="cloud_retry">Riprova</string>
 </resources>

@@ -59,6 +59,40 @@ class CloudBackupTest {
 
     private suspend fun opened(password: String? = null) = backup.open(newest(), password)
 
+    @Test fun `a first save that fails is planned again`() = runBlocking<Unit> {
+        connect()
+        cloud.offline = true
+        assertEquals(SaveResult.FAILED, backup.startWith("first-password"))
+        assertEquals(1, scheduled.get())
+    }
+
+    @Test fun `a manual save that finds the service full is planned again`() = runBlocking<Unit> {
+        setUp()
+        val before = scheduled.get()
+        cloud.failUpload = 507
+        later()
+        backup.save(always = true)
+        assertEquals(before + 1, scheduled.get())
+    }
+
+    @Test fun `the job's own attempt plans nothing, the system repeats it`() = runBlocking<Unit> {
+        setUp()
+        val before = scheduled.get()
+        data.text = export("Pool")
+        cloud.failUpload = 500
+        later()
+        assertEquals(SaveResult.FAILED, backup.save())
+        assertEquals(before, scheduled.get())
+    }
+
+    @Test fun `a password that cannot be kept is not reported as saved`() = runBlocking<Unit> {
+        setUp()
+        blob.full = true
+        later()
+        assertEquals(SaveResult.FAILED, backup.changePassword("second-password"))
+        assertEquals(1, cloud.files.size)
+    }
+
     @Test fun `nothing is uploaded before a password is set`() = runBlocking<Unit> {
         assertEquals(true, connect())
         backup.changed()

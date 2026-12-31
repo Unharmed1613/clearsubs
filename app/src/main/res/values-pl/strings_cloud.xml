@@ -37,4 +37,5 @@
     <string name="cloud_overdue">Ostatnie zmiany od kilku dni nie mają kopii</string>
     <string name="cloud_unfinished">Kopia w chmurze nie jest w pełni skonfigurowana</string>
     <string name="cloud_not_connected">Nie udało się połączyć. Spróbuj ponownie.</string>
+    <string name="cloud_retry">Spróbuj ponownie</string>
 </resources>

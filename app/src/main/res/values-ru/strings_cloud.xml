@@ -37,4 +37,5 @@
     <string name="cloud_overdue">Последние изменения не сохранены уже несколько дней</string>
     <string name="cloud_unfinished">Резервное копирование настроено не полностью</string>
     <string name="cloud_not_connected">Не удалось подключиться. Повторите попытку.</string>
+    <string name="cloud_retry">Повторить</string>
 </resources>

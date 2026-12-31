@@ -37,4 +37,5 @@
     <string name="cloud_overdue">最近的變更已好幾天沒有備份</string>
     <string name="cloud_unfinished">雲端備份尚未設定完成</string>
     <string name="cloud_not_connected">連結失敗，請再試一次。</string>
+    <string name="cloud_retry">再試一次</string>
 </resources>

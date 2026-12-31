@@ -127,7 +127,7 @@ fun CloudScreen(onBack: () -> Unit, viewModel: CloudViewModel = viewModel()) {
             val current = link
             when {
                 current == null -> NotConnected(viewModel)
-                current.key == null -> SetUp(viewModel)
+                current.key == null -> SetUp(viewModel, current)
                 else -> Connected(viewModel, current)
             }
         }
@@ -157,10 +157,21 @@ private fun NotConnected(viewModel: CloudViewModel) {
 }
 
 @Composable
-private fun SetUp(viewModel: CloudViewModel) {
+private fun SetUp(viewModel: CloudViewModel, link: CloudLink) {
     val found = viewModel.found
-    if (found == null) return
-    if (found.isNotEmpty() && !viewModel.keepData) {
+    if (found == null) {
+        if (viewModel.lookFailed) {
+            Text(
+                stringResource(R.string.cloud_no_answer, link.service.title),
+                style = MaterialTheme.typography.bodyMedium,
+                color = clearColors.error,
+                modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
+            )
+            Group { NavRow(stringResource(R.string.cloud_retry), null, onClick = viewModel::look) }
+        } else {
+            LinearProgressIndicator(Modifier.fillMaxWidth())
+        }
+    } else if (found.isNotEmpty() && !viewModel.keepData) {
         Heading(R.string.cloud_found_title, R.string.cloud_found_text)
         Group {
             NavRow(stringResource(R.string.cloud_restore), null, onClick = { viewModel.dialog = CloudDialog.Choose(found) }, enabled = !viewModel.busy)

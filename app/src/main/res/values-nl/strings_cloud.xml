@@ -37,4 +37,5 @@
     <string name="cloud_overdue">Je laatste wijzigingen zijn al dagen niet geback-upt</string>
     <string name="cloud_unfinished">De cloudback-up is nog niet volledig ingesteld</string>
     <string name="cloud_not_connected">Verbinden is niet gelukt. Probeer het opnieuw.</string>
+    <string name="cloud_retry">Opnieuw proberen</string>
 </resources>

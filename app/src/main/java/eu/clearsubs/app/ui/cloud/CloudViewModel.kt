@@ -18,6 +18,7 @@ import eu.clearsubs.app.cloud.SavedBackup
 import eu.clearsubs.app.data.ImportResult
 import java.io.IOException
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
@@ -70,9 +71,16 @@ class CloudViewModel(application: Application) : AndroidViewModel(application) {
 
     var message by mutableStateOf<CloudMessage?>(null)
 
-    /** Of a connection that still lacks a password: what is at the service already. Null: not looked yet. */
+    /** Of a connection that still lacks a password: what is at the service already. Null: not known. */
     var found by mutableStateOf<List<SavedBackup>?>(null)
         private set
+
+    /** The list could not be read, so nobody knows whether there is a backup to restore. */
+    var lookFailed by mutableStateOf(false)
+        private set
+
+    private var looking: Job? = null
+    private var lookedAt: String? = null
 
     /** The user went past the backups found, to keep the data on this phone. */
     var keepData by mutableStateOf(false)
@@ -116,12 +124,21 @@ class CloudViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     /** Looks for backups before a password is set: nothing is uploaded until the user has chosen. */
-    fun look() = work {
+    fun look() {
+        val connection = link.value?.id ?: return
+        // A rotation asks again for what is already known.
+        if (connection == lookedAt && (found != null || looking?.isActive == true)) return
+        if (connection != lookedAt) keepData = false
+        lookedAt = connection
         found = null
-        keepData = false
-        val backups = cloud.backups()
-        if (backups == null) message = CloudMessage.NoAnswer
-        found = backups.orEmpty()
+        lookFailed = false
+        looking?.cancel()
+        // Not through work(): it must not hold up the buttons, nor be dropped because one of them is busy.
+        looking = viewModelScope.launch {
+            val backups = cloud.backups()
+            lookFailed = backups == null
+            found = backups
+        }
     }
 
     fun setPassword(password: String) {
@@ -183,7 +200,10 @@ class CloudViewModel(application: Application) : AndroidViewModel(application) {
 
     fun delete(backup: SavedBackup) {
         dialog = null
-        work { if (!cloud.delete(backup)) message = CloudMessage.NoAnswer }
+        work {
+            if (!cloud.delete(backup)) message = CloudMessage.NoAnswer
+            else found = found?.filterNot { it == backup }
+        }
     }
 
     fun disconnect() {

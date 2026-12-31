@@ -37,4 +37,5 @@
     <string name="cloud_overdue">Vos dernières modifications ne sont pas sauvegardées depuis des jours</string>
     <string name="cloud_unfinished">La sauvegarde cloud n’est pas entièrement configurée</string>
     <string name="cloud_not_connected">La connexion a échoué. Veuillez réessayer.</string>
+    <string name="cloud_retry">Réessayer</string>
 </resources>

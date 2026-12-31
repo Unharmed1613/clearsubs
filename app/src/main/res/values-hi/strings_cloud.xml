@@ -37,4 +37,5 @@
     <string name="cloud_overdue">आपके नए बदलावों का कई दिनों से बैकअप नहीं हुआ</string>
     <string name="cloud_unfinished">क्लाउड बैकअप का सेटअप पूरा नहीं है</string>
     <string name="cloud_not_connected">जोड़ा नहीं जा सका। कृपया दोबारा कोशिश करें।</string>
+    <string name="cloud_retry">फिर कोशिश करें</string>
 </resources>

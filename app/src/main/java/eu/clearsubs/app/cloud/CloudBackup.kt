@@ -152,9 +152,10 @@ class CloudBackup(
         val link = link.value ?: return@locked SaveResult.NOT_READY
         val key = withContext(Dispatchers.Default) { BackupCrypto.derive(password) }
         // Without a print the next attempt saves, should this one fail.
-        note(link) { it.copy(key = key, savedPrint = null) }
+        // A key that cannot be kept must not be reported as the new password.
+        if (!note(link) { it.copy(key = key, savedPrint = null) }) return@locked SaveResult.FAILED
         saveNow(always = true)
-    }
+    }.also(::planAgain)
 
     /** Fetches [backup] and decrypts it; nothing is changed yet. */
     suspend fun open(backup: SavedBackup, password: String?): OpenResult {
@@ -224,7 +225,13 @@ class CloudBackup(
     }
 
     /** Saves when something has changed since the last time, or [always]. */
-    suspend fun save(always: Boolean = false): SaveResult = locked { saveNow(always) }
+    suspend fun save(always: Boolean = false): SaveResult =
+        locked { saveNow(always) }.also { if (always) planAgain(it) }
+
+    /** Android repeats a failed job by itself; an attempt from the screen has to plan one. */
+    private fun planAgain(result: SaveResult) {
+        if (link.value?.key != null && (result == SaveResult.FAILED || result == SaveResult.STORAGE_FULL)) schedule()
+    }
 
     private suspend fun locked(work: suspend () -> SaveResult): SaveResult {
         val result = busy.withLock {
@@ -309,13 +316,14 @@ class CloudBackup(
         note(link) { it.copy(problem = problem) }
     }
 
-    private fun note(link: CloudLink, change: (CloudLink) -> CloudLink) {
-        try {
-            store.update(link.id, change)
-        } catch (e: IOException) {
-            // No room even for that; the next attempt finds out again.
-            log("Not noted", e)
-        }
+    /** False when nothing could be written. */
+    private fun note(link: CloudLink, change: (CloudLink) -> CloudLink): Boolean = try {
+        store.update(link.id, change)
+        true
+    } catch (e: IOException) {
+        // No room even for that; the next attempt finds out again.
+        log("Not noted", e)
+        false
     }
 
     private fun filesOf(link: CloudLink): CloudFiles {
