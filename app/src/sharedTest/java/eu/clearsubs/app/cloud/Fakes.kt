@@ -112,8 +112,10 @@ class FakeData : BackupData {
     var text = export("Gym")
     var imported: String? = null
     var result: ImportResult = ImportResult.Imported(1)
+    var onImport: suspend () -> Unit = {}
     override suspend fun export() = text
     override suspend fun import(text: String): ImportResult {
+        onImport()
         if (result is ImportResult.Imported) imported = text
         return result
     }

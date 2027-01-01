@@ -147,8 +147,10 @@ class CloudBackup(
     /** Sets the password of a new connection and saves. */
     suspend fun startWith(password: String): SaveResult = changePassword(password)
 
-    /** New backups take [password]; older ones keep theirs. */
-    suspend fun changePassword(password: String): SaveResult = locked {
+    /** New backups take [password]; older ones keep theirs. Leaving the screen does not stop it. */
+    suspend fun changePassword(password: String): SaveResult = withContext(NonCancellable) { setPassword(password) }
+
+    private suspend fun setPassword(password: String): SaveResult = locked {
         val link = link.value ?: return@locked SaveResult.NOT_READY
         val key = withContext(Dispatchers.Default) { BackupCrypto.derive(password) }
         // Without a print the next attempt saves, should this one fail.
@@ -187,8 +189,8 @@ class CloudBackup(
         }
     }
 
-    /** Replaces the data with the opened backup. */
-    suspend fun restore(ready: OpenResult.Ready): ImportResult {
+    /** Replaces the data with the opened backup. Leaving the screen must not stop it halfway. */
+    suspend fun restore(ready: OpenResult.Ready): ImportResult = withContext(NonCancellable) {
         val result = busy.withLock {
             val result = data.import(ready.text)
             val link = link.value
@@ -198,7 +200,7 @@ class CloudBackup(
             result
         }
         changed()
-        return result
+        result
     }
 
     /** The data or a setting may have changed: plans a backup if there is something to save. */

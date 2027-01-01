@@ -8,9 +8,12 @@ import java.time.Instant
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -231,6 +234,26 @@ class CloudBackupTest {
         connect()
         assertEquals(OpenResult.WrongPassword, opened("first-password"))
         assertTrue(opened("second-password") is OpenResult.Ready)
+    }
+
+    @Test fun `leaving the screen does not drop a new password`() = runBlocking<Unit> {
+        setUp()
+        val old = link.key
+        later()
+        launch(start = CoroutineStart.UNDISPATCHED) { backup.changePassword("second-password") }.cancelAndJoin()
+        assertNotEquals(old, link.key)
+        assertTrue(opened("second-password") is OpenResult.Ready)
+    }
+
+    @Test fun `leaving the screen does not stop a restore halfway`() = runBlocking<Unit> {
+        setUp()
+        val ready = opened() as OpenResult.Ready
+        backup.disconnect()
+        connect()
+        data.onImport = { delay(50) }
+        launch(start = CoroutineStart.UNDISPATCHED) { backup.restore(ready) }.cancelAndJoin()
+        assertEquals(ready.text, data.imported)
+        assertEquals(ready.key, link.key)
     }
 
     @Test fun `offline the new password is used next time`() = runBlocking<Unit> {

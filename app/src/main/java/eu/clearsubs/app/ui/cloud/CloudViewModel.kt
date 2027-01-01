@@ -144,18 +144,19 @@ class CloudViewModel(application: Application) : AndroidViewModel(application) {
     fun setPassword(password: String) {
         dialog = null
         work {
-            val result = cloud.changePassword(password)
-            message = if (result == SaveResult.SAVED) CloudMessage.Saved else CloudMessage.NoAnswer
+            message = messageFor(cloud.changePassword(password))
         }
     }
 
     fun saveNow() = work {
-        message = when (cloud.save(always = true)) {
-            SaveResult.SAVED, SaveResult.UNCHANGED -> CloudMessage.Saved
-            // The screen shows what is wrong with the connection itself.
-            SaveResult.SIGN_IN_AGAIN, SaveResult.STORAGE_FULL, SaveResult.NOT_READY -> null
-            SaveResult.FAILED -> CloudMessage.NoAnswer
-        }
+        message = messageFor(cloud.save(always = true))
+    }
+
+    private fun messageFor(result: SaveResult): CloudMessage? = when (result) {
+        SaveResult.SAVED, SaveResult.UNCHANGED -> CloudMessage.Saved
+        // The screen shows what is wrong with the connection itself.
+        SaveResult.SIGN_IN_AGAIN, SaveResult.STORAGE_FULL, SaveResult.NOT_READY -> null
+        SaveResult.FAILED -> CloudMessage.NoAnswer
     }
 
     fun chooseBackup() = work {
